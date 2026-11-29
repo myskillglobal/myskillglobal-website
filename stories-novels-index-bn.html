@@ -111,9 +111,9 @@
   .btn-outline:hover{border-color:var(--gold); background:rgba(212,175,55,0.08); transform:translateY(-2px);}
 
   /* ===== Sections ===== */
-  section{padding:64px 20px;}
+  section{padding:40px 20px;}
   .section-inner{max-width:1180px; margin:0 auto;}
-  .section-head{text-align:center; max-width:700px; margin:0 auto 44px;}
+  .section-head{text-align:center; max-width:700px; margin:0 auto 28px;}
   .section-head .eyebrow{font-size:.7rem; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:10px; display:block;}
   .section-head h2{font-size:clamp(1.6rem,3vw,2.3rem); margin:0 0 12px; color:var(--gold-light);}
   .section-head p{color:var(--ink-dim); margin:0; font-size:1rem;}
@@ -215,6 +215,90 @@
     color:var(--ink-dim); font-size:.85rem;
   }
   footer .fname{color:var(--gold-light); font-family:'Playfair Display',serif; font-weight:700;}
+
+  /* ===== Whole-card links (hub cards) ===== */
+  a.story-card{color:inherit; text-decoration:none; cursor:pointer;}
+  a.story-card:focus-visible, a.sc:focus-visible{outline:2px solid var(--gold-light); outline-offset:3px;}
+  .story-btn{display:inline-block;}
+  a.story-card:hover .story-btn{background:var(--gold); color:#1a1204; border-color:var(--gold);}
+
+  /* ===== Short-story colour theme (teal / emerald) ===== */
+  :root{
+    --sh-bg:#081b1c; --sh-bg-2:#0b2326; --sh-main:#3fc9ae; --sh-light:#9ff0dc;
+    --sh-dim:#2f8f7d; --sh-line:rgba(63,201,174,0.30);
+  }
+  .story-card.short{
+    background:linear-gradient(165deg, var(--sh-bg-2), var(--sh-bg));
+    border:1px solid var(--sh-line);
+  }
+  .story-card.short::before{background:linear-gradient(90deg, transparent, var(--sh-main), transparent);}
+  .story-card.short:hover{border-color:var(--sh-main);}
+  .story-card.short .story-icon{background:#0a2a2b; border-color:var(--sh-line);}
+  .story-card.short h3{color:var(--sh-light);}
+  .story-card.short .story-meta{color:var(--sh-dim);}
+  .story-card.short .story-btn{border-color:var(--sh-dim); color:var(--sh-light);}
+  .story-card.short:hover .story-btn{background:var(--sh-main); color:#04201c; border-color:var(--sh-main);}
+
+  /* ===== Story library: image cards ===== */
+  .lib-title{
+    display:flex; align-items:center; gap:12px; margin:0 0 20px;
+    font-size:clamp(1.2rem,2.4vw,1.55rem);
+  }
+  .lib-title::after{content:""; flex:1; height:1px; background:linear-gradient(90deg, var(--line), transparent);}
+  .lib-title.novel{color:var(--gold-light);}
+  .lib-title.short{color:var(--sh-light);}
+  .lib-title.short::after{background:linear-gradient(90deg, var(--sh-line), transparent);}
+  .lib-count{font-size:.8rem; font-weight:600; opacity:.7; font-family:'Hind Siliguri',sans-serif;}
+  .lib-block + .lib-block{margin-top:52px;}
+
+  .lib-grid{display:grid; grid-template-columns:1fr; gap:18px;}
+  .lib-grid > .story-card{justify-content:center;}
+  @media (min-width:640px){ .lib-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (min-width:980px){ .lib-grid{grid-template-columns:repeat(3,1fr);} }
+
+  a.sc{
+    display:flex; flex-direction:column; text-decoration:none; color:inherit;
+    border-radius:18px; overflow:hidden; position:relative; cursor:pointer;
+    transition:.25s ease; -webkit-tap-highlight-color:transparent;
+  }
+  a.sc:hover{transform:translateY(-5px); box-shadow:var(--shadow);}
+  a.sc:active{transform:translateY(-1px);}
+  .sc-image{position:relative; aspect-ratio:16/10; background:#0a0c10; overflow:hidden;}
+  .sc-image img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s ease;}
+  a.sc:hover .sc-image img{transform:scale(1.05);}
+  .sc-badge{
+    position:absolute; top:12px; left:12px; padding:4px 12px; border-radius:999px;
+    font-size:.72rem; font-weight:700; letter-spacing:.3px; backdrop-filter:blur(6px);
+  }
+  .sc-body{padding:22px 20px 22px; display:flex; flex-direction:column; gap:12px; flex-grow:1;}
+  .sc-body h3{margin:0; font-size:1.2rem; line-height:1.4;}
+  .sc-body p{margin:0; font-size:.93rem; color:var(--ink-dim); line-height:1.75;}
+  .sc-body p strong{color:var(--ink);}
+  .sc-body .sc-text{display:flex; flex-direction:column; gap:10px; flex-grow:1;}
+  .sc-tags{display:flex; flex-wrap:wrap; gap:6px;}
+  .sc-tags span{font-size:.74rem; padding:3px 10px; border-radius:999px; font-weight:600;}
+  .sc-read{
+    align-self:flex-start; margin-top:4px; padding:9px 20px; border-radius:999px;
+    font-size:.88rem; font-weight:600; transition:.2s;
+  }
+
+  /* short-story colours */
+  a.sc.short{background:linear-gradient(165deg, var(--sh-bg-2), var(--sh-bg)); border:1px solid var(--sh-line);}
+  a.sc.short:hover{border-color:var(--sh-main);}
+  a.sc.short h3{color:var(--sh-light);}
+  a.sc.short .sc-badge{background:rgba(4,32,28,.78); color:var(--sh-light); border:1px solid var(--sh-line);}
+  a.sc.short .sc-tags span{background:rgba(63,201,174,.10); color:var(--sh-light); border:1px solid var(--sh-line);}
+  a.sc.short .sc-read{border:1px solid var(--sh-dim); color:var(--sh-light);}
+  a.sc.short:hover .sc-read{background:var(--sh-main); color:#04201c; border-color:var(--sh-main);}
+
+  /* novel colours (navy / gold) */
+  a.sc.novel{background:linear-gradient(165deg, var(--navy-2), var(--bg-panel-2)); border:1px solid var(--gold-dim);}
+  a.sc.novel:hover{border-color:var(--gold);}
+  a.sc.novel h3{color:var(--gold-light);}
+  a.sc.novel .sc-badge{background:rgba(10,20,40,.8); color:var(--gold-light); border:1px solid var(--gold-dim);}
+  a.sc.novel .sc-tags span{background:rgba(212,175,55,.08); color:var(--gold-light); border:1px solid var(--line);}
+  a.sc.novel .sc-read{background:linear-gradient(135deg, var(--gold-light), var(--gold)); color:#1a1204;}
+  a.sc.novel:hover .sc-read{box-shadow:0 8px 22px rgba(212,175,55,.3);}
 </style>
 <link rel="canonical" href="https://myskillglobal.com/stories-novels-index-bn">
 </head>
@@ -268,63 +352,223 @@
       </p>
     </div>
 
-    <div class="story-grid">
-      <div class="story-card">
+    <div class="lib-grid">
+      <a href="lokshiksha.html" class="sc short">
+        <div class="sc-image">
+          <img src="images/sadhu.png" alt="বিশ্বাসের ফাঁদ" loading="lazy">
+          <span class="sc-badge">🌟 ছোটো গল্প</span>
+        </div>
+        <div class="sc-body">
+          <h3>বিশ্বাসের ফাঁদ</h3>
+          <div class="sc-text">
+          <p>নদীর ধারে ছোট্ট একটি গ্রাম। গ্রামের এক প্রান্তে দাঁড়িয়ে আছে বহু বছরের পুরোনো এক বিশাল অশ্বত্থ গাছ। দিনের বেলায় সেখানে পথিকরা বিশ্রাম নিলেও সূর্য ডুবে যাওয়ার পর কেউ গাছটির কাছে যেত না। কারণ গ্রামের মানুষের বিশ্বাস ছিল, রাতের অন্ধকারে সেখানে দেবতার আবির্ভাব ঘটে।</p>
+          <p>গ্রামের ধূর্ত মানুষ নিত্যানন্দ মানুষের এই বিশ্বাসকে কাজে লাগানোর পরিকল্পনা করল। শহর থেকে অস্বাভাবিক বড় আকারের একজোড়া জুতো তৈরি করিয়ে এনে অমাবস্যার রাতে সে গাছের নীচে রেখে এল। পরদিন সকালে সেই বিশাল জুতো দেখে গোটা গ্রামে ছড়িয়ে পড়ল চাঞ্চল্য—তবে কি সত্যিই অশ্বত্থ গাছের নীচে কোনো দেবতা আসেন?</p>
+          <p>নিত্যানন্দের পরিকল্পনা কি সফল হবে? নাকি একদিন গ্রামের মানুষ বুঝতে পারবে, অলৌকিক রহস্যের আড়ালে লুকিয়ে আছে মানুষেরই তৈরি এক কৌশল?</p>
+          </div>
+          <div class="sc-tags"><span>📖 লোকশিক্ষা</span><span>🌳 গ্রামবাংলা</span><span>👣 রহস্য</span><span>🧠 বুদ্ধির খেলা</span></div>
+          <span class="sc-read">সম্পূর্ণ গল্প পড়ুন →</span>
+        </div>
+      </a>
+      <a href="sleep-bengali-index.html" class="sc short">
+        <div class="sc-image">
+          <img src="images/sleep.jpg" alt="অর্ণব ও অসম্ভবের অঙ্ক" loading="lazy">
+          <span class="sc-badge">🌟 ছোটো গল্প</span>
+        </div>
+        <div class="sc-body">
+          <h3>অর্ণব ও অসম্ভবের অঙ্ক</h3>
+          <div class="sc-text">
+          <p>স্কুলের শেষ দিনে, গণিত ক্লাসে ঘুমিয়ে পড়ে অর্ণব। যখন সে জেগে ওঠে, তখন সবাই চলে গেছে — আর বোর্ডে তখনও লেখা রয়েছে দুটি রহস্যময় সমীকরণ। সেগুলোকে ছুটির বাড়ির কাজ ভেবে অর্ণব সমাধান করতে শুরু করে।</p>
+          <p>সে জানত না, এই সমস্যাগুলো নিয়ে গণিতবিদরা বছরের পর বছর সংগ্রাম করেছেন। কোনো কিছুই অসম্ভব নয় — এই বিশ্বাস নিয়ে সে চেষ্টা করে, ব্যর্থ হয়, শেখে এবং আবার চেষ্টা করে। তার অপ্রত্যাশিত সাফল্য তার শিক্ষককে হতবাক করে দেয় এবং শেষমেশ তা প্রথিতযশা গণিতবিদদের দৃষ্টি আকর্ষণ করে।</p>
+          <p>কিন্তু সবচেয়ে বড় রহস্য এটা নয় যে অর্ণব কীভাবে সমীকরণগুলো সমাধান করেছিল — বরং এটা যে সে কখনও বিশ্বাসই করেনি সেগুলো অসম্ভব। 🧮✨</p>
+          </div>
+          <div class="sc-tags"><span>📖 কল্পকাহিনী</span><span>🧮 গণিত</span><span>🧠 কৌতূহল</span><span>🌟 অনুপ্রেরণা</span></div>
+          <span class="sc-read">সম্পূর্ণ গল্প পড়ুন →</span>
+        </div>
+      </a>
+      <a href="rahim-miah-rickshaw-bengali.html" class="sc short">
+        <div class="sc-image">
+          <img src="images/pic-1.png" alt="রহিম মিয়া ও ভাগ্যের রিকশা" loading="lazy">
+          <span class="sc-badge">🌟 ছোটো গল্প</span>
+        </div>
+        <div class="sc-body">
+          <h3>রহিম মিয়া ও ভাগ্যের রিকশা</h3>
+          <div class="sc-text">
+          <p>রহিম মিয়া, এক দরিদ্র রিকশাচালক, প্রায় সারাজীবন বিশ্বাস করে যে একটি লটারির টিকিটই তার ভাগ্য বদলে দেবে। তারপর, এক অবিশ্বাস্য দিনে, সে এক কোটি টাকা জিতে যায়। হঠাৎ করেই তার হাতে আসে বিলাসবহুল গাড়ি, দারুণ বাড়ি, উদার বন্ধু এবং টাকার অন্তহীন চাহিদা।</p>
+          <p>কিন্তু চার বছরের মধ্যেই তার সম্পদ উধাও হয়ে যায়। যারা একসময় তাকে ঘিরে থাকত তারা উধাও হয়ে যায়, আর রহিম আবার তার পুরনো রিকশায় ফিরে আসে। শেষ দশ টাকা হাতে নিয়ে, সে আবার লটারির দোকানের মুখোমুখি হয়।</p>
+          <p>তবে এবার, রহিমকে তার জীবনের সবচেয়ে গুরুত্বপূর্ণ সিদ্ধান্তটি নিতে হবে: ভাগ্যের উপর ভরসা করা — নাকি শেষপর্যন্ত আর্থিক প্রজ্ঞার মূল্য শেখা। 💰🚲</p>
+          </div>
+          <div class="sc-tags"><span>📖 কল্পকাহিনী</span><span>💰 অর্থ</span><span>🧠 প্রজ্ঞা</span><span>🌱 জীবনের শিক্ষা</span></div>
+          <span class="sc-read">সম্পূর্ণ গল্প পড়ুন →</span>
+        </div>
+      </a>
+      <a href="discipline-1.html" class="sc short">
+        <div class="sc-image">
+          <img src="images/love-discipline.png" alt="ভালোবাসার শৃঙ্খলা" loading="lazy">
+          <span class="sc-badge">🌟 ছোটো গল্প</span>
+        </div>
+        <div class="sc-body">
+          <h3>ভালোবাসার শৃঙ্খলা</h3>
+          <div class="sc-text">
+          <p>সুচরিতা তার মেয়ে টিটলিকে পৃথিবীর সবকিছুর চেয়ে বেশি ভালোবাসেন। টিটলি যখনই কোনো ভুল করে, তার মা তাকে রক্ষা করেন, সান্ত্বনা দেন এবং বিশ্বাসই করতে চান না যে সে ভুল হতে পারে। কিন্তু ধীরে ধীরে, এই নিঃশর্ত সুরক্ষা টিটলিকে একটি বিপজ্জনক শিক্ষা দেয় — তার কখনও নিজের ভুল স্বীকার করার প্রয়োজন নেই।</p>
+          <p>স্কুলে এবং পাড়ায় যখন দ্বন্দ্ব বাড়তে থাকে, তখন সুচরিতা অবশেষে বুঝতে শুরু করেন যে সীমাহীন ভালোবাসা কখনও কখনও আমরা যাকে সবচেয়ে বেশি ভালোবাসি তার ক্ষতি করতে পারে। নিজের মায়ের পরামর্শ এবং বেদনাদায়ক পরিণতিতে বিচলিত হয়ে, তিনি এক কঠিন সত্যের মুখোমুখি হন।</p>
+          <p><strong>প্রকৃত ভালোবাসা সবসময় "হ্যাঁ" বলে না। কখনও কখনও, ভালোবাসার সবচেয়ে বড় কাজ হলো "না" বলার সাহস রাখা।</strong> ❤️</p>
+          </div>
+          <div class="sc-tags"><span>📖 কল্পকাহিনী</span><span>❤️ ভালোবাসা</span><span>👩‍👧 অভিভাবকত্ব</span><span>🌱 জীবনের শিক্ষা</span></div>
+          <span class="sc-read">সম্পূর্ণ গল্প পড়ুন →</span>
+        </div>
+      </a>
+      <a href="chobi.html" class="sc short">
+        <div class="sc-image">
+          <img src="images/chobi.png" alt="জীবন তালার সঠিক চাবি" loading="lazy">
+          <span class="sc-badge">🌟 ছোটো গল্প</span>
+        </div>
+        <div class="sc-body">
+          <h3>জীবন তালার সঠিক চাবি</h3>
+          <div class="sc-text">
+          <p>একই প্রাথমিক বিদ্যালয়ের পনেরো বন্ধু—শৈশবে সবার সামনে ছিল অসংখ্য সম্ভাবনার দরজা। কারও পরিবারে ছিল পাথরের নকশা, কাঠের কাজ, রাজমিস্ত্রির দক্ষতা, কৃষিকাজ, নার্সারি বা তাঁতের ঐতিহ্য; কারও ঘরে ছিল গান, নাচ, ছবি আঁকা, হাতের কাজ, বাদ্যযন্ত্র কিংবা মাটির পুতুল তৈরির শিল্প।</p>
+          <p>কেউ সেই দক্ষতাকে গুরুত্ব দেয়নি, কেউ অন্য পথে চলে গেছে, আবার কেউ বহু বছর পর নিজের শিকড়ের কাছে ফিরে এসেছে। কুড়ি বছর পর এক পুনর্মিলনীতে তাদের জীবনের নানা পথ, সাফল্য, ব্যর্থতা ও হারিয়ে যাওয়া সম্ভাবনার গল্প এক জায়গায় এসে মেলে।</p>
+          <p>গল্পটি মনে করিয়ে দেয়—চাকরি পাওয়া বা না-পাওয়াই জীবনের শেষ কথা নয়। সময় থাকতে নিজের সম্ভাবনার দরজাগুলোর চাবি চিনে রাখা, শেখার আগ্রহ ধরে রাখা এবং প্রয়োজন হলে নতুন করে শুরু করার সাহসই হয়তো জীবনের সবচেয়ে গুরুত্বপূর্ণ সম্পদ।</p>
+          </div>
+          <div class="sc-tags"><span>📖 জীবনকাহিনি</span><span>🔑 অনুপ্রেরণা</span><span>🏫 শৈশব</span><span>🌱 দক্ষতা ও ঐতিহ্য</span></div>
+          <span class="sc-read">সম্পূর্ণ গল্প পড়ুন →</span>
+        </div>
+      </a>
+      <a href="six-year-old-smile-bengali.html" class="sc short">
+        <div class="sc-image">
+          <img src="images/6years.png" alt="ছয় বছরের হাসি" loading="lazy">
+          <span class="sc-badge">🌟 ছোটো গল্প</span>
+        </div>
+        <div class="sc-body">
+          <h3>ছয় বছরের হাসি</h3>
+          <div class="sc-text">
+          <p>দারিদ্র্য ও অপমানে জর্জরিত চার বেকার কিন্তু মেধাবী বন্ধু এক মরিয়া ও ভয়ংকর সিদ্ধান্ত নেয়: তারা অপহরণ করে ছয় বছরের সিম্পাকে, ধনী শিল্পপতি অশোক আগরওয়ালের একমাত্র মেয়েকে। কিন্তু কোনো কিছুই পরিকল্পনামতো ঘটে না। ভয়ের বদলে সিম্পা তাদের গোপন আস্তানায় নিয়ে আসে হাসি, নিষ্পাপতা এবং অপ্রত্যাশিত স্নেহ।</p>
+          <p>তার সরল কথাগুলো ধীরে ধীরে তাদের কঠিন হৃদয় গলিয়ে দেয় এবং বিবেক জাগিয়ে তোলে। বন্ধুরা যখন শেষমেশ কোনো মুক্তিপণ না নিয়েই তাকে ফিরিয়ে দেওয়ার সিদ্ধান্ত নেয়, তখন তাদের নিজেদের কাজের পরিণতি এবং একটি অপ্রত্যাশিত দ্বিতীয় সুযোগের মুখোমুখি হতে হয়।</p>
+          <p>অপরাধবোধ, মুক্তি, সহানুভূতি এবং কীভাবে একটি শিশুর নিষ্পাপ হাসি চারটি জীবনকে চিরতরে বদলে দিতে পারে, তার এক হৃদয়স্পর্শী গল্প।</p>
+          </div>
+          <div class="sc-tags"><span>📖 কল্পকাহিনী</span><span>❤️ সহানুভূতি</span><span>🌱 মুক্তি</span><span>👨‍👩‍👧 মানবিক মূল্যবোধ</span></div>
+          <span class="sc-read">সম্পূর্ণ গল্প পড়ুন →</span>
+        </div>
+      </a>
+      <a href="umbrella-story-bengali.html" class="sc short">
+        <div class="sc-image">
+          <img src="images/umbrella.png" alt="সুকুমার চ্যাটার্জির হারানো ছাতা" loading="lazy">
+          <span class="sc-badge">🌟 ছোটো গল্প</span>
+        </div>
+        <div class="sc-body">
+          <h3>সুকুমার চ্যাটার্জির হারানো ছাতা</h3>
+          <div class="sc-text">
+          <p>একটি সাধারণ কালো ছাতা, যাতে খোদাই করা রয়েছে দুটি ছোট অক্ষর, এক বৃষ্টিভেজা দুপুরে অবসরপ্রাপ্ত সুকুমার চ্যাটার্জি এক চায়ের দোকানে ভুলবশত ফেলে যান। সেই মুহূর্ত থেকেই শুরু হয় এক অপ্রত্যাশিত যাত্রা — এক অচেনা মানুষ থেকে আরেক অচেনা মানুষের কাছে, শহর থেকে শহরে, অগণিত জীবনের মধ্য দিয়ে।</p>
+          <p>এটি কেনা হয়, হারিয়ে যায়, বিক্রি হয়, এবং কখনও কখনও কঠিন পরিস্থিতির মুখে পড়া মানুষদের হাত থেকে হাতছাড়া হয়। এই যাত্রাপথে, এটি সাক্ষী থাকে দয়া, দারিদ্র্য, ভালোবাসা, ত্যাগ এবং অবিস্মরণীয় মানবিক মুহূর্তের। বছর গড়ায়, এর রং ফিকে হয়ে আসে, লোহার শলাকাগুলো পুরনো হয়ে যায় — কিন্তু রহস্যময় অক্ষর দুটি থেকে যায়।</p>
+          <p>বহু হাত ঘুরে আসার পর, ছাতাটি তার অতীতের কারো মুখোমুখি হয়। <strong>এটি কি অবশেষে সুকুমার বাবুর কাছে ফিরে যেতে পারবে?</strong> ☔</p>
+          </div>
+          <div class="sc-tags"><span>📖 কল্পকাহিনী</span><span>☔ রহস্য</span><span>❤️ মানবতা</span><span>🌱 জীবনযাত্রা</span></div>
+          <span class="sc-read">সম্পূর্ণ গল্প পড়ুন →</span>
+        </div>
+      </a>
+      <a href="signature_story-beng.html" class="sc short">
+        <div class="sc-image">
+          <img src="images/signature.png" alt="স্বাক্ষরের মূল্য" loading="lazy">
+          <span class="sc-badge">🌟 ছোটো গল্প</span>
+        </div>
+        <div class="sc-body">
+          <h3>স্বাক্ষরের মূল্য</h3>
+          <div class="sc-text">
+          <p>একজন সরকারি কর্মচারীর স্বাক্ষর দেখতে হয়তো কালির একটি সাধারণ আঁচড়ের মতোই, কিন্তু যদি তা হাজারো মানুষের জীবন বদলে দিতে পারে? অভিজ্ঞ সরকারি কর্মচারী বিকাশ বাবু অনিক ও দীপান্বিতাকে বোঝান কেন একজন সরকারি কর্মচারীর স্বাক্ষর ব্যক্তিগত সম্পত্তি নয়, বরং জনগণের আস্থার প্রতীক।</p>
+          <p>জন্ম সনদ ও শিক্ষা থেকে শুরু করে জমি, চাকরি, বিয়ে, ব্যবসা, আইন এবং আদালত — অগণিত জীবন সরকারি স্বাক্ষরের উপর নির্ভরশীল। কিন্তু যখন সেই স্বাক্ষর টাকার বিনিময়ে বিক্রি হয়ে যায়, তখন দুর্নীতি একটি মাত্র নথির বাইরে অনেক দূর ছড়িয়ে পড়ে।</p>
+          <p>অনিকের হাতে কলম তুলে দেওয়ার আগে, বিকাশ তাকে একটি শক্তিশালী প্রশ্ন রেখে যান: <strong>যখন ক্ষমতা তোমার কাছে আসবে, তুমি কি এর মূল্য বিক্রি করবে — নাকি এর দায়িত্ব গ্রহণ করবে?</strong> ✍️⚖️</p>
+          </div>
+          <div class="sc-tags"><span>📖 কল্পকাহিনী</span><span>⚖️ ন্যায়বিচার</span><span>✍️ দায়িত্ববোধ</span><span>🏛️ সরকারি সেবা</span></div>
+          <span class="sc-read">সম্পূর্ণ গল্প পড়ুন →</span>
+        </div>
+      </a>
+      <a href="babao-kintu-hasi-anonde-bachte-cheyechilen.html" class="sc short">
+        <div class="sc-image">
+          <img src="images/baba.png" alt="বাবাও কিন্তু হাসি-আনন্দে বাঁচতে চেয়েছিলেন" loading="lazy">
+          <span class="sc-badge">🌟 ছোটো গল্প</span>
+        </div>
+        <div class="sc-body">
+          <h3>বাবাও কিন্তু হাসি-আনন্দে বাঁচতে চেয়েছিলেন</h3>
+          <div class="sc-text">
+          <p>সারাজীবন সন্তানদের জন্য নিজের ইচ্ছা, আনন্দ আর প্রয়োজনগুলো একে একে বিসর্জন দিয়েছেন হরিপদবাবু। একদিন অসুস্থ শরীরে ঘরে একা শুয়ে থাকতে থাকতে তাঁর মনে পড়ে যায় স্ত্রী, সন্তান আর সেই পুরোনো দিনের কথা—যখন একটি একতারা হাতে নিয়ে তিনি নিজের মতো করে একটু হাসতে পারতেন।</p>
+          <p>সন্তানরা তাঁর ভালো থাকার জন্য অনেক কিছু করেছে, কিন্তু হয়তো সবচেয়ে প্রয়োজনীয় জিনিসটাই দিতে পারেনি—সময়, একটু কথা, এক কাপ চা আর পাশে বসার সুযোগ। তাঁর মৃত্যুর পর একটি পুরোনো খাতা ও একতারার সুর সন্তানদের সামনে খুলে দেয় এক কঠিন সত্য।</p>
+          <p>এই গল্প মনে করিয়ে দেয়—বাবা-মা শুধু দায়িত্ব নন, তাঁরাও স্বপ্ন, আনন্দ, অভিমান ও ভালোবাসা নিয়ে বেঁচে থাকা মানুষ। তাঁদের শুধু প্রয়োজন মেটাবেন না, তাঁদের সঙ্গে একটু সময়ও কাটান।</p>
+          </div>
+          <div class="sc-tags"><span>📖 জীবনকাহিনি</span><span>❤️ পরিবার</span><span>🎵 একতারা</span><span>🌿 মানবিকতা</span></div>
+          <span class="sc-read">সম্পূর্ণ গল্প পড়ুন →</span>
+        </div>
+      </a>
+      <a href="yamarajer-singhasone-bramhon.html" class="sc short">
+        <div class="sc-image">
+          <img src="images/yamraj.png" alt="যমরাজের সিংহাসনে ব্রাহ্মণ" loading="lazy">
+          <span class="sc-badge">🌟 ছোটো গল্প</span>
+        </div>
+        <div class="sc-body">
+          <h3>যমরাজের সিংহাসনে ব্রাহ্মণ</h3>
+          <div class="sc-text">
+          <p>এক ব্রাহ্মণ তার ছাদে ঘুমিয়ে ছিলেন — এবং জেগে ওঠেন শূন্যে, যমদূতের হাতে বাহিত হয়ে। দ্রুত বুদ্ধি খাটিয়ে, তিনি নিজেকে বিষ্ণুর দূত দাবি করে একটি জাল চিঠি তৈরি করেন। দেবতাদের অসন্তুষ্ট করার ভয়ে, যমরাজ তাকে নিজের সিংহাসনে বসিয়ে দেন।</p>
+          <p>ধার করা ক্ষমতায় মত্ত হয়ে, ব্রাহ্মণ পাপীদের সরাসরি স্বর্গে পাঠাতে শুরু করেন — যতক্ষণ না স্বর্গ উপচে পড়ে এবং স্বয়ং বিষ্ণুকে হস্তক্ষেপ করতে হয়। যা তিনি ভেবেছিলেন মাত্র দুই দিনের জন্য পৃথিবীতে ফিরে পাঠানো হয়েছে, তিনি বারো বছর পর অদৃশ্য অবস্থায় ফিরে আসেন, নিজের পরিবারকে তার সম্পদ ভাগ করতে এবং তার নাম ভুলে যেতে দেখার জন্য।</p>
+          <p>এরপর তিনি কী করেন — <strong>প্রতিশোধ নাকি মুক্তি</strong> — তাই ঠিক করবে ক্ষমতা কি সত্যিই একজন মানুষের আত্মাকে বদলাতে পারে।</p>
+          </div>
+          <div class="sc-tags"><span>📖 কল্পকাহিনী</span><span>⚖️ কর্ম</span><span>👑 ক্ষমতা</span><span>🌱 প্রজ্ঞা</span></div>
+          <span class="sc-read">সম্পূর্ণ গল্প পড়ুন →</span>
+        </div>
+      </a>
+      <a href="katla-macher-hirer-angti-bengali.html" class="sc short">
+        <div class="sc-image">
+          <img src="front.png" alt="কাতলা মাছের পেটের হীরের আংটি" loading="lazy">
+          <span class="sc-badge">🌟 ছোটো গল্প</span>
+        </div>
+        <div class="sc-body">
+          <h3>কাতলা মাছের পেটের হীরের আংটি</h3>
+          <div class="sc-text">
+          <p>বালকের অন্নপ্রাশন উপলক্ষে এক বিশাল ভোজসভায়, একটি বিশাল কাতলা মাছের পেট থেকে বেরিয়ে আসে এক বিস্ময়কর গোপন রহস্য — একটি জমকালো হীরের আংটি। কৌতূহলী জমিদার রাজচন্দ্র আংটিটি রেখে দেন এবং শীঘ্রই এর জাদুকরী ক্ষমতা আবিষ্কার করেন: যে এটি পরবে সে অদৃশ্য হয়ে যাবে।</p>
+          <p>তবে একটি অদ্ভুত ব্যতিক্রম আছে — নীল কাচ ও নীল আলোর মধ্য দিয়ে অদৃশ্য ব্যক্তিকে দেখা যায়। রাজচন্দ্র গোপনে আংটিটি ব্যবহার করে দুর্নীতি, দয়া, ষড়যন্ত্র এবং লুকানো সত্য উন্মোচন করেন।</p>
+          <p>যখন প্রতিবেশী রাজ্যের গুপ্তচররা আংটির গোপন কথা জেনে যায় এবং তাঁর প্রিয়তমা স্ত্রীকে অপহরণ করে, তখন রাজচন্দ্রকে এক অসম্ভব সিদ্ধান্তের মুখোমুখি হতে হয়: অসাধারণ ক্ষমতা, নাকি ভালোবাসা?</p>
+          </div>
+          <div class="sc-tags"><span>📖 কল্পকাহিনী</span><span>💎 রহস্য</span><span>✨ জাদু</span><span>❤️ প্রেম</span></div>
+          <span class="sc-read">সম্পূর্ণ গল্প পড়ুন →</span>
+        </div>
+      </a>
+      <a href="small-story-index-bn.html" class="story-card short">
         <span class="story-icon">📖</span>
         <h3>ছোট গল্প, বড় শিক্ষা</h3>
         <p>সতেরোটি ছোট গল্প, প্রতিটিতে একটা সহজ কিন্তু অর্থবহ জীবনের শিক্ষা। পছন্দ, ন্যায়বিচার, নিরাপত্তা, সাহস, সততা, বিশ্বাস, অধ্যবসায়, প্রকৃতি আর আরও অনেক বিষয়ের গল্প পড়ো — প্রতিটাই মাত্র কয়েক মিনিটে ভাবনা আর শেখার জন্য তৈরি।</p>
-        <div class="story-meta">📚 ১৭টি গল্প · জীবনের শিক্ষা · ছোট পাঠ</div>
-        <a href="small-story-index-bn.html" class="story-btn" rel="noopener">গল্প পড়ো →</a>
-      </div>
-
-      <div class="story-card">
+        <div class="story-meta">📚ছোট গল্প · জীবনের শিক্ষা · ছোট পাঠ</div>
+        <span class="story-btn">গল্প পড়ো →</span>
+      </a>
+      <a href="index-atmasamman.html" class="sc novel">
+        <div class="sc-image">
+          <img src="atmasamman-images/compact.png" alt="আত্মসম্মানের দাম বাংলা উপন্যাসের কভার" loading="lazy">
+          <span class="sc-badge">📚 উপন্যাস</span>
+        </div>
+        <div class="sc-body">
+          <h3>আত্মসম্মানের দাম</h3>
+          <div class="sc-text">
+          <p>মেঘলার জীবনে অপমান, প্রতারণা ও অন্যায়ের অন্ধকার নেমে আসে। কিন্তু নিজের আত্মসম্মান, সততা এবং সাহসকে সঙ্গী করে সে আবার উঠে দাঁড়ানোর লড়াই শুরু করে। একটি হেলমেটকে ঘিরে শুরু হওয়া ঘটনা ধীরে ধীরে উন্মোচন করে এক গভীর রহস্য, ষড়যন্ত্র এবং সত্যের অনুসন্ধান।</p>
+          <p>অন্যায়ের বিরুদ্ধে লড়াই করতে গিয়ে মেঘলাকে মুখোমুখি হতে হয় নানা বাধা ও কঠিন পরীক্ষার। <strong>শেষ পর্যন্ত কি সত্যের জয় হবে? মেঘলা কি ফিরে পাবে তার প্রাপ্য সম্মান?</strong></p>
+          </div>
+          <div class="sc-tags"><span>📖 বাংলা উপন্যাস</span><span>🕵️ রহস্য ও তদন্ত</span><span>⚖️ সততা ও ন্যায়</span><span>💪 আত্মসম্মান</span></div>
+          <span class="sc-read">সম্পূর্ণ গল্প পড়ুন →</span>
+        </div>
+      </a>
+      <a href="rabi-index.html" class="story-card">
         <span class="story-icon">🏭</span>
         <h3>নবজাগরণ: দ্য রেনেসাঁস</h3>
         <p>সততা, দুর্নীতি, রহস্য আর পুনর্জন্মের এক শক্তিশালী গল্প। অরিন্দম সেন সততা আর গুণমান দিয়ে একটা সমস্যাগ্রস্ত কারখানা পুনর্গঠনের কাজে নামে, কিন্তু শীঘ্রই লুকানো দুর্নীতি, গোপন পাইপলাইন আর বিপজ্জনক ষড়যন্ত্রের সন্ধান পায়। তার এই যাত্রা হয়ে ওঠে সাহস, বিশ্বাস আর একটা শহরের আবার জেগে ওঠার গল্প।</p>
         <div class="story-meta">📖 ৮টি অধ্যায় · ৩২টি পর্ব · শিল্প-নাট্য</div>
-        <a href="rabi-index.html" class="story-btn"  rel="noopener">গল্প পড়ো →</a>
-      </div>
-
-<div class="story-card">
-  <span class="story-icon">🏋️</span>
-  <h3>যে বোঝা সে বয়ে নিয়েছিল</h3>
-  <p>
-    রবি, এক তরুণ রেলস্টেশন কুলির, দারিদ্র্য আর কঠোর পরিশ্রম থেকে অলিম্পিক পোডিয়াম পর্যন্ত পৌঁছানোর অসাধারণ যাত্রা অনুসরণ করো। দৃঢ়তা, সহনশীলতা, বিশ্বাসঘাতকতা আর কখনও হাল না ছাড়ার শক্তির গল্প।
-  </p>
-  <div class="story-meta">📖 ৫টি পর্ব · ৩০টি অধ্যায় · ক্রীড়া-কাহিনি</div>
-  <a href="#" class="story-btn" rel="noopener">শীঘ্রই আসছে →</a>
-</div>
-
-<div class="story-card">
-  <span class="story-icon">🌟</span>
-  <h3>মেঘলার যাত্রা</h3>
-  <p>
-    সংগ্রাম, অপমান, রহস্য আর দৃঢ়তার মধ্য দিয়ে মেঘলার যাত্রা অনুসরণ করো। লুকানো প্রমাণ, ষড়যন্ত্র আর অপ্রত্যাশিত মোড়ের মধ্যেও সত্য আর ন্যায়ের সন্ধানে সে হাল ছাড়তে অস্বীকার করে।
-  </p>
-  <div class="story-meta">📖 ১০টি পর্ব · ৪৬টি এপিসোড · রহস্য-নাট্য</div>
-  <a href="#" class="story-btn" rel="noopener">শীঘ্রই আসছে →</a>
-</div>
-
-<div class="story-card">
-  <span class="story-icon">🌳</span>
-  <h3>শিকড়ের ঋণ</h3>
-  <p>
-    বহু বছর বিদেশে কাটানোর পর অরুণ তার শিকড়ে ফিরে আসে আর সাফল্যের গভীরতর অর্থ আবিষ্কার করতে শুরু করে। বাবার প্রজ্ঞা, মায়ের নীরব ত্যাগ আর শিক্ষকদের প্রভাবে সে শেখে যে প্রকৃত সম্পদ লুকিয়ে থাকে সেই জীবনগুলোতে যা আমরা স্পর্শ করি আর সেই মূল্যবোধে যা আমরা রেখে যাই।
-  </p>
-  <div class="story-meta">📖 ১০টি পর্ব · ৫০টি অধ্যায় · অনুপ্রেরণামূলক কাহিনি</div>
-  <a href="#" class="story-btn" rel="noopener">শীঘ্রই আসছে →</a>
-</div>
-
-      <div class="story-card exam-card">
+        <span class="story-btn">গল্প পড়ো →</span>
+      </a>
+      <a href="story-novel-exam.html" class="story-card exam-card">
         <span class="story-icon">🎓</span>
         <h3>গল্প ও উপন্যাস পরীক্ষা- ইংরাজি ভাষায়</h3>
         <p>প্রশ্ন-উত্তরের মাধ্যমে গল্প আর উপন্যাসগুলো সম্পর্কে তোমার বোঝাপড়া যাচাই করো, মূল্যায়ন সম্পূর্ণ করো, আর সার্টিফিকেট অর্জন করো।</p>
         <div class="story-meta">📝 প্রশ্ন · উত্তর · সার্টিফিকেট</div>
-        <a href="story-novel-exam.html" class="story-btn">পরীক্ষা দাও →</a>
-      </div>
+        <span class="story-btn">পরীক্ষা দাও →</span>
+      </a>
     </div>
   </div>
 </section>
+
 
 <div class="divider"></div>
 
