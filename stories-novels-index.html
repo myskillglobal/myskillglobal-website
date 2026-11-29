@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Stories & Novels | MySkillGlobal</title>
+<title>Stories &amp; Novels | MySkillGlobal</title>
 <meta name="description" content="Stories and novels on MySkillGlobal: read, think, learn, test and earn. Browse every serial, with reading, reflection and assessment.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -19,6 +19,7 @@
     --gold-dim:#8a7332;
     --ink:#eae6da;
     --ink-dim:#a9a89c;
+    --ink-soft:#a9a89c;
     --line:rgba(212,175,55,0.22);
     --shadow:0 20px 50px rgba(0,0,0,0.55);
   }
@@ -45,7 +46,7 @@
   }
   .header-inner{
     max-width:1180px; margin:0 auto;
-    display:flex; align-items:center; justify-content:space-between;
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;
     padding:10px 20px;
   }
   .brand{display:flex; align-items:center; gap:12px;}
@@ -56,7 +57,10 @@
   .header-links{display:flex; gap:22px; font-size:.9rem;}
   .header-links a{color:var(--ink-dim); border-bottom:1px solid transparent; padding-bottom:3px; transition:.25s;}
   .header-links a:hover{color:var(--gold-light); border-color:var(--gold-dim);}
-  @media (max-width:640px){ .header-links{display:none;} }
+  @media (max-width:640px){
+    .header-links{gap:14px; font-size:.8rem; width:100%; justify-content:center;}
+    .brand-text .tag{display:none;}
+  }
 
   /* ===== Hero ===== */
   .hero{
@@ -127,9 +131,11 @@
 
   /* ===== Story cards ===== */
   .story-grid{
-    display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:22px;
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));
+    gap:22px; align-items:stretch;
   }
+  .story-card-link{display:flex; flex-direction:column; color:inherit;}
+  .story-card-link > .story-card{flex:1;}
   .story-card{
     background:var(--bg-panel); border:1px solid var(--line); border-radius:18px;
     padding:30px 24px; text-align:center; display:flex; flex-direction:column; gap:14px;
@@ -138,7 +144,7 @@
   .story-card::before{
     content:""; position:absolute; top:0; left:0; right:0; height:3px;
     background:linear-gradient(90deg, transparent, var(--gold), transparent);
-    opacity:0; transition:.3s;
+    opacity:0; transition:.3s; z-index:2;
   }
   .story-card:hover{border-color:var(--gold); transform:translateY(-5px); box-shadow:var(--shadow);}
   .story-card:hover::before{opacity:1;}
@@ -149,6 +155,7 @@
   }
   .story-card h3{margin:0; font-size:1.2rem; color:var(--gold-light);}
   .story-card p{margin:0; color:var(--ink-dim); font-size:.94rem; flex-grow:1;}
+  .story-card p strong{color:var(--ink);}
   .story-meta{
     font-size:.78rem; letter-spacing:.4px; color:var(--gold-dim);
     text-transform:uppercase; font-family:'Hind Siliguri',sans-serif; font-weight:600;
@@ -159,6 +166,35 @@
   }
   .story-btn:hover{background:var(--gold); color:#1a1204; border-color:var(--gold);}
 
+  /* Cards with cover image */
+  .story-card-link .story-card{padding:0; text-align:left; gap:0;}
+  .story-image{
+    width:100%; aspect-ratio:16/10; overflow:hidden; background:var(--navy);
+    border-bottom:1px solid var(--line);
+  }
+  .story-image img{width:100%; height:100%; object-fit:cover; transition:transform .5s ease;}
+  .story-card-link:hover .story-image img{transform:scale(1.04);}
+  .story-card-content{
+    display:flex; flex-direction:column; gap:14px; padding:24px; flex:1;
+  }
+  .story-card-content h3{font-size:1.25rem; line-height:1.35;}
+  .story-card-content .story-meta{
+    display:flex; flex-wrap:wrap; gap:8px; margin-top:4px;
+  }
+  .story-card-content .story-meta span{
+    padding:3px 10px; border:1px solid var(--line); border-radius:999px;
+    background:rgba(212,175,55,0.06); color:var(--gold-light); text-transform:none;
+    letter-spacing:.2px; font-size:.76rem;
+  }
+  .story-read-btn{
+    align-self:flex-start; margin-top:6px; font-size:.88rem; font-weight:600;
+    padding:10px 22px; border-radius:999px; color:#1a1204;
+    background:linear-gradient(135deg, var(--gold-light), var(--gold)); transition:.2s;
+  }
+  .story-card-link:hover .story-read-btn{transform:translateY(-2px); box-shadow:0 10px 26px rgba(212,175,55,0.3);}
+
+  /* First (simple) card + exam card */
+  a.story-card.simple-card{color:inherit;}
   .exam-card{
     background:linear-gradient(165deg, var(--navy-2), var(--bg-panel-2));
     border:1px solid var(--gold-dim);
@@ -169,6 +205,12 @@
     border-color:transparent; font-weight:600;
   }
   .exam-card .story-btn:hover{transform:translateY(-2px); box-shadow:0 10px 26px rgba(212,175,55,0.3);}
+  .simple-card:hover .story-btn{background:var(--gold); color:#1a1204; border-color:var(--gold);}
+
+  /* Scroll reveal (content stays visible if JS is off) */
+  .js .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease;}
+  .js .reveal.in-view{opacity:1; transform:none;}
+  .js .reveal.in-view:hover{transform:translateY(-5px);}
 
   /* ===== Journey steps ===== */
   .journey{
@@ -187,9 +229,6 @@
   .journey-step .jicon{font-size:1.8rem; margin-bottom:10px;}
   .journey-step h4{margin:0 0 6px; color:var(--gold-light); font-size:1.05rem;}
   .journey-step p{margin:0; color:var(--ink-dim); font-size:.9rem;}
-  .journey-arrow{
-    display:none;
-  }
   @media (min-width:900px){
     .journey{grid-template-columns:repeat(5,1fr);}
   }
@@ -217,6 +256,7 @@
   footer .fname{color:var(--gold-light); font-family:'Playfair Display',serif; font-weight:700;}
 </style>
 <link rel="canonical" href="https://myskillglobal.com/stories-novels-index">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
@@ -230,7 +270,7 @@
       </div>
     </div>
     <nav class="header-links">
-      <a href="story-novel-exam.html">Exam Hub</a>
+      <a href="exam-index.html">Exam Hub</a>
       <a href="index.html">Home</a>
       <a href="story-novel-exam.html">Take the Exam</a>
     </nav>
@@ -269,63 +309,370 @@
     </div>
 
     <div class="story-grid">
-     <div class="story-card"
-     onclick="window.location.href='small-story-index.html'"
-     style="cursor:pointer;">
 
+
+      <!-- 2. The Shadow Hunter -->
+      <a href="index-chaya-shikari-en.html" class="story-card-link">
+        <div class="story-card reveal">
+          <div class="story-image">
+            <img src="chaya-picture/chhaya-shikari-cover.png" alt="The Shadow Hunter (Chhaya Shikari) - A Bengali Mystery-Social Novel" loading="lazy">
+          </div>
+          <div class="story-card-content">
+            <h3>The Shadow Hunter <small style="font-weight:600;font-size:.8em;color:var(--ink-soft)">&mdash; A Bengali Mystery-Social Novel</small></h3>
+            <p>
+              Chhaya Shikari is a mystery-social novel set against the backdrop of the 1970s. It explores identity, deception, love, betrayal and the fight against human trafficking.
+            </p>
+            <p>
+              Sanatan, a young man standing on the edge of despair beside a railway track, is rescued by a mysterious gentleman who offers him shelter and a new beginning. But behind this unexpected kindness lies a dangerous network that exploits vulnerable people through false promises of employment. Living under a new identity as Amar, he gradually uncovers the dark truth &mdash; and as the lives of Aarti, Debu and hundreds of helpless people become intertwined, he must choose between loyalty, conscience, money and betrayal.
+            </p>
+            <p>
+              Will he stay silent in exchange for wealth and security, or stand up against injustice and expose the truth? A tale of human dignity, courage and the triumph of humanity over greed &mdash; told across eight gripping episodes, from darkness towards a new dawn.
+            </p>
+            <div class="story-meta">
+              <span>🕵️ Mystery</span>
+              <span>📖 8 Episodes</span>
+              <span>⚖️ Courage</span>
+              <span>🤝 Humanity</span>
+            </div>
+            <span class="story-read-btn">Read the Novel →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 3. A Six-Year-Old's Smile -->
+      <a href="six-year-old-smile-english.html" class="story-card-link">
+        <div class="story-card reveal">
+          <div class="story-image">
+            <img src="images/6years.png" alt="A Six-Year-Old's Smile" loading="lazy">
+          </div>
+          <div class="story-card-content">
+            <h3>A Six-Year-Old's Smile</h3>
+            <p>
+              Four brilliant but unemployed friends, crushed by poverty and
+              humiliation, make a desperate and terrible decision: they kidnap
+              six-year-old Simpa, the only daughter of wealthy industrialist
+              Ashok Agarwal. But nothing goes as planned. Instead of fear, Simpa
+              brings laughter, innocence, and unexpected affection into their
+              secret hideout.
+            </p>
+            <p>
+              Her simple words slowly melt their hardened hearts and awaken
+              their conscience. When the friends finally decide to return her
+              without demanding any ransom, they face the consequences of their
+              actions—and an unexpected second chance.
+            </p>
+            <p>
+              A touching story of guilt, redemption, compassion, and how one
+              child's innocent smile can change four lives forever.
+            </p>
+            <div class="story-meta">
+              <span>📖 Fiction</span>
+              <span>❤️ Compassion</span>
+              <span>🌱 Redemption</span>
+              <span>👨‍👩‍👧 Human Values</span>
+            </div>
+            <span class="story-read-btn">Read Full Story →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 4. The Four-Piece Treasure Map -->
+      <a href="four-piece-index.html" class="story-card-link">
+        <div class="story-card reveal">
+          <div class="story-image">
+            <img src="images/cover.jpg" alt="The Four-Piece Treasure Map" loading="lazy">
+          </div>
+          <div class="story-card-content">
+            <h3>The Four-Piece Treasure Map</h3>
+            <p>An old ancestral house. A mysterious letter. And a century-old map divided into four missing pieces. When Kanchan follows clues left behind by his great-grandfather Harinarayan, he discovers that every corner of the house hides a secret.</p>
+            <p>With Supriya by his side, he uncovers hidden clues, a strange mark beneath a Shiva lingam, a mysterious mirror, and a secret passage leading to an underground chamber. But someone else has been searching for the same treasure for years—and his connection to Kanchan's family may change everything.</p>
+            <p>Is the treasure really gold, or something far more valuable? The final secret awaits in the darkness...</p>
+            <div class="story-meta">
+              <span>📖 Fiction</span>
+              <span>🗺️ Adventure</span>
+              <span>🔍 Mystery</span>
+              <span>💎 Treasure</span>
+            </div>
+            <span class="story-read-btn">Read Full Story →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 5. The Unknown Island -->
+      <a href="ajana-dwip-en.html" class="story-card-link">
+        <div class="story-card reveal">
+          <div class="story-image">
+            <img src="images/ratna-deep.png" alt="The Unknown Island" loading="lazy">
+          </div>
+          <div class="story-card-content">
+            <h3>The Unknown Island</h3>
+            <p>A group of neighbours sets out on a sea trip and accidentally reaches an unknown island. While exploring the island, they discover coconut trees and ask Shambhu, a simple and hardworking young man, to climb them and collect coconuts.</p>
+            <p>Shambhu willingly works for everyone, filling the launch with coconuts. But when huge waves suddenly approach the island, the frightened group rushes back to the launch, completely forgetting Shambhu, who is still high in the tree.</p>
+            <p>Left alone on the unfamiliar island, Shambhu realizes that the people he trusted have abandoned him. 🌊🥥🏝️</p>
+            <div class="story-meta">
+              <span>📖 Fiction</span>
+              <span>🌊 Adventure</span>
+              <span>🥥 Sacrifice</span>
+              <span>💔 Betrayal</span>
+            </div>
+            <span class="story-read-btn">Read Full Story →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 6. The Right Key to Life's Lock -->
+      <a href="the-right-key-to-lifes-lock.html" class="story-card-link">
+        <div class="story-card reveal">
+          <div class="story-image">
+            <img src="images/chobi.png" alt="The Right Key to Life's Lock" loading="lazy">
+          </div>
+          <div class="story-card-content">
+            <h3>The Right Key to Life's Lock</h3>
+            <p>Fifteen friends who studied together in the same primary school once stood before countless possibilities. Their families possessed different skills and traditions—stone carving, woodwork, masonry, farming, nursery work, weaving, pottery, music, dance, painting and handicrafts.</p>
+            <p>Some ignored those skills, some chose different paths, while others returned to their roots many years later. Twenty years after leaving school, a reunion brings their different journeys together—successes, failures, lost opportunities and second chances.</p>
+            <p>The story reminds us that getting or not getting a job is not the end of life. Recognising our abilities, keeping the willingness to learn, and having the courage to begin again may be the most important keys to opening the doors of life.</p>
+            <div class="story-meta">
+              <span>📖 Life Story</span>
+              <span>🔑 Inspiration</span>
+              <span>🏫 Childhood</span>
+              <span>🌱 Skills &amp; Heritage</span>
+            </div>
+            <span class="story-read-btn">Read the Full Story →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 7. This Life, Once Gone, Never Returns -->
+      <a href="index-time-story-en.html" class="story-card-link">
+        <div class="story-card reveal">
+          <div class="story-image">
+            <img src="time1.png" alt="This Life, Once Gone, Never Returns" loading="lazy">
+          </div>
+          <div class="story-card-content">
+            <h3>This Life, Once Gone, Never Returns</h3>
+            <p>We often tell ourselves, "There's still plenty of time." But what if the time we keep postponing never comes back? This six-chapter story follows a life shaped by missed opportunities—from school days lost to phones and distractions, to college years spent dreaming of tomorrow, and adulthood filled with regret as others move ahead.</p>
+            <p>With every passing year, one painful truth becomes clearer: time may feel endless, but it is the most precious wealth we possess. As birthdays arrive and years disappear, a simple question begins to haunt the mind: <strong>Are we growing older, or simply losing another year of our lives?</strong></p>
+            <p>The past cannot return—but the present is still ours. ⏳</p>
+            <div class="story-meta">
+              <span>📖 Fiction</span>
+              <span>⏳ Time</span>
+              <span>🌱 Life Lesson</span>
+              <span>💡 Inspiration</span>
+            </div>
+            <span class="story-read-btn">Read Full Story →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 8. Rahim Miah -->
+      <a href="rahim-miah-rickshaw.html" class="story-card-link">
+        <div class="story-card reveal">
+          <div class="story-image">
+            <img src="images/pic-1.png" alt="Rahim Miah and the Rickshaw Worth a Fortune" loading="lazy">
+          </div>
+          <div class="story-card-content">
+            <h3>Rahim Miah and the Rickshaw Worth a Fortune.</h3>
+            <p>Rahim Miah, a poor rickshaw puller, spends almost his entire life believing that one lottery ticket will change his destiny. Then, one unbelievable day, he wins a crore taka. Suddenly, he has a luxury car, a magnificent house, generous friends, and endless demands for money.</p>
+            <p>But within four years, his fortune disappears. The people who once surrounded him vanish, and Rahim finds himself back on his old rickshaw. With his last ten taka in hand, he faces the lottery shop once again.</p>
+            <p>This time, however, Rahim must make the most important choice of his life: trust luck—or finally learn the value of financial wisdom. 💰🚲</p>
+            <div class="story-meta">
+              <span>📖 Fiction</span>
+              <span>💰 Money</span>
+              <span>🧠 Wisdom</span>
+              <span>🌱 Life Lesson</span>
+            </div>
+            <span class="story-read-btn">Read Full Story →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 9. The Value of a Signature -->
+      <a href="signature_story.html" class="story-card-link">
+        <div class="story-card reveal">
+          <div class="story-image">
+            <img src="images/signature.png" alt="The Value of a Signature" loading="lazy">
+          </div>
+          <div class="story-card-content">
+            <h3>The Value of a Signature</h3>
+            <p>A government employee's signature may look like nothing more than a stroke of ink—but what if it can change the lives of thousands? Bikash Babu, an experienced government employee, explains to Anik and Dipanwita why a public servant's signature is not personal property, but a symbol of the people's trust.</p>
+            <p>From birth certificates and education to land, employment, marriage, business, law, and courts, countless lives depend on official signatures. But when that signature is sold for money, corruption spreads far beyond one document.</p>
+            <p>Before handing his pen to Anik, Bikash leaves him with a powerful question: <strong>When power comes to you, will you sell its price—or accept its responsibility?</strong> ✍️⚖️</p>
+            <div class="story-meta">
+              <span>📖 Fiction</span>
+              <span>⚖️ Justice</span>
+              <span>✍️ Responsibility</span>
+              <span>🏛️ Public Service</span>
+            </div>
+            <span class="story-read-btn">Read Full Story →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 10. The Language of Silence -->
+      <a href="the-language-of-silence.html" class="story-card-link">
+        <div class="story-card reveal">
+          <div class="story-image">
+            <img src="images/nirobota.png" alt="The Language of Silence" loading="lazy">
+          </div>
+          <div class="story-card-content">
+            <h3>The Language of Silence</h3>
+            <p>Sarala was beautiful, educated, compassionate, and deeply loving—but she had never been able to speak. Again and again, marriage proposals failed when people discovered her condition.</p>
+            <p>At last, her parents found Arindam, an educated and humane young man. Fearing that the truth would end the relationship, they hid Sarala's condition and arranged the marriage without telling him.</p>
+            <p>On their wedding night, Arindam was heartbroken by the deception. But Sarala's diary revealed her fears, dreams, and one simple wish—to find someone who could hear her silence. Arindam must now decide whether to punish her for a truth she never chose to hide. 🤐❤️</p>
+            <div class="story-meta">
+              <span>📖 Fiction</span>
+              <span>❤️ Love</span>
+              <span>🤐 Silence</span>
+              <span>⚖️ Truth</span>
+            </div>
+            <span class="story-read-btn">Read Full Story →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 11. The Brahmin on Yama's Throne -->
+      <a href="the-brahmin-on-yamas-throne.html" class="story-card-link">
+        <div class="story-card reveal">
+          <div class="story-image">
+            <img src="images/yamraj.png" alt="The Brahmin on Yama's Throne" loading="lazy">
+          </div>
+          <div class="story-card-content">
+            <h3>The Brahmin on Yama's Throne</h3>
+            <p>A Brahmin sleeps on his rooftop—and wakes mid-air, carried away by Death's messenger. Thinking quickly, he forges a letter claiming to be Vishnu's envoy. Terrified of offending the gods, Yamaraj seats him on his own throne.</p>
+            <p>Drunk on borrowed power, the Brahmin begins sending sinners straight to heaven—until heaven overflows and Vishnu himself must intervene. Sent back to earth for what he believes is two days, he returns twelve years later, invisible, to watch his own family divide his wealth and forget his name.</p>
+            <p>What he does next—<strong>revenge or release</strong>—will decide whether power can ever truly change a man's soul.</p>
+            <div class="story-meta">
+              <span>📖 Fiction</span>
+              <span>⚖️ Karma</span>
+              <span>👑 Power</span>
+              <span>🌱 Wisdom</span>
+            </div>
+            <span class="story-read-btn">Read Full Story →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 12. Sukumar Chatterjee's Lost Umbrella -->
+      <a href="umbrella-story-index.html" class="story-card-link">
+        <div class="story-card reveal">
+          <div class="story-image">
+            <img src="images/umbrella.png" alt="Sukumar Chatterjee's Lost Umbrella" loading="lazy">
+          </div>
+          <div class="story-card-content">
+            <h3>Sukumar Chatterjee's Lost Umbrella</h3>
+            <p>A simple black umbrella, marked with two small carved letters, is accidentally left behind by retired Sukumar Chatterjee at a tea stall on a rainy afternoon. From that moment, it begins an unexpected journey—from one stranger to another, across towns and through countless lives.</p>
+            <p>It is bought, lost, sold, and sometimes given up by people facing difficult circumstances. Along the way, it witnesses kindness, poverty, love, sacrifice, and unforgettable human moments. Years pass, its colour fades, and its iron ribs grow old—but the mysterious letters remain.</p>
+            <p>Then, after passing through many hands, the umbrella comes face-to-face with someone from its past. <strong>Will it finally find its way back to Sukumar Babu?</strong> ☔</p>
+            <div class="story-meta">
+              <span>📖 Fiction</span>
+              <span>☔ Mystery</span>
+              <span>❤️ Humanity</span>
+              <span>🌱 Life Journey</span>
+            </div>
+            <span class="story-read-btn">Read Full Story →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 13. The Chair Speaks -->
+      <a href="the-chair-speaks-index.html" class="story-card-link">
+        <div class="story-card reveal">
+          <div class="story-image">
+            <img src="images/chair-1.png" alt="The Chair Speaks" loading="lazy">
+          </div>
+          <div class="story-card-content">
+            <h3>The Chair Speaks</h3>
+            <p>
+              A mysterious antique chair stands silently behind the desk of a
+              powerful government officer. For years, it has witnessed
+              corruption, bribery, fear, humiliation, and countless hidden
+              injustices. But one day, the chair awakens—and begins asking
+              questions that no corrupt official can escape.
+            </p>
+            <p>
+              As secrets buried for decades come to light, even those who
+              remained silent must face their own conscience. Is the chair
+              truly supernatural, or is it the embodiment of justice itself?
+            </p>
+            <p>
+              When power changes hands, a new officer takes the legendary seat
+              and discovers its greatest warning:
+              <strong>power is not a privilege—it is a responsibility.</strong>
+            </p>
+            <div class="story-meta">
+              <span>📖 Fiction</span>
+              <span>⚖️ Justice</span>
+              <span>🏛️ Power</span>
+              <span>🌱 Responsibility</span>
+            </div>
+            <span class="story-read-btn">Read Full Story →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 14. The Weight of Identity -->
+      <a href="weight-of-identity.html" class="story-card-link">
+        <div class="story-card reveal">
+          <div class="story-image">
+            <img src="images/weight-of-identity.png" alt="The Weight of Identity" loading="lazy">
+          </div>
+          <div class="story-card-content">
+            <h3>The Weight of Identity</h3>
+            <p>Ayan leaves behind a life of luxury to build an identity of his own, unaware that his father's dark past is waiting for him in the new city. A lost bag, a diary, a letter, and an old injustice slowly uncover a truth connecting several lives. As Ayan chooses between anger and humanity, another young man chooses revenge. A powerful story about identity, family, injustice, forgiveness, and the choices that shape who we truly become.</p>
+            <div class="story-meta">
+              <span>📖 Fiction</span>
+              <span>⚖️ Justice</span>
+              <span>🧬 Identity</span>
+              <span>❤️ Humanity</span>
+            </div>
+            <span class="story-read-btn">Read Full Story →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 15. Father Wanted to Live with Joy Too -->
+      <a href="father-too-wanted-to-live-in-laughter-and-joy.html" class="story-card-link">
+        <div class="story-card reveal">
+          <div class="story-image">
+            <img src="images/baba.png" alt="Father Wanted to Live with Joy Too" loading="lazy">
+          </div>
+          <div class="story-card-content">
+            <h3>Father Wanted to Live with Joy Too</h3>
+            <p>All his life, Haripada had quietly sacrificed his own wishes, comforts and happiness for his children. One day, lying alone at home in poor health, memories of his wife, his children and the old days return to him—especially the simple joy of sitting with his beloved ektara.</p>
+            <p>His children had done many things for him, but perhaps they had missed what he needed most—time, a little conversation, a cup of tea and someone to sit beside him. After his death, an old notebook and the sound of the ektara reveal a painful truth.</p>
+            <p>This story reminds us that parents are not merely responsibilities. They are human beings with dreams, emotions, wishes and a desire to enjoy life. Along with caring for them, give them your time, your words and your presence.</p>
+            <div class="story-meta">
+              <span>📖 Life Story</span>
+              <span>❤️ Family</span>
+              <span>🎵 Ektara</span>
+              <span>🌿 Humanity</span>
+            </div>
+            <span class="story-read-btn">Read the Full Story →</span>
+          </div>
+        </div>
+      </a>
+
+     <br>
+<!-- Small Stories -->
+<div class="story-card exam-card">
   <span class="story-icon">📖</span>
 
   <h3>Small Stories, Big Lessons</h3>
 
   <p>
-    Seventeen short stories, each carrying a simple but meaningful life lesson.
-    Explore stories about choice, justice, safety, courage, honesty, trust,
-    perseverance, nature and more — each designed to inspire reflection and
-    learning in just a few minutes.
+    Explore seventeen short stories, each carrying a meaningful life lesson.
+    Discover stories about choice, justice, safety, courage, honesty, trust,
+    perseverance, nature and more. Learn valuable lessons through short reading.
   </p>
 
   <div class="story-meta">
     📚 17 Stories · Life Lessons · Short Reading
   </div>
 
-  <span class="story-btn">
+  <a href="small-story-index.html" class="story-btn">
     Read Stories →
-  </span>
-
+  </a>
 </div>
-
-      <div class="story-card">
-        <span class="story-icon">🏭</span>
-        <h3>Nabajagaran: The Renaissance</h3>
-        <p>A powerful story of integrity, corruption, mystery and renewal. Arindam Sen sets out to rebuild a troubled factory with honesty and quality, but soon uncovers hidden corruption, secret pipelines and dangerous conspiracies. His journey becomes a story of courage, trust and a town rising again.</p>
-        <div class="story-meta">📖 8 Chapters · 32 Parts · Industrial Drama</div>
-        <a href="https://nabajagaran.netlify.app/" class="story-btn" target="_blank" rel="noopener">Read Story →</a>
-      </div>
-
-      <div class="story-card">
-        <span class="story-icon">🏋️</span>
-        <h3>The Weight He Carried</h3>
-        <p>Follow Robi, a young railway station porter, on his remarkable journey from poverty and hard work to the Olympic podium. A story of determination, resilience, betrayal, and the strength to never give up.</p>
-        <div class="story-meta">📖 5 Parts · 30 Chapters · Sports Fiction</div>
-        <a href="https://rabi-station-novel.netlify.app/" class="story-btn" target="_blank" rel="noopener">Read Novel →</a>
-      </div>
-
-      <div class="story-card">
-        <span class="story-icon">🌟</span>
-        <h3>Meghla's Journey</h3>
-        <p>Follow Meghla through a journey of struggle, humiliation, mystery and determination. As hidden evidence, conspiracies and unexpected turns unfold, she refuses to give up in her search for truth and justice.</p>
-        <div class="story-meta">📖 10 Parts · 46 Episodes · Mystery Drama</div>
-        <a href="https://atmasamman.netlify.app/" class="story-btn" target="_blank" rel="noopener">Read Novel →</a>
-      </div>
-
-      <div class="story-card">
-        <span class="story-icon">🌳</span>
-        <h3>The Debt of Roots</h3>
-        <p>Arun returns to his roots after years abroad and begins to discover a deeper meaning of success. Guided by his father's wisdom, his mother's quiet sacrifice and the influence of teachers and mentors, he learns that true wealth lies in the lives we touch and the values we leave behind.</p>
-        <div class="story-meta">📖 10 Parts · 50 Chapters · Inspirational Fiction</div>
-        <a href="https://the-debt-of-roots.netlify.app/index-en.html" class="story-btn" target="_blank" rel="noopener">Read Novel →</a>
-      </div>
-
       <div class="story-card exam-card">
         <span class="story-icon">🎓</span>
         <h3>Story &amp; Novel Exam</h3>
@@ -333,6 +680,7 @@
         <div class="story-meta">📝 Questions · Answers · Certificate</div>
         <a href="story-novel-exam.html" class="story-btn">Take the Exam →</a>
       </div>
+
     </div>
   </div>
 </section>
@@ -407,6 +755,26 @@
   </div>
   <p>Created &amp; Developed by <strong style="color:var(--gold-light);">Surajit Roy</strong> · Learn · Play · Explore · Grow</p>
 </footer>
+
+<!-- Scroll-reveal (cards stay visible if this script cannot run) -->
+<script>
+(function () {
+  var els = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) {
+    els.forEach(function (el) { el.classList.add("in-view"); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in-view");
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  els.forEach(function (el) { io.observe(el); });
+})();
+</script>
 
 </body>
 </html>
