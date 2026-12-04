@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Surajit Roy" name="author"/>
+<meta content="© Surajit Roy" name="copyright"/>
+<meta content="index,follow" name="robots"/>
+<title>Earth Beneath Your Feet — The Living Planet</title>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-EC8BPWZDWC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-EC8BPWZDWC');
+</script>
+<meta content="fDyEKiSXue5cIsS7SGLU15BpPCVqkLNuuoRmGpaHEL8" name="google-site-verification"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Playfair+Display:ital,wght@0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --deep: #0a0d1a;
+    --mantle: #1a0d2e;
+    --magma: #c0392b;
+    --lava: #e67e22;
+    --amber: #f39c12;
+    --crust: #2ecc71;
+    --ocean: #1abc9c;
+    --sky: #3498db;
+    --cosmic: #9b59b6;
+    --pale: #ecf0f1;
+    --muted: #bdc3c7;
+    --card-bg: rgba(255,255,255,0.04);
+    --card-border: rgba(255,255,255,0.08);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--deep);
+    color: var(--pale);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    overflow-x: hidden;user-select:none;
+  }
+
+  /* ── SCROLL PROGRESS BAR ── */
+  #progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    z-index: 9999;
+    background: linear-gradient(90deg, #c0392b, #e67e22, #f39c12);
+    transition: width 0.1s linear;
+    box-shadow: 0 0 8px rgba(230,126,34,0.6);
+  }
+
+  /* ── STAR CANVAS ── */
+  #star-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.55;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 4rem 2rem;
+    background: radial-gradient(ellipse at 50% 80%, #3b0a00 0%, #0a0d1a 65%);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 50%, rgba(192,57,43,0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 30%, rgba(52,152,219,0.10) 0%, transparent 45%);
+    pointer-events: none;
+  }
+  .earth-rings {
+    position: absolute;
+    bottom: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #5a3a1a 0%, #2e1a08 30%, #1a0d02 60%, #0a0d1a 100%);
+    box-shadow: 0 0 0 2px rgba(192,57,43,0.3), 0 0 60px rgba(192,57,43,0.25), 0 0 120px rgba(192,57,43,0.10);
+    animation: breathe 6s ease-in-out infinite;
+    z-index: 0;
+  }
+  @keyframes breathe {
+    0%,100%{box-shadow:0 0 0 2px rgba(192,57,43,0.3),0 0 60px rgba(192,57,43,0.25),0 0 120px rgba(192,57,43,0.10);}
+    50%{box-shadow:0 0 0 2px rgba(192,57,43,0.5),0 0 80px rgba(192,57,43,0.35),0 0 160px rgba(192,57,43,0.18);}
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 760px; }
+  .hero-eyebrow {
+    font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--lava); margin-bottom: 1.25rem; font-weight: 500;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 700; line-height: 1.05; margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, #ffffff 0%, #e8c99a 50%, var(--lava) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .hero-subtitle {
+    font-size: 1.1rem; color: var(--muted);
+    max-width: 540px; margin: 0 auto 2.5rem; font-weight: 300;
+  }
+  .scroll-hint {
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(255,255,255,0.3); display: flex; align-items: center;
+    gap: 0.5rem; justify-content: center; margin-top: 2rem;
+    animation: fadeUpDown 2.5s ease-in-out infinite;
+  }
+  @keyframes fadeUpDown {
+    0%,100%{opacity:0.3;transform:translateY(0);}
+    50%{opacity:0.7;transform:translateY(6px);}
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,13,26,0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--card-border);
+    padding: 0.75rem 2rem; display: flex; gap: 0.5rem;
+    justify-content: center; flex-wrap: wrap;
+  }
+  nav a {
+    color: var(--muted); text-decoration: none; font-size: 0.78rem;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    padding: 0.35rem 0.75rem; border-radius: 100px; transition: all 0.2s;
+  }
+  nav a:hover, nav a.active { color: white; background: var(--card-bg); }
+
+  /* ── SECTIONS ── */
+  section { max-width: 900px; margin: 0 auto; padding: 5rem 2rem; position: relative; z-index: 1; }
+  .section-tag {
+    display: inline-block; font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    padding: 0.3rem 0.9rem; border-radius: 100px; margin-bottom: 1.25rem;
+  }
+  .tag-magma { background:rgba(192,57,43,0.2);color:#e74c3c;border:1px solid rgba(192,57,43,0.3); }
+  .tag-ocean { background:rgba(26,188,156,0.15);color:#1abc9c;border:1px solid rgba(26,188,156,0.3); }
+  .tag-cosmic { background:rgba(155,89,182,0.15);color:#a29bfe;border:1px solid rgba(155,89,182,0.3); }
+  .tag-amber { background:rgba(243,156,18,0.15);color:#f39c12;border:1px solid rgba(243,156,18,0.3); }
+  .tag-sky { background:rgba(52,152,219,0.15);color:#3498db;border:1px solid rgba(52,152,219,0.3); }
+  .tag-crust { background:rgba(46,204,113,0.15);color:#2ecc71;border:1px solid rgba(46,204,113,0.3); }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem,4.5vw,3rem); font-weight: 700;
+    line-height: 1.15; margin-bottom: 1.25rem;
+  }
+  p { color: rgba(236,240,241,0.82); margin-bottom: 1.1rem; }
+  p:last-of-type { margin-bottom: 0; }
+
+  /* ── INTERACTIVE EARTH CROSS-SECTION ── */
+  .earth-cross-section {
+    margin: 3rem 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+  .earth-svg-wrap { position: relative; display: flex; justify-content: center; }
+  .earth-svg-wrap svg { width: 100%; max-width: 320px; cursor: pointer; }
+  .layer-slice {
+    transition: opacity 0.25s, filter 0.25s;
+    cursor: pointer;
+  }
+  .layer-slice:hover, .layer-slice.active { filter: brightness(1.4); opacity: 1; }
+  .layer-slice:not(.active):not(:hover) { opacity: 0.82; }
+
+  .layer-info-panel {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 1.75rem;
+    min-height: 200px;
+    transition: all 0.3s;
+  }
+  .layer-info-panel .lip-tag {
+    display: inline-block;
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; padding: 0.2rem 0.7rem;
+    border-radius: 100px; margin-bottom: 0.85rem;
+  }
+  .layer-info-panel h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .layer-info-panel .lip-depth { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.75rem; }
+  .layer-info-panel p { font-size: 0.88rem; color: rgba(255,255,255,0.7); margin: 0; }
+  .lip-hint { font-size: 0.78rem; color: rgba(255,255,255,0.35); margin-top: 1rem; font-style: italic; }
+
+  @media(max-width:640px){
+    .earth-cross-section { grid-template-columns: 1fr; }
+    .earth-svg-wrap svg { max-width: 240px; }
+  }
+
+  /* ── BOUNDARY ANIMATIONS ── */
+  .boundary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 2.5rem 0; }
+  .boundary { border-radius: 14px; padding: 1.75rem; position: relative; overflow: hidden; }
+  .b-convergent { background: linear-gradient(135deg,#2d1b00,#1a0a00); border:1px solid rgba(192,57,43,0.3); }
+  .b-divergent  { background: linear-gradient(135deg,#001a2d,#00111a); border:1px solid rgba(52,152,219,0.3); }
+  .b-transform  { background: linear-gradient(135deg,#1a002d,#0d0019); border:1px solid rgba(155,89,182,0.3); }
+  .boundary h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .boundary p { font-size: 0.875rem; color: rgba(255,255,255,0.6); margin: 0; }
+
+  /* Plate animation area */
+  .plate-anim {
+    height: 54px;
+    position: relative;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    border-radius: 8px;
+  }
+  .plate {
+    position: absolute;
+    height: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  /* Convergent */
+  .pa-conv .plate-a {
+    width: 44%; left: 2%;
+    background: linear-gradient(90deg, #8b1a00, #c0392b);
+    animation: conv-a 2.5s ease-in-out infinite;
+  }
+  .pa-conv .plate-b {
+    width: 44%; right: 2%;
+    background: linear-gradient(270deg, #8b1a00, #c0392b);
+    animation: conv-b 2.5s ease-in-out infinite;
+  }
+  .pa-conv .plate-mountain {
+    position: absolute; left: 50%; transform: translateX(-50%) translateY(-50%);
+    top: 50%; font-size: 1.1rem;
+    animation: mountain-rise 2.5s ease-in-out infinite;
+  }
+  @keyframes conv-a { 0%,100%{left:2%} 50%{left:10%} }
+  @keyframes conv-b { 0%,100%{right:2%} 50%{right:10%} }
+  @keyframes mountain-rise { 0%,100%{transform:translateX(-50%) translateY(-40%) scale(1)} 50%{transform:translateX(-50%) translateY(-60%) scale(1.2)} }
+
+  /* Divergent */
+  .pa-div .plate-a {
+    width: 40%; left: 8%;
+    background: linear-gradient(90deg, #003d5c, #3498db);
+    animation: div-a 2.5s ease-in-out infinite;
+  }
+  .pa-div .plate-b {
+    width: 40%; right: 8%;
+    background: linear-gradient(270deg, #003d5c, #3498db);
+    animation: div-b 2.5s ease-in-out infinite;
+  }
+  .pa-div .plate-magma {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    top: 0; width: 14%; height: 100%;
+    background: linear-gradient(180deg, rgba(230,126,34,0.9), rgba(192,57,43,0.6));
+    animation: magma-up 2.5s ease-in-out infinite;
+    border-radius: 2px;
+  }
+  @keyframes div-a { 0%,100%{left:8%} 50%{left:2%} }
+  @keyframes div-b { 0%,100%{right:8%} 50%{right:2%} }
+  @keyframes magma-up {
+    0%,100%{opacity:0.5;height:60%;top:40%;}
+    50%{opacity:1;height:100%;top:0;}
+  }
+
+  /* Transform */
+  .pa-trans .plate-a {
+    width: 42%; left: 4%; top: 30%;
+    background: linear-gradient(90deg, #2d0045, #9b59b6);
+    animation: trans-a 2.5s ease-in-out infinite;
+  }
+  .pa-trans .plate-b {
+    width: 42%; right: 4%; top: 55%;
+    background: linear-gradient(270deg, #2d0045, #9b59b6);
+    animation: trans-b 2.5s ease-in-out infinite;
+  }
+  @keyframes trans-a { 0%,100%{left:4%} 50%{left:-4%} }
+  @keyframes trans-b { 0%,100%{right:4%} 50%{right:-4%} }
+
+  /* ── HIGHLIGHT BOXES ── */
+  .highlight { border-radius: 14px; padding: 2rem; margin: 2.5rem 0; border-left: 4px solid; position: relative; }
+  .highlight-magma { background: rgba(192,57,43,0.1); border-color: var(--magma); }
+  .highlight-ocean { background: rgba(26,188,156,0.1); border-color: var(--ocean); }
+  .highlight-amber { background: rgba(243,156,18,0.1); border-color: var(--amber); }
+  .highlight-cosmic { background: rgba(155,89,182,0.1); border-color: var(--cosmic); }
+  .highlight h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .highlight p { font-size: 0.9rem; color: rgba(255,255,255,0.75); margin: 0; }
+
+  /* ── CARDS ── */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin: 2.5rem 0; }
+  .card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px; padding: 1.75rem; transition: transform 0.2s, border-color 0.2s; }
+  .card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.18); }
+  .card-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.6rem; }
+  .card p { font-size: 0.875rem; color: rgba(236,240,241,0.65); margin: 0; }
+
+  /* ── TIMELINE / CLOCK ── */
+  .clock-items { display: flex; flex-direction: column; gap: 0.75rem; margin: 2rem 0; }
+  .clock-item {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 0.9rem 1.25rem;
+    background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 10px;
+    transition: border-color 0.2s;
+  }
+  .clock-item:hover { border-color: rgba(255,255,255,0.15); }
+  .clock-time { font-weight: 700; font-size: 1.1rem; min-width: 90px; }
+  .clock-desc { font-size: 0.9rem; color: rgba(255,255,255,0.75); }
+
+  /* ── COUNT-UP STATS ── */
+  .countup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; margin: 2.5rem 0; }
+  .countup-card {
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: 14px; padding: 1.75rem; text-align: center;
+  }
+  .countup-value {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 700; line-height: 1; display: block;
+    margin-bottom: 0.4rem;
+  }
+  .countup-unit { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; display: block; margin-bottom: 0.5rem; }
+  .countup-label { font-size: 0.82rem; color: rgba(255,255,255,0.55); }
+
+  /* ── STAT BARS ── */
+  .stat-row { display: flex; flex-direction: column; gap: 1rem; margin: 2.5rem 0; }
+  .stat-item { display: flex; flex-direction: column; gap: 0.35rem; }
+  .stat-label { font-size: 0.8rem; color: var(--muted); font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; display: flex; justify-content: space-between; }
+  .stat-bar { height: 6px; background: rgba(255,255,255,0.08); border-radius: 100px; overflow: hidden; }
+  .stat-fill { height: 100%; border-radius: 100px; width: 0; transition: width 1.8s cubic-bezier(0.16,1,0.3,1); }
+
+  /* ── SEPARATOR / BANNERS ── */
+  .sep { max-width: 900px; margin: 0 auto; padding: 0 2rem; border: none; border-top: 1px solid var(--card-border); }
+  .full-banner { padding: 5rem 2rem; text-align: center; position: relative; overflow: hidden; z-index: 1; }
+  .banner-pangaea { background: radial-gradient(ellipse at center, #1a0a2e 0%, #0a0d1a 70%); }
+  .banner-india { background: radial-gradient(ellipse at center, #0a1a10 0%, #0a0d1a 70%); }
+  .full-banner h2 { max-width: 680px; margin: 0 auto 1.25rem; }
+  .full-banner p { max-width: 600px; margin: 0 auto 1rem; }
+  .speed-pills { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 2rem 0; justify-content: center; }
+  .pill { display: flex; flex-direction: column; align-items: center; padding: 1.25rem 1.75rem; border-radius: 14px; background: var(--card-bg); border: 1px solid var(--card-border); min-width: 160px; }
+  .pill-value { font-size: 1.6rem; font-weight: 700; line-height: 1; }
+  .pill-label { font-size: 0.75rem; color: var(--muted); margin-top: 0.35rem; text-align: center; }
+
+  footer { text-align: center; padding: 3rem 2rem; border-top: 1px solid var(--card-border); color: rgba(255,255,255,0.25); font-size: 0.8rem; letter-spacing: 0.05em; position: relative; z-index: 1; }
+
+  /* Fade-in on scroll */
+  .fade-in { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── EXTINCTION TIMELINE ── */
+  .extinction-timeline { display: flex; flex-direction: column; gap: 0; margin: 2.5rem 0; position: relative; }
+  .extinction-timeline::before {
+    content: ''; position: absolute; left: 28px; top: 0; bottom: 0; width: 2px;
+    background: linear-gradient(180deg, #e74c3c, #9b59b6, #3498db);
+    opacity: 0.3; border-radius: 2px;
+  }
+  .ext-item {
+    display: flex; gap: 1.5rem; padding: 1.5rem 0; position: relative; align-items: flex-start;
+  }
+  .ext-dot {
+    width: 58px; height: 58px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; position: relative; z-index: 1; border: 2px solid;
+  }
+  .ext-body { flex: 1; padding-top: 0.2rem; }
+  .ext-body h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.2rem; }
+  .ext-meta { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.45rem; font-weight: 600; }
+  .ext-body p { font-size: 0.875rem; color: rgba(255,255,255,0.62); margin: 0; }
+  .ext-loss {
+    display: inline-block; font-size: 0.7rem; font-weight: 700;
+    padding: 0.15rem 0.6rem; border-radius: 100px;
+    margin-bottom: 0.4rem; letter-spacing: 0.05em;
+  }
+
+  /* ── FUTURE EARTH ── */
+  .future-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.25rem; margin: 2.5rem 0; }
+  .future-card {
+    border-radius: 14px; padding: 1.75rem; position: relative; overflow: hidden;
+    border: 1px solid var(--card-border); background: var(--card-bg);
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .future-card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.18); }
+  .future-time {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 700; line-height: 1;
+    margin-bottom: 0.35rem;
+  }
+  .future-timeunit { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 0.85rem; }
+  .future-card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .future-card p { font-size: 0.85rem; color: rgba(255,255,255,0.62); margin: 0; }
+  .future-card::after {
+    content: ''; position: absolute; inset: 0; opacity: 0.04;
+    background: linear-gradient(135deg, white, transparent);
+    pointer-events: none;
+  }
+
+  @media(max-width:600px){
+    .plate-anim { height: 44px; }
+    .ext-item { gap: 1rem; }
+    .ext-dot { width: 44px; height: 44px; font-size: 1.1rem; }
+  }
+</style>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1034022057999423"></script><link href="https://myskillgame.netlify.app/11-7-26 website/earth-interior.html" rel="canonical"/></head>
+<body>
+<!-- SCROLL PROGRESS -->
+<div id="progress"></div>
+<!-- STAR CANVAS -->
+<canvas id="star-canvas"></canvas>
+<!-- HERO -->
+<div class="hero">
+<div class="earth-rings"></div>
+<div class="hero-content">
+<p class="hero-eyebrow">
+    The Story of a Living Planet • MySkillGame Platform
+</p>
+<h1>The World Beneath Your Feet</h1>
+<p class="hero-subtitle">Earth's surface looks still and silent — but underneath, a slow, titanic drama has been reshaping continents for 4.5 billion years.</p>
+<div class="scroll-hint">▾   scroll to explore</div>
+</div>
+</div>
+<!-- NAV -->
+<nav id="main-nav">
+<a href="#structure">Structure</a>
+<a href="#tectonics">Tectonics</a>
+<a href="#pangaea">Pangaea</a>
+<a href="#india">Indian Plate</a>
+<a href="#volcanoes">Volcanoes</a>
+<a href="#timescale">Deep Time</a>
+<a href="#motion">Right Now</a>
+<a href="#extinctions">Extinctions</a>
+<a href="#future">Future Earth</a>
+</nav>
+<!-- EARTH IS ALIVE -->
+<section id="structure">
+<span class="section-tag tag-magma fade-in">The Living Planet</span>
+<h2 class="fade-in">Earth Is Still Burning</h2>
+<p class="fade-in">About 4.54 billion years ago, Earth was born as a massive sphere of molten rock. A large fraction of that original heat still pulses inside — replenished continuously by the radioactive decay of uranium, thorium, and potassium. It is this heat engine that keeps our planet geologically alive.</p>
+<!-- INTERACTIVE SVG CROSS-SECTION -->
+<div class="earth-cross-section fade-in">
+<div class="earth-svg-wrap">
+<svg id="earth-svg" viewbox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+<!-- Outer Glow -->
+<defs>
+<radialgradient cx="42%" cy="36%" id="crustGrad" r="50%">
+<stop offset="0%" stop-color="#4a7c59"></stop>
+<stop offset="100%" stop-color="#1a3d2a"></stop>
+</radialgradient>
+<radialgradient cx="42%" cy="36%" id="mantleGrad" r="50%">
+<stop offset="0%" stop-color="#8b3a00"></stop>
+<stop offset="100%" stop-color="#4a1e00"></stop>
+</radialgradient>
+<radialgradient cx="42%" cy="36%" id="outerCoreGrad" r="50%">
+<stop offset="0%" stop-color="#c0392b"></stop>
+<stop offset="100%" stop-color="#7d1f1f"></stop>
+</radialgradient>
+<radialgradient cx="42%" cy="36%" id="innerCoreGrad" r="50%">
+<stop offset="0%" stop-color="#f39c12"></stop>
+<stop offset="100%" stop-color="#c0392b"></stop>
+</radialgradient>
+<filter id="glow">
+<fegaussianblur result="blur" stddeviation="3"></fegaussianblur>
+<femerge><femergenode in="blur"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge>
+</filter>
+<clippath id="halfClip">
+<rect height="300" width="150" x="150" y="0"></rect>
+</clippath>
+</defs>
+<!-- Full circles (left half) -->
+<circle class="layer-slice" cx="150" cy="150" data-layer="crust" fill="url(#crustGrad)" r="140"></circle>
+<circle class="layer-slice" cx="150" cy="150" data-layer="mantle" fill="url(#mantleGrad)" r="115"></circle>
+<circle class="layer-slice" cx="150" cy="150" data-layer="outercore" fill="url(#outerCoreGrad)" r="68"></circle>
+<circle class="layer-slice" cx="150" cy="150" data-layer="innercore" fill="url(#innerCoreGrad)" filter="url(#glow)" r="34"></circle>
+<!-- Right half: cutaway lines -->
+<g clip-path="url(#halfClip)">
+<circle cx="150" cy="150" fill="url(#crustGrad)" r="140" stroke="rgba(255,255,255,0.15)" stroke-width="0.5"></circle>
+<circle cx="150" cy="150" fill="url(#mantleGrad)" r="115" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"></circle>
+<circle cx="150" cy="150" fill="url(#outerCoreGrad)" r="68" stroke="rgba(255,255,255,0.25)" stroke-width="0.5"></circle>
+<circle cx="150" cy="150" fill="url(#innerCoreGrad)" filter="url(#glow)" r="34" stroke="rgba(255,255,255,0.3)" stroke-width="0.5"></circle>
+<!-- Cutaway vertical line -->
+<line stroke="rgba(255,255,255,0.12)" stroke-width="1" x1="150" x2="150" y1="10" y2="290"></line>
+</g>
+<!-- Click-area overlays (invisible, full circles) -->
+<circle class="layer-slice" cx="150" cy="150" data-layer="crust" fill="transparent" r="140" style="cursor:pointer;"></circle>
+<circle class="layer-slice" cx="150" cy="150" data-layer="mantle" fill="transparent" r="115" style="cursor:pointer;"></circle>
+<circle class="layer-slice" cx="150" cy="150" data-layer="outercore" fill="transparent" r="68" style="cursor:pointer;"></circle>
+<circle class="layer-slice" cx="150" cy="150" data-layer="innercore" fill="transparent" r="34" style="cursor:pointer;"></circle>
+<!-- Layer labels on right cutaway side -->
+<text fill="rgba(255,255,255,0.7)" font-family="Space Grotesk,sans-serif" font-size="9" text-anchor="middle" x="225" y="38">Crust</text>
+<line stroke="rgba(255,255,255,0.25)" stroke-width="0.8" x1="213" x2="195" y1="42" y2="58"></line>
+<text fill="rgba(255,255,255,0.7)" font-family="Space Grotesk,sans-serif" font-size="9" text-anchor="middle" x="256" y="100">Mantle</text>
+<line stroke="rgba(255,255,255,0.25)" stroke-width="0.8" x1="244" x2="222" y1="104" y2="112"></line>
+<text fill="rgba(255,255,255,0.7)" font-family="Space Grotesk,sans-serif" font-size="9" text-anchor="middle" x="258" y="168">Outer Core</text>
+<line stroke="rgba(255,255,255,0.25)" stroke-width="0.8" x1="241" x2="220" y1="164" y2="158"></line>
+<text fill="rgba(255,255,255,0.7)" font-family="Space Grotesk,sans-serif" font-size="9" text-anchor="middle" x="228" y="218">Inner Core</text>
+<line stroke="rgba(255,255,255,0.25)" stroke-width="0.8" x1="216" x2="184" y1="212" y2="174"></line>
+</svg>
+</div>
+<div class="layer-info-panel" id="layer-panel">
+<span class="lip-tag" id="lip-tag" style="background:rgba(46,204,113,0.2);color:#2ecc71;border:1px solid rgba(46,204,113,0.3);">Crust</span>
+<h3 id="lip-title">Crust</h3>
+<p class="lip-depth" id="lip-depth">0 – 70 km deep</p>
+<p id="lip-desc">The thin rocky shell where all life exists. Oceanic crust is only 5–10 km thick; continental crust up to 70 km. Broken into tectonic plates, it floats on the denser mantle below.</p>
+<p class="lip-hint">← Click any layer to explore</p>
+</div>
+</div>
+<div class="highlight highlight-magma fade-in">
+<h3>Recent discovery</h3>
+<p>Research suggests the inner core may spin at a slightly different rate from the rest of the planet — a subtle differential rotation that scientists are still actively studying.</p>
+</div>
+</section>
+<hr class="sep"/>
+<!-- PLATE TECTONICS -->
+<section id="tectonics">
+<span class="section-tag tag-sky fade-in">Plate Tectonics</span>
+<h2 class="fade-in">The Crust Is Not One Piece</h2>
+<p class="fade-in">Earth's crust is broken into about a dozen large tectonic plates and several smaller ones. Driven by convection in the mantle below, they drift a few millimetres to centimetres per year. Three things happen at plate boundaries — and each has dramatic consequences.</p>
+<div class="boundary-grid fade-in">
+<div class="boundary b-convergent">
+<div class="plate-anim pa-conv">
+<div class="plate plate-a">▶ plate</div>
+<div class="plate plate-b">plate ◀</div>
+<div class="plate-mountain">🏔</div>
+</div>
+<h3>Convergent Boundary</h3>
+<p>Two plates collide. One may dive below the other (subduction), or both crumple upward into mountain ranges. <em>The Himalayas were born this way.</em></p>
+</div>
+<div class="boundary b-divergent">
+<div class="plate-anim pa-div">
+<div class="plate plate-a">plate ◀</div>
+<div class="plate-magma"></div>
+<div class="plate plate-b">▶ plate</div>
+</div>
+<h3>Divergent Boundary</h3>
+<p>Two plates pull apart. Magma rises to fill the gap, creating brand-new seafloor. <em>The Mid-Atlantic Ridge stretches ~65,000 km along the ocean floor.</em></p>
+</div>
+<div class="boundary b-transform">
+<div class="plate-anim pa-trans">
+<div class="plate plate-a">▶ plate A</div>
+<div class="plate plate-b">◀ plate B</div>
+</div>
+<h3>Transform Boundary</h3>
+<p>Two plates grind sideways past each other, storing elastic energy until it snaps — an earthquake. <em>The San Andreas Fault is a famous example.</em></p>
+</div>
+</div>
+<div class="highlight highlight-ocean fade-in">
+<h3>The "Rivers of Stone"</h3>
+<p>The mantle is not liquid lava. Most of it is hot solid rock — but over millions of years, it flows so slowly that scientists poetically call it a river of stone. Its speed: just a few centimetres per year. Yet over billions of years, that quiet motion has redrawn every map on Earth.</p>
+</div>
+</section>
+<hr class="sep"/>
+<!-- PANGAEA -->
+<div class="full-banner banner-pangaea" id="pangaea">
+<span class="section-tag tag-cosmic fade-in">300 Million Years Ago</span>
+<h2 class="fade-in" style="font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);">Once, There Was Only One</h2>
+<p class="fade-in">About 300 million years ago, almost all of Earth's landmass was joined in a single supercontinent — <strong>Pangaea</strong>. Tectonic forces slowly tore it apart, eventually creating the continents we see today.</p>
+<p class="fade-in">India, Africa, and South America were once neighbours, pressed against each other. The matching fossil records and identical rock strata on opposite sides of the Atlantic confirmed what seemed impossible: the continents drift.</p>
+<div class="speed-pills fade-in" style="margin-top:2.5rem;">
+<div class="pill"><span class="pill-value" style="color:#e74c3c;">~300 Ma</span><span class="pill-label">Pangaea fully formed</span></div>
+<div class="pill"><span class="pill-value" style="color:#3498db;">~175 Ma</span><span class="pill-label">Pangaea begins to break apart</span></div>
+<div class="pill"><span class="pill-value" style="color:#2ecc71;">Today</span><span class="pill-label">Still drifting, still changing</span></div>
+</div>
+</div>
+<hr class="sep"/>
+<!-- INDIAN PLATE -->
+<div class="full-banner banner-india" id="india">
+<span class="section-tag tag-crust fade-in">The Indian Plate</span>
+<h2 class="fade-in" style="font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);">India's Extraordinary Journey</h2>
+<p class="fade-in">Present-day India was once in the Southern Hemisphere. Around 120–140 million years ago, the Indian Plate broke away from the ancient supercontinent Gondwana and began racing northward — thought to have been among the fastest-moving major tectonic plates known in the geological record.</p>
+<p class="fade-in">When it finally collided with the Eurasian Plate, the impact crumpled the crust skyward, raising the Himalayas. Mount Everest still grows a few millimetres every year because the plates are still pushing.</p>
+<div class="highlight highlight-amber fade-in" style="max-width:600px;margin:2rem auto 0;text-align:left;">
+<h3>📍 You are moving right now</h3>
+<p>If you're standing in West Bengal — Bishnupur, Bankura, anywhere — you are on the Indian Tectonic Plate. It is moving northward at roughly 4–5 cm per year. You feel nothing, but geologically, you are travelling.</p>
+</div>
+</div>
+<hr class="sep"/>
+<!-- VOLCANOES -->
+<section id="volcanoes">
+<span class="section-tag tag-magma fade-in">Supervolcanoes</span>
+<h2 class="fade-in">Beyond Ordinary Volcanoes</h2>
+<p class="fade-in">A regular volcano can devastate a region. A supervolcano can alter the planet's climate. The most monitored example is Yellowstone Caldera in North America — a vast magma reservoir that has erupted catastrophically multiple times in geologic history.</p>
+<div class="cards fade-in">
+<div class="card"><div class="card-icon">🌋</div><h3>Ash Coverage</h3><p>A full Yellowstone eruption could blanket thousands of square kilometres in thick volcanic ash, making large swaths of land temporarily uninhabitable.</p></div>
+<div class="card"><div class="card-icon">☀️</div><h3>Dimmed Sunlight</h3><p>Ash and sulfur dioxide injected into the stratosphere would scatter incoming solar radiation, temporarily cooling global temperatures — a "volcanic winter."</p></div>
+<div class="card"><div class="card-icon">🔬</div><h3>Scientists Monitor Continuously</h3><p>A network of seismographs, GPS sensors, and gas monitors keeps constant watch. Scientists say the chance of a near-future catastrophic eruption is very low.</p></div>
+</div>
+</section>
+<hr class="sep"/>
+<!-- DEEP TIME CLOCK -->
+<section id="timescale">
+<span class="section-tag tag-cosmic fade-in">Deep Time</span>
+<h2 class="fade-in">If Earth's History Were a Single Day</h2>
+<p class="fade-in">Compress 4.54 billion years into 24 hours and the result is humbling. Human civilisation barely registers as a sliver at the very end of the day.</p>
+<div class="clock-items fade-in">
+<div class="clock-item"><span class="clock-time" style="color:#e74c3c;">00:00</span><span class="clock-desc">Earth forms from colliding dust and rock — a ball of magma.</span></div>
+<div class="clock-item"><span class="clock-time" style="color:#e67e22;">~04:00</span><span class="clock-desc">First life appears — single-celled organisms in the early ocean.</span></div>
+<div class="clock-item"><span class="clock-time" style="color:#f39c12;">~17:30</span><span class="clock-desc">First complex multi-celled organisms. The Cambrian explosion.</span></div>
+<div class="clock-item"><span class="clock-time" style="color:#2ecc71;">23:00</span><span class="clock-desc">Dinosaurs arrive and rule the land, sea, and sky.</span></div>
+<div class="clock-item"><span class="clock-time" style="color:#1abc9c;">23:40</span><span class="clock-desc">Dinosaurs go extinct — a meteor impact ends the Cretaceous.</span></div>
+<div class="clock-item"><span class="clock-time" style="color:#3498db;">23:59:58</span><span class="clock-desc">Modern humans walk the Earth for the first time.</span></div>
+<div class="clock-item"><span class="clock-time" style="color:#9b59b6;">23:59:59.9</span><span class="clock-desc">All of recorded human history — every civilisation, war, invention.</span></div>
+</div>
+</section>
+<hr class="sep"/>
+<!-- RIGHT NOW — COUNT-UP + STAT BARS -->
+<section id="motion">
+<span class="section-tag tag-amber fade-in">This Very Moment</span>
+<h2 class="fade-in">You Are Hurtling Through Space</h2>
+<p class="fade-in">Everything around you feels motionless. It is not. Right now, as you read this:</p>
+<!-- COUNT-UP CARDS -->
+<div class="countup-grid fade-in" id="countup-grid">
+<div class="countup-card">
+<span class="countup-value" data-suffix="" data-target="4540000000" style="color:#e74c3c;">
+<span class="cu-num">0</span>
+</span>
+<span class="countup-unit">Years</span>
+<span class="countup-label">Earth's Age</span>
+</div>
+<div class="countup-card">
+<span class="countup-value" data-suffix="" data-target="1670" style="color:#e67e22;">
+<span class="cu-num">0</span>
+</span>
+<span class="countup-unit">km / h</span>
+<span class="countup-label">Rotation speed at equator</span>
+</div>
+<div class="countup-card">
+<span class="countup-value" data-suffix="" data-target="107000" style="color:#3498db;">
+<span class="cu-num">0</span>
+</span>
+<span class="countup-unit">km / h</span>
+<span class="countup-label">Orbital speed around the Sun</span>
+</div>
+<div class="countup-card">
+<span class="countup-value" data-suffix="" data-target="720000" style="color:#9b59b6;">
+<span class="cu-num">0</span>
+</span>
+<span class="countup-unit">km / h</span>
+<span class="countup-label">Solar system through Milky Way</span>
+</div>
+</div>
+<!-- STAT BARS -->
+<div class="stat-row fade-in" id="stat-row">
+<div class="stat-item">
+<span class="stat-label">Rotation speed (equator) <span style="color:white;">1,670 km/h</span></span>
+<div class="stat-bar"><div class="stat-fill" data-w="40" style="background:linear-gradient(90deg,#e74c3c,#e67e22);"></div></div>
+</div>
+<div class="stat-item">
+<span class="stat-label">Orbital speed around the Sun <span style="color:white;">107,000 km/h</span></span>
+<div class="stat-bar"><div class="stat-fill" data-w="75" style="background:linear-gradient(90deg,#3498db,#1abc9c);"></div></div>
+</div>
+<div class="stat-item">
+<span class="stat-label">Speed through the Milky Way <span style="color:white;">~720,000 km/h</span></span>
+<div class="stat-bar"><div class="stat-fill" data-w="100" style="background:linear-gradient(90deg,#9b59b6,#3498db);"></div></div>
+</div>
+</div>
+<div class="cards fade-in">
+<div class="card"><div class="card-icon">🏔️</div><h3>Himalayas Are Growing</h3><p>The Indian Plate is still pressing into Asia. The Himalayas rise a few millimetres each year — erosion keeps pace, but the collision continues.</p></div>
+<div class="card"><div class="card-icon">🌊</div><h3>New Seafloor Is Forming</h3><p>At spreading ridges like the Mid-Atlantic Ridge, molten rock wells up constantly, adding new material to the ocean floor.</p></div>
+<div class="card"><div class="card-icon">📳</div><h3>Thousands of Earthquakes Daily</h3><p>Most are too small to feel. Sensitive seismographs record thousands of micro-earthquakes every day as plates grind and adjust.</p></div>
+</div>
+<div class="highlight highlight-cosmic fade-in" style="margin-top:2.5rem;">
+<h3>The greatest illusion</h3>
+<p>Everything seems still. The ground beneath you feels permanent. But you are riding a rock slab floating on a churning mantle, spinning on an axis at 1,670 km/h, orbiting a star at 107,000 km/h, all while the entire solar system sweeps through the galaxy. Nature's greatest trick is making all of this feel like nothing at all.</p>
+</div>
+</section>
+<hr class="sep"/>
+<!-- MASS EXTINCTIONS -->
+<section id="extinctions">
+<span class="section-tag tag-magma fade-in">Deep Time · Biology</span>
+<h2 class="fade-in">The Five Great Extinctions</h2>
+<p class="fade-in">Life on Earth has nearly been wiped out five times. Each mass extinction reshaped the tree of life — and each time, what survived went on to fill the vacant world in extraordinary new ways.</p>
+<div class="extinction-timeline">
+<div class="ext-item fade-in">
+<div class="ext-dot" style="background:rgba(52,152,219,0.15);border-color:rgba(52,152,219,0.4);">🧊</div>
+<div class="ext-body">
+<div class="ext-loss" style="background:rgba(52,152,219,0.2);color:#3498db;">~86% of species lost</div>
+<h3>Ordovician–Silurian</h3>
+<p class="ext-meta" style="color:#3498db;">~443 Million Years Ago</p>
+<p>A severe ice age locked most of the world's water in glaciers, dropping sea levels dramatically. Marine life — which was almost all life at the time — was devastated by the freezing and then the rapid warming that followed.</p>
+</div>
+</div>
+<div class="ext-item fade-in">
+<div class="ext-dot" style="background:rgba(26,188,156,0.15);border-color:rgba(26,188,156,0.4);">🐟</div>
+<div class="ext-body">
+<div class="ext-loss" style="background:rgba(26,188,156,0.2);color:#1abc9c;">~75% of species lost</div>
+<h3>Late Devonian</h3>
+<p class="ext-meta" style="color:#1abc9c;">~375 Million Years Ago</p>
+<p>Possibly triggered by the spread of land plants, which fundamentally changed soil chemistry and stripped oxygen from shallow seas. Reef ecosystems were especially hard hit, and recovery took tens of millions of years.</p>
+</div>
+</div>
+<div class="ext-item fade-in">
+<div class="ext-dot" style="background:rgba(192,57,43,0.2);border-color:rgba(192,57,43,0.5);">🔥</div>
+<div class="ext-body">
+<div class="ext-loss" style="background:rgba(192,57,43,0.2);color:#e74c3c;">~96% of species lost</div>
+<h3>Permian–Triassic  <em style="font-size:0.75rem;font-weight:400;opacity:0.7;">"The Great Dying"</em></h3>
+<p class="ext-meta" style="color:#e74c3c;">~252 Million Years Ago · Worst in Earth's History</p>
+<p>The most catastrophic event in Earth's history. Massive volcanic eruptions in Siberia — the Siberian Traps — flooded the atmosphere with CO₂ and sulfur for thousands of years, triggering extreme warming and ocean acidification. Life barely survived.</p>
+</div>
+</div>
+<div class="ext-item fade-in">
+<div class="ext-dot" style="background:rgba(243,156,18,0.15);border-color:rgba(243,156,18,0.4);">🌋</div>
+<div class="ext-body">
+<div class="ext-loss" style="background:rgba(243,156,18,0.2);color:#f39c12;">~76% of species lost</div>
+<h3>Triassic–Jurassic</h3>
+<p class="ext-meta" style="color:#f39c12;">~201 Million Years Ago</p>
+<p>As Pangaea broke apart, enormous volcanic eruptions released enough CO₂ to cause rapid warming. The extinction cleared the way for dinosaurs — which had been minor players — to rise and dominate the planet for the next 135 million years.</p>
+</div>
+</div>
+<div class="ext-item fade-in">
+<div class="ext-dot" style="background:rgba(155,89,182,0.15);border-color:rgba(155,89,182,0.4);">☄️</div>
+<div class="ext-body">
+<div class="ext-loss" style="background:rgba(155,89,182,0.2);color:#9b59b6;">~76% of species lost</div>
+<h3>Cretaceous–Paleogene</h3>
+<p class="ext-meta" style="color:#9b59b6;">~66 Million Years Ago · End of the Dinosaurs</p>
+<p>A 10-km-wide asteroid struck what is now the Yucatán Peninsula with the force of a billion nuclear bombs. The impact winter that followed killed the non-avian dinosaurs — but small mammals survived, eventually giving rise to all of us.</p>
+</div>
+</div>
+</div>
+<div class="highlight highlight-ocean fade-in">
+<h3>Are we living through the Sixth?</h3>
+<p>Many scientists argue that human activity — habitat destruction, climate change, overexploitation — is driving species to extinction at rates comparable to the five great events. Unlike those previous extinctions, this one has a species that can choose a different path.</p>
+</div>
+</section>
+<hr class="sep"/>
+<!-- FUTURE EARTH -->
+<section id="future">
+<span class="section-tag tag-sky fade-in">Looking Ahead</span>
+<h2 class="fade-in">50 Million Years From Now</h2>
+<p class="fade-in">Tectonic plates never stop moving. The map of Earth you know is temporary. If current trajectories hold, here is what the planet will look like in the deep future — not speculation, but the logical continuation of forces already in motion today.</p>
+<div class="future-grid fade-in">
+<div class="future-card" style="border-color:rgba(230,126,34,0.3);">
+<span class="future-time" style="color:#e67e22;">+10</span>
+<span class="future-timeunit">Million Years</span>
+<h3>East Africa Splits</h3>
+<p>The East African Rift Valley continues to widen. A new ocean will begin to form as the African continent slowly tears apart along this fracture — eventually creating a new landmass adrift in the Indian Ocean.</p>
+</div>
+<div class="future-card" style="border-color:rgba(52,152,219,0.3);">
+<span class="future-time" style="color:#3498db;">+25</span>
+<span class="future-timeunit">Million Years</span>
+<h3>Mediterranean Closes</h3>
+<p>Africa continues pushing into Europe. The Mediterranean Sea gradually shrinks as the two continents converge — and a new mountain chain rises where the sea now sits.</p>
+</div>
+<div class="future-card" style="border-color:rgba(46,204,113,0.3);">
+<span class="future-time" style="color:#2ecc71;">+50</span>
+<span class="future-timeunit">Million Years</span>
+<h3>Australia Meets Asia</h3>
+<p>Moving northeast at ~7 cm/year, Australia will collide with Southeast Asia. New mountain ranges will form, and the islands in between will be compressed into vast new terrain.</p>
+</div>
+<div class="future-card" style="border-color:rgba(26,188,156,0.3);">
+<span class="future-time" style="color:#1abc9c;">+50</span>
+<span class="future-timeunit">Million Years</span>
+<h3>Atlantic Widens</h3>
+<p>The Atlantic grows ~2.5 cm wider every year. In 50 million years it will be significantly broader — pushing the Americas further from Europe and Africa than they are today.</p>
+</div>
+<div class="future-card" style="border-color:rgba(155,89,182,0.3);">
+<span class="future-time" style="color:#9b59b6;">+50</span>
+<span class="future-timeunit">Million Years</span>
+<h3>Himalayas Keep Rising</h3>
+<p>India keeps pressing into Asia. The Himalayas — already the youngest major mountain range on Earth — will continue to be pushed upward, reshaping weather patterns across the entire continent.</p>
+</div>
+<div class="future-card" style="border-color:rgba(192,57,43,0.3);">
+<span class="future-time" style="color:#e74c3c;">+250</span>
+<span class="future-timeunit">Million Years</span>
+<h3>Pangaea Proxima</h3>
+<p>Some models predict a new supercontinent — "Pangaea Proxima" or "Amasia" — will form as the plates reconverge. The continents will once again be joined into one vast landmass, completing a cycle that has repeated for billions of years.</p>
+</div>
+</div>
+<div class="highlight highlight-magma fade-in">
+<h3>A humbling perspective</h3>
+<p>Every map, every border, every coastline we know is temporary. On geological timescales, continents are not fixed features — they are wandering fragments of rock, endlessly rearranged by the slow churning of the planet beneath. The Earth we see today is just one frame in a very long film.</p>
+</div>
+</section>
+<hr class="sep"/>
+<footer>
+<p>Content based on Earth science research &amp; geology education. Designed for learning &amp; curiosity. 🌍</p>
+</footer>
+<footer class="site-footer">
+   © 2026 MySkillGame by Surajit Roy. All Rights Reserved.
+</footer>
+<script>
+/* ── SCROLL PROGRESS BAR ── */
+const progressBar = document.getElementById('progress');
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = (scrollTop / docHeight * 100) + '%';
+}, { passive: true });
+
+/* ── TWINKLING STARS ── */
+const canvas = document.getElementById('star-canvas');
+const ctx = canvas.getContext('2d');
+let stars = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = document.documentElement.scrollHeight;
+}
+
+function createStars(n) {
+  stars = [];
+  for (let i = 0; i < n; i++) {
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.2 + 0.2,
+      alpha: Math.random(),
+      speed: Math.random() * 0.012 + 0.004,
+      phase: Math.random() * Math.PI * 2
+    });
+  }
+}
+
+function drawStars(t) {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  stars.forEach(s => {
+    s.alpha = 0.15 + 0.55 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,255,255,${s.alpha})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+
+resizeCanvas();
+createStars(260);
+requestAnimationFrame(drawStars);
+window.addEventListener('resize', () => { resizeCanvas(); createStars(260); });
+
+/* ── FADE-IN ON SCROLL ── */
+const fadeEls = document.querySelectorAll('.fade-in');
+const fadeObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+fadeEls.forEach(el => fadeObserver.observe(el));
+
+/* ── INTERACTIVE EARTH CROSS-SECTION ── */
+const layerData = {
+  crust: {
+    tag: 'Crust', tagBg: 'rgba(46,204,113,0.2)', tagColor: '#2ecc71', tagBorder: 'rgba(46,204,113,0.3)',
+    title: 'Crust', depth: '0 – 70 km deep',
+    desc: 'The thin rocky shell where all life exists. Oceanic crust is only 5–10 km thick; continental crust reaches 70 km. Broken into tectonic plates, it floats on the denser mantle below.'
+  },
+  mantle: {
+    tag: 'Mantle', tagBg: 'rgba(139,58,0,0.3)', tagColor: '#e67e22', tagBorder: 'rgba(230,126,34,0.4)',
+    title: 'Mantle', depth: '70 – 2,900 km deep',
+    desc: 'The largest layer, making up ~84% of Earth\'s volume. Extremely hot but mostly solid rock that flows like thick syrup over millions of years. Convection currents here drive the movement of tectonic plates.'
+  },
+  outercore: {
+    tag: 'Outer Core', tagBg: 'rgba(192,57,43,0.25)', tagColor: '#e74c3c', tagBorder: 'rgba(192,57,43,0.4)',
+    title: 'Outer Core', depth: '2,900 – 5,150 km deep',
+    desc: 'Liquid iron and nickel at 4,000–5,000 °C. Swirling convection currents of this conducting fluid generate Earth\'s magnetic field — the invisible shield that protects life from solar radiation.'
+  },
+  innercore: {
+    tag: 'Inner Core', tagBg: 'rgba(243,156,18,0.2)', tagColor: '#f39c12', tagBorder: 'rgba(243,156,18,0.4)',
+    title: 'Inner Core', depth: '5,150 – 6,371 km deep (centre)',
+    desc: 'Solid iron-nickel at ~5,000–6,000 °C — close to the surface temperature of the Sun, yet kept solid by immense pressure. Recent research hints it may rotate at a slightly different speed than the rest of the planet.'
+  }
+};
+
+document.querySelectorAll('.layer-slice').forEach(el => {
+  el.addEventListener('click', () => {
+    const key = el.dataset.layer;
+    const d = layerData[key];
+    if (!d) return;
+    document.querySelectorAll('.layer-slice').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll(`.layer-slice[data-layer="${key}"]`).forEach(s => s.classList.add('active'));
+    const tag = document.getElementById('lip-tag');
+    tag.textContent = d.tag;
+    tag.style.background = d.tagBg;
+    tag.style.color = d.tagColor;
+    tag.style.borderColor = d.tagBorder;
+    document.getElementById('lip-title').textContent = d.title;
+    document.getElementById('lip-depth').textContent = d.depth;
+    document.getElementById('lip-desc').textContent = d.desc;
+  });
+});
+
+/* ── COUNT-UP ANIMATION ── */
+function formatNum(n) {
+  if (n >= 1e9) return (n / 1e9).toFixed(2).replace(/\.?0+$/, '') + ' Billion';
+  if (n >= 1e6) return (n / 1e6).toFixed(2).replace(/\.?0+$/, '') + ' Million';
+  return Math.round(n).toLocaleString();
+}
+
+function animateCountUp(el, target, duration) {
+  const numEl = el.querySelector('.cu-num');
+  const start = performance.now();
+  function step(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    // Ease out expo
+    const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+    numEl.textContent = formatNum(Math.round(eased * target));
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+const countupGrid = document.getElementById('countup-grid');
+let countupTriggered = false;
+const countupObserver = new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting && !countupTriggered) {
+    countupTriggered = true;
+    document.querySelectorAll('.countup-value[data-target]').forEach(el => {
+      animateCountUp(el, +el.dataset.target, 2200);
+    });
+  }
+}, { threshold: 0.3 });
+if (countupGrid) countupObserver.observe(countupGrid);
+
+/* ── STAT BAR ANIMATION ── */
+const statRow = document.getElementById('stat-row');
+let statTriggered = false;
+const statObserver = new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting && !statTriggered) {
+    statTriggered = true;
+    document.querySelectorAll('.stat-fill[data-w]').forEach(bar => {
+      bar.style.width = bar.dataset.w + '%';
+    });
+  }
+}, { threshold: 0.3 });
+if (statRow) statObserver.observe(statRow);
+</script>
+<script src="security.js"></script>
+
+<footer class="footer">
+<div style="margin-bottom:18px;">
+<a href="about.html">About</a> |
+<a href="privacy.html">Privacy Policy</a> |
+<a href="terms.html">Terms &amp; Conditions</a> |
+<a href="contact.html">Contact</a> |
+<a href="disclaimer.html">Disclaimer</a>
+</div>
+<div class="footer-name">MYSKILLGAME</div>
+<div class="footer-copy">© 2026 MySkillGame • Developed by Surajit Roy</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Surajit Roy" name="author"/>
+<meta content="© Surajit Roy" name="copyright"/>
+<meta content="index,follow" name="robots"/>
+<title>What Is Money? — MySkillGame</title>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-EC8BPWZDWC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EC8BPWZDWC');
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&amp;family=Inter:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy:       #0B1426;
+    --navy-mid:   #132038;
+    --slate:      #2D4A6B;
+    --gold:       #C9A84C;
+    --gold-light: #E8C96A;
+    --ivory:      #F5F0E8;
+    --ivory-dark: #EDE7D8;
+    --green:      #2ECC71;
+    --red:        #E74C3C;
+    --amber:      #D4A017;
+    --text-dark:  #1A2840;
+    --text-muted: #6B7A8D;
+  }
+.site-footer{
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+    font-size:14px;
+    color:#E8C97A; /* Yellow/Gold */
+    border-top:1px solid rgba(201,168,76,0.3);
+}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--navy);
+    color: var(--ivory);
+    line-height: 1.7;
+    overflow-x: hidden;user-select:none;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(11,20,38,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 0 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+  }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    color: rgba(245,240,232,0.7);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 100px 5vw 70px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 60%, #0F2244 100%);
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -150px; right: -80px;
+    width: 650px; height: 650px;
+    background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  /* watermark numeral */
+  .hero::after {
+    content: '₿';
+    position: absolute; right: 3vw; bottom: 5vh;
+    font-size: 32vw;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    color: rgba(201,168,76,0.03);
+    pointer-events: none;
+    line-height: 1;
+    user-select: none;
+  }
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.08;
+    max-width: 820px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--gold);
+  }
+  .hero-sub {
+    font-size: clamp(1rem, 1.8vw, 1.2rem);
+    color: rgba(245,240,232,0.65);
+    max-width: 580px;
+    font-weight: 300;
+    margin-bottom: 3rem;
+    line-height: 1.85;
+  }
+
+  /* question pills */
+  .question-pills {
+    display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 3rem;
+  }
+  .pill {
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.28);
+    border-radius: 999px;
+    padding: 0.45rem 1.1rem;
+    font-size: 0.82rem;
+    color: rgba(245,240,232,0.75);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.04em;
+  }
+  .scroll-hint {
+    color: rgba(245,240,232,0.3);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .scroll-hint::before {
+    content: '';
+    display: block; width: 24px; height: 1px;
+    background: rgba(245,240,232,0.3);
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 90px 5vw; }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    opacity: 0.85;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.9rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1.4rem;
+  }
+  .section-intro {
+    font-size: 1.05rem;
+    color: rgba(245,240,232,0.7);
+    max-width: 640px;
+    font-weight: 300;
+    margin-bottom: 3rem;
+    line-height: 1.85;
+  }
+
+  /* ── CHAPTER 01: WHAT IS MONEY ── */
+  .what-section { background: var(--ivory); color: var(--text-dark); }
+  .what-section .section-title { color: var(--text-dark); }
+  .what-section .section-intro { color: #4A5568; }
+  .what-section .section-label { color: #8B6914; }
+
+  .note-vs-value {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: rgba(201,168,76,0.18);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 2.5rem;
+  }
+  .nvcard {
+    background: var(--ivory);
+    padding: 2.2rem 2rem;
+  }
+  .nvcard:hover { background: var(--ivory-dark); }
+  .nvcard-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+  .nvcard h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 0.8rem;
+  }
+  .nvcard p {
+    font-size: 0.92rem;
+    color: #4A5568;
+    line-height: 1.75;
+  }
+  .trust-chain {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+    margin-top: 2.5rem;
+  }
+  .trust-node {
+    background: var(--navy);
+    color: var(--ivory);
+    border-radius: 8px;
+    padding: 0.9rem 1.3rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-align: center;
+    flex: 1;
+    min-width: 120px;
+  }
+  .trust-node span {
+    display: block;
+    font-size: 1.3rem;
+    margin-bottom: 0.3rem;
+  }
+  .trust-arrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.3rem;
+    color: var(--gold);
+    padding: 0 0.5rem;
+    flex-shrink: 0;
+  }
+
+  /* ── CHAPTER 02: PRINTING LIMITS ── */
+  .print-section { background: var(--navy-mid); }
+  .danger-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.4rem;
+  }
+  .danger-card {
+    background: rgba(231,76,60,0.05);
+    border: 1px solid rgba(231,76,60,0.18);
+    border-radius: 12px;
+    padding: 1.8rem;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .danger-card:hover {
+    border-color: rgba(231,76,60,0.45);
+    transform: translateY(-3px);
+  }
+  .danger-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 2rem;
+    font-weight: 600;
+    color: rgba(231,76,60,0.3);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+  .danger-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: #F4A89A;
+    margin-bottom: 0.6rem;
+    font-weight: 700;
+  }
+  .danger-card p {
+    font-size: 0.88rem;
+    color: rgba(245,240,232,0.6);
+    line-height: 1.75;
+  }
+
+  /* Hyperinflation visual meter */
+  .inflation-meter {
+    background: rgba(201,168,76,0.06);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 12px;
+    padding: 2rem 2rem 1.5rem;
+    margin-top: 2.5rem;
+    max-width: 680px;
+  }
+  .inflation-meter h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    margin-bottom: 1.5rem;
+  }
+  .meter-row {
+    display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;
+  }
+  .meter-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: rgba(245,240,232,0.5);
+    width: 120px;
+    flex-shrink: 0;
+  }
+  .meter-bar-track {
+    flex: 1;
+    background: rgba(245,240,232,0.07);
+    border-radius: 4px;
+    height: 10px;
+    overflow: hidden;
+  }
+  .meter-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+  }
+  .meter-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    width: 80px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* ── CHAPTER 03: GOLD STANDARD ── */
+  .gold-section {
+    background: linear-gradient(160deg, #0e1b10 0%, #121a0a 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .gold-section::after {
+    content: '▲';
+    position: absolute; right: 4vw; top: 50%;
+    transform: translateY(-50%);
+    font-size: 22rem;
+    color: rgba(201,168,76,0.03);
+    pointer-events: none;
+    line-height: 1;
+  }
+  .gold-section .section-label { color: var(--gold-light); }
+
+  /* timeline */
+  .gold-timeline {
+    position: relative;
+    max-width: 700px;
+  }
+  .gold-timeline::before {
+    content: '';
+    position: absolute; left: 18px; top: 24px; bottom: 24px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.05));
+  }
+  .gt-item {
+    display: flex; gap: 1.5rem; padding: 1.4rem 0;
+  }
+  .gt-dot {
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 2px solid var(--gold);
+    background: #0e1b10;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+    position: relative; z-index: 1;
+  }
+  .gt-body {}
+  .gt-era {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    margin-bottom: 0.3rem;
+  }
+  .gt-body h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--ivory);
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+  }
+  .gt-body p {
+    font-size: 0.88rem;
+    color: rgba(245,240,232,0.6);
+    line-height: 1.75;
+  }
+
+  .two-col {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+    margin-top: 3rem;
+  }
+  .col-panel {
+    background: rgba(201,168,76,0.06);
+    border: 1px solid rgba(201,168,76,0.18);
+    border-radius: 12px;
+    padding: 1.8rem;
+  }
+  .col-panel h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--gold-light);
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+  .col-panel ul {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0.75rem;
+  }
+  .col-panel ul li {
+    font-size: 0.88rem;
+    color: rgba(245,240,232,0.65);
+    line-height: 1.7;
+    display: flex; gap: 0.6rem;
+  }
+  .col-panel ul li::before { content: attr(data-b); flex-shrink: 0; }
+
+  /* ── CHAPTER 04: FIAT ── */
+  .fiat-section { background: var(--ivory); color: var(--text-dark); }
+  .fiat-section .section-title { color: var(--text-dark); }
+  .fiat-section .section-intro { color: #4A5568; }
+  .fiat-section .section-label { color: #8B6914; }
+
+  .fiat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.5px;
+    background: rgba(201,168,76,0.15);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .fiat-card {
+    background: var(--ivory);
+    padding: 2rem 1.8rem;
+  }
+  .fiat-card:hover { background: var(--ivory-dark); }
+  .fiat-icon { font-size: 1.8rem; margin-bottom: 0.8rem; display: block; }
+  .fiat-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--text-dark); font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .fiat-card p {
+    font-size: 0.9rem;
+    color: #4A5568;
+    line-height: 1.75;
+  }
+
+  /* ── CHAPTER 05: FOREIGN RESERVES ── */
+  .reserve-section { background: var(--navy); }
+
+  .reserve-what {
+    background: rgba(45,74,107,0.35);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 12px;
+    padding: 2rem 2.2rem;
+    max-width: 680px;
+    margin-bottom: 3rem;
+    font-size: 0.95rem;
+    color: rgba(245,240,232,0.75);
+    line-height: 1.85;
+  }
+  .reserve-what strong { color: var(--gold-light); }
+
+  .reserve-why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.3rem;
+  }
+  .why-card {
+    background: rgba(19,32,56,0.8);
+    border: 1px solid rgba(245,240,232,0.06);
+    border-radius: 12px;
+    padding: 1.7rem;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .why-card:hover {
+    border-color: rgba(201,168,76,0.35);
+    transform: translateY(-3px);
+  }
+  .why-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.7rem;
+    color: rgba(201,168,76,0.2);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+  .why-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--gold-light);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .why-card p {
+    font-size: 0.87rem;
+    color: rgba(245,240,232,0.55);
+    line-height: 1.75;
+  }
+
+  /* reserve composition bar */
+  .reserve-comp {
+    margin-top: 3rem;
+    background: rgba(201,168,76,0.06);
+    border: 1px solid rgba(201,168,76,0.18);
+    border-radius: 12px;
+    padding: 2rem;
+  }
+  .reserve-comp h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    margin-bottom: 1.6rem;
+  }
+  .comp-bar {
+    height: 28px;
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    margin-bottom: 1.2rem;
+  }
+  .comp-seg {
+    height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: rgba(0,0,0,0.5);
+    transition: flex 1s ease;
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 0 4px;
+  }
+  .comp-legend {
+    display: flex; flex-wrap: wrap; gap: 1rem;
+  }
+  .comp-legend-item {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.82rem;
+    color: rgba(245,240,232,0.6);
+  }
+  .comp-dot { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight-box {
+    background: rgba(201,168,76,0.08);
+    border-left: 3px solid var(--gold);
+    padding: 1.2rem 1.5rem;
+    border-radius: 0 8px 8px 0;
+    margin-top: 2rem;
+    font-size: 0.92rem;
+    color: rgba(245,240,232,0.75);
+    font-style: italic;
+    line-height: 1.85;
+    max-width: 680px;
+  }
+
+  /* ── SUMMARY ── */
+  .summary-section {
+    background: linear-gradient(160deg, #0a1830 0%, #0B1426 100%);
+    text-align: center;
+    padding: 100px 5vw;
+  }
+  .summary-section .section-title { max-width: 680px; margin: 0 auto 1.5rem; }
+  .summary-section .section-intro { margin: 0 auto 3rem; text-align: center; }
+  .key-takeaways {
+    display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+  .takeaway {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 10px;
+    padding: 1.2rem 1.6rem;
+    max-width: 270px;
+    font-size: 0.88rem;
+    color: rgba(245,240,232,0.7);
+    line-height: 1.75;
+    text-align: left;
+  }
+  .takeaway strong { color: var(--gold); display: block; margin-bottom: 0.4rem; font-size: 0.95rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #050D1A;
+    padding: 2.5rem 5vw;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+    font-size: 0.82rem;
+    color: rgba(245,240,232,0.35);
+  }
+  footer a { color: var(--gold); text-decoration: none; }
+
+  /* ── ANIMATIONS ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .nav-links { display: none; }
+    .note-vs-value { grid-template-columns: 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+    .trust-arrow { display: none; }
+    .trust-node { flex: unset; width: 100%; margin-bottom: 0.5rem; }
+    .trust-chain { flex-direction: column; }
+    .hero::after { display: none; }
+    .gold-section::after { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fade-in { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1034022057999423"></script><link href="https://myskillgame.netlify.app/11-7-26 website/what-is-money.html" rel="canonical"/></head>
+<body>
+<!-- NAV -->
+<nav>
+<a class="nav-brand" href="#">MySkillGame</a>
+<ul class="nav-links">
+<li><a href="#what">What Is Money</a></li>
+<li><a href="#printing">Printing Limits</a></li>
+<li><a href="#gold">Gold Standard</a></li>
+<li><a href="#reserves">Foreign Reserves</a></li>
+</ul>
+</nav>
+<!-- HERO -->
+<section class="hero">
+<div class="hero-eyebrow">Economics · Money · Global Finance</div>
+<h1>A Piece of Paper<br/>Worth <em>Five Hundred</em></h1>
+<p class="hero-sub">A banknote is just paper and ink. It costs almost nothing to print. So why does the number on it carry real value? Why can't a government simply print its way out of poverty? What is the link between money and gold — and what are foreign reserves? This page explains it all, clearly and honestly.</p>
+<div class="question-pills">
+<span class="pill">What gives money its value?</span>
+<span class="pill">Why not print unlimited money?</span>
+<span class="pill">What was the Gold Standard?</span>
+<span class="pill">What are foreign reserves?</span>
+</div>
+<div class="scroll-hint">Scroll to explore</div>
+</section>
+<!-- CHAPTER 01: WHAT IS MONEY -->
+<section class="what-section" id="what">
+<div class="fade-in">
+<div class="section-label">Chapter 01 — The Fundamentals</div>
+<h2 class="section-title">What Exactly Is Money?</h2>
+<p class="section-intro">A ₹500 note costs roughly ₹3 to manufacture. Yet everyone accepts it as worth ₹500. The paper is not the money — the <em>trust</em> behind it is. Understanding this distinction changes how you see everything in economics.</p>
+</div>
+<div class="note-vs-value fade-in">
+<div class="nvcard">
+<div class="nvcard-label">What you hold</div>
+<h3>📄 The Physical Note</h3>
+<p>A rectangular piece of specially treated paper, printed with intricate patterns, serial numbers, and a denomination. It is durable, portable, and hard to counterfeit — but its material value is essentially zero. The cotton-linen blend, the ink, and the security thread cost a few rupees to produce.</p>
+</div>
+<div class="nvcard">
+<div class="nvcard-label">What it represents</div>
+<h3>🏛️ A Social Agreement</h3>
+<p>The real value of a banknote exists only because every person in the economy has agreed — consciously or not — to accept it. This agreement is backed by the authority of the state, the credibility of the central bank, and the overall productive capacity of the economy. Remove the trust, and the note is just paper.</p>
+</div>
+</div>
+<div class="fade-in">
+<p style="font-size:0.95rem; color:#4A5568; margin-bottom:1.2rem; font-weight:500;">The chain of trust that gives a banknote its value:</p>
+<div class="trust-chain">
+<div class="trust-node"><span>🏭</span>Real Economy<br/><small style="font-size:0.72rem; opacity:0.65;">Goods &amp; services produced</small></div>
+<div class="trust-arrow">→</div>
+<div class="trust-node"><span>🏛️</span>Central Bank<br/><small style="font-size:0.72rem; opacity:0.65;">Issues currency &amp; controls supply</small></div>
+<div class="trust-arrow">→</div>
+<div class="trust-node"><span>🏦</span>Commercial Banks<br/><small style="font-size:0.72rem; opacity:0.65;">Distribute &amp; multiply money</small></div>
+<div class="trust-arrow">→</div>
+<div class="trust-node"><span>🤝</span>Public Trust<br/><small style="font-size:0.72rem; opacity:0.65;">Accepted universally in exchange</small></div>
+</div>
+</div>
+<div class="highlight-box fade-in" style="background:rgba(201,168,76,0.07); border-color:#8B6914; color:#4A5568; margin-top:2.5rem;">
+    💡 <strong style="color:#8B6914;">Key Insight:</strong> Money is not wealth — it is a <em>claim on wealth</em>. When you hold ₹1,000, you hold the right to exchange it for goods and services worth ₹1,000. The note itself is a token. The economy behind it is the real thing.
+  </div>
+</section>
+<!-- CHAPTER 02: WHY NOT PRINT UNLIMITED MONEY -->
+<section class="print-section" id="printing">
+<div class="fade-in">
+<div class="section-label">Chapter 02 — The Hard Limit</div>
+<h2 class="section-title">Why Can't a Government Just Print More Money?</h2>
+<p class="section-intro">This is one of the most common economic questions — and a very sensible one. If the government needs money, why not simply print it? The answer reveals one of the most important laws in all of economics.</p>
+</div>
+<div class="highlight-box fade-in" style="margin-bottom: 2.5rem;">
+    🔑 The core rule: <strong>Money is only worth what it can buy.</strong> Printing more money does not create more goods, factories, farms, or services. It only increases the <em>number of tokens</em> chasing the <em>same quantity</em> of real things — so each token buys less.
+  </div>
+<div class="danger-grid fade-in">
+<div class="danger-card">
+<span class="danger-num">01</span>
+<h4>Inflation Destroys Purchasing Power</h4>
+<p>When the money supply grows faster than the economy's output of real goods, prices rise. If you double the money in circulation overnight, sellers — knowing there is more money available — raise prices to match. The note in your pocket is suddenly worth half as much in real terms.</p>
+</div>
+<div class="danger-card">
+<span class="danger-num">02</span>
+<h4>Hyperinflation: The Catastrophic Endpoint</h4>
+<p>Uncontrolled printing leads to hyperinflation — where prices rise so rapidly that money loses all usefulness. People rush to spend money the moment they receive it because it will be worth less in an hour. Economies that have experienced this have seen complete social and financial collapse.</p>
+</div>
+<div class="danger-card">
+<span class="danger-num">03</span>
+<h4>Loss of Credibility &amp; Currency Collapse</h4>
+<p>Once a population stops trusting its currency, no amount of printing can restore confidence. People switch to barter, foreign currencies, or physical assets. A central bank's greatest asset — its credibility — once lost, takes decades to rebuild, if ever.</p>
+</div>
+<div class="danger-card">
+<span class="danger-num">04</span>
+<h4>Foreign Exchange Crisis</h4>
+<p>Global trade depends on currency exchange rates. If one country prints money recklessly, its currency depreciates rapidly against others. Imports become unaffordably expensive, foreign investors flee, and the country struggles to pay for essential goods like fuel and medicines.</p>
+</div>
+<div class="danger-card">
+<span class="danger-num">05</span>
+<h4>Interest Rates Spiral</h4>
+<p>To fight inflation caused by excessive money printing, central banks must raise interest rates sharply. High interest rates slow the entire economy — businesses can't borrow to invest, housing becomes unaffordable, and unemployment rises. The medicine can be as painful as the disease.</p>
+</div>
+<div class="danger-card">
+<span class="danger-num">06</span>
+<h4>Savings Are Wiped Out</h4>
+<p>Inflation is particularly cruel to ordinary savers. A family that kept ₹1,00,000 in savings finds that ten years of high inflation has made that sum worth far less in real purchasing power. Inflation functions as a hidden tax on everyone who holds money rather than assets.</p>
+</div>
+</div>
+<div class="inflation-meter fade-in">
+<h4>📊 How Inflation Destroys the Value of ₹100 Over Time</h4>
+<div class="meter-row">
+<div class="meter-label">Year 0</div>
+<div class="meter-bar-track"><div class="meter-bar-fill" style="width:100%; background: var(--green);"></div></div>
+<div class="meter-val" style="color: var(--green);">₹100.00</div>
+</div>
+<div class="meter-row">
+<div class="meter-label">5% inflation × 5yr</div>
+<div class="meter-bar-track"><div class="meter-bar-fill" style="width:78%; background: #C9A84C;"></div></div>
+<div class="meter-val" style="color:#C9A84C;">≈ ₹78</div>
+</div>
+<div class="meter-row">
+<div class="meter-label">10% inflation × 5yr</div>
+<div class="meter-bar-track"><div class="meter-bar-fill" style="width:62%; background: #E8843A;"></div></div>
+<div class="meter-val" style="color:#E8843A;">≈ ₹62</div>
+</div>
+<div class="meter-row">
+<div class="meter-label">20% inflation × 5yr</div>
+<div class="meter-bar-track"><div class="meter-bar-fill" style="width:40%; background: var(--red);"></div></div>
+<div class="meter-val" style="color: var(--red);">≈ ₹40</div>
+</div>
+<div class="meter-row">
+<div class="meter-label">Hyperinflation</div>
+<div class="meter-bar-track"><div class="meter-bar-fill" style="width:2%; background: #8B0000;"></div></div>
+<div class="meter-val" style="color:#FF6B6B;">≈ ₹0</div>
+</div>
+<p style="font-size:0.75rem; color:rgba(245,240,232,0.35); margin-top:1rem; font-family:'JetBrains Mono',monospace;">Illustrative only. Real purchasing power after sustained inflation at given rates.</p>
+</div>
+</section>
+<!-- CHAPTER 03: GOLD STANDARD -->
+<section class="gold-section" id="gold">
+<div class="fade-in">
+<div class="section-label">Chapter 03 — The Gold Connection</div>
+<h2 class="section-title">Money and Gold: A Long History</h2>
+<p class="section-intro">For centuries, paper money was directly tied to gold. A banknote was, legally, a promise to give the holder a fixed weight of gold on demand. This system — the Gold Standard — shaped the global economy for generations. Understanding why it ended tells us why modern money works the way it does.</p>
+</div>
+<div class="gold-timeline fade-in">
+<div class="gt-item">
+<div class="gt-dot">🪙</div>
+<div class="gt-body">
+<div class="gt-era">Ancient Times — 1800s</div>
+<h4>Commodity Money: Gold &amp; Silver Coins</h4>
+<p>Early economies used gold and silver coins directly. Their value came from the metal itself — weigh the coin, know its worth. No trust in government required. But coins are heavy, easy to steal, and inconvenient for large trade.</p>
+</div>
+</div>
+<div class="gt-item">
+<div class="gt-dot">📜</div>
+<div class="gt-body">
+<div class="gt-era">1700s — Early 1900s</div>
+<h4>The Classical Gold Standard</h4>
+<p>Governments issued paper notes backed by gold in their vaults. Each note was a warehouse receipt — you could theoretically walk in and exchange your notes for gold at a fixed price. This limited how much money could be printed, since the paper supply was anchored to physical gold reserves.</p>
+</div>
+</div>
+<div class="gt-item">
+<div class="gt-dot">💥</div>
+<div class="gt-body">
+<div class="gt-era">1914 — 1944</div>
+<h4>World Wars Force a Break</h4>
+<p>Major wars demand enormous government spending — far more than gold reserves allowed. Most countries suspended gold convertibility to print the money needed for the war effort. The rigid gold standard began to crack under modern economic pressures.</p>
+</div>
+</div>
+<div class="gt-item">
+<div class="gt-dot">🌍</div>
+<div class="gt-body">
+<div class="gt-era">1944</div>
+<h4>Bretton Woods: Gold Anchored to One Currency</h4>
+<p>After World War II, global leaders agreed that one major currency would be directly convertible to gold at a fixed rate, and all other currencies would be pegged to that single currency. This created a new kind of gold standard — a two-step system.</p>
+</div>
+</div>
+<div class="gt-item">
+<div class="gt-dot">✂️</div>
+<div class="gt-body">
+<div class="gt-era">1971</div>
+<h4>The Gold Link Is Severed</h4>
+<p>As global trade expanded and inflationary pressures grew, the anchor currency's gold reserves could no longer cover all outstanding claims. The gold link was officially ended. From this point, all major currencies became <em>fiat</em> money — backed not by gold, but by government authority and public trust alone.</p>
+</div>
+</div>
+<div class="gt-item">
+<div class="gt-dot">💻</div>
+<div class="gt-body">
+<div class="gt-era">1971 — Present</div>
+<h4>The Era of Fiat Currency</h4>
+<p>Today, no major currency in the world is backed by gold. Money's value rests entirely on trust, economic productivity, institutional credibility, and the legal requirement to accept it. Gold is no longer money — it is a commodity and an investment asset.</p>
+</div>
+</div>
+</div>
+<div class="two-col fade-in">
+<div class="col-panel">
+<h4>✅ Why the Gold Standard Was Appealing</h4>
+<ul>
+<li data-b="🔒">It prevented governments from printing money recklessly — supply was physically constrained by gold in the vault.</li>
+<li data-b="📉">Inflation was naturally controlled: you couldn't have more money than you had gold.</li>
+<li data-b="🌐">International trade was simpler — exchange rates were fixed and predictable for long periods.</li>
+<li data-b="🤝">Citizens could trust paper money because it was convertible to something real and finite.</li>
+</ul>
+</div>
+<div class="col-panel">
+<h4>❌ Why It Was Eventually Abandoned</h4>
+<ul>
+<li data-b="📦">The economy grows faster than gold can be mined — tying money to gold eventually starves a growing economy of the liquidity it needs.</li>
+<li data-b="⚡">Governments couldn't respond quickly to crises — recessions deepened because money supply couldn't be expanded fast enough.</li>
+<li data-b="🗺️">Gold is not distributed fairly — countries with large gold mines held structural economic advantages over others.</li>
+<li data-b="🔗">It removed monetary policy flexibility, forcing all countries to share the same economic cycle regardless of local conditions.</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- CHAPTER 03B: FIAT MONEY -->
+<section class="fiat-section" id="fiat">
+<div class="fade-in">
+<div class="section-label">Chapter 03b — Modern Money</div>
+<h2 class="section-title">Fiat Money: Trust as the Backing</h2>
+<p class="section-intro">Today's money is called <strong>fiat currency</strong> — from the Latin word for "let it be done." Its value is declared by the government, not derived from any physical commodity. This system gives economies flexibility, but it demands institutional discipline in return.</p>
+</div>
+<div class="fiat-grid fade-in">
+<div class="fiat-card">
+<span class="fiat-icon">📋</span>
+<h4>Declared Legal Tender</h4>
+<p>The government legally mandates that fiat currency must be accepted for all debts, public and private. This legal obligation is the foundation of its acceptance — even those who don't trust the government must accept the currency to settle debts.</p>
+</div>
+<div class="fiat-card">
+<span class="fiat-icon">📊</span>
+<h4>Managed by Central Banks</h4>
+<p>Instead of gold, a central bank's credibility, independence, and monetary policy tools — interest rates, open market operations, reserve requirements — serve as the restraint on money creation. Good institutions replace physical gold as the anchor.</p>
+</div>
+<div class="fiat-card">
+<span class="fiat-icon">⚡</span>
+<h4>Flexible in Crises</h4>
+<p>When a financial crisis hits, central banks can expand money supply rapidly to prevent economic collapse. This flexibility — impossible under a strict gold standard — allowed economies to survive the 2008 global financial crisis and the COVID-19 pandemic shock.</p>
+</div>
+<div class="fiat-card">
+<span class="fiat-icon">⚖️</span>
+<h4>Discipline Becomes Crucial</h4>
+<p>Without a gold anchor, fiat systems depend entirely on institutional discipline. An independent central bank that resists political pressure to print money is the modern equivalent of a gold vault — the mechanism that keeps the currency trustworthy.</p>
+</div>
+</div>
+<div class="highlight-box fade-in" style="background:rgba(201,168,76,0.07); border-color:#8B6914; color:#4A5568;">
+    🌐 <strong style="color:#8B6914;">Gold Today:</strong> Even though currencies are no longer backed by gold, central banks around the world still hold large gold reserves. Gold remains the ultimate safe-haven asset — a form of insurance that holds value across centuries, independent of any government's promise.
+  </div>
+</section>
+<!-- CHAPTER 05: FOREIGN RESERVES -->
+<section class="reserve-section" id="reserves">
+<div class="fade-in">
+<div class="section-label">Chapter 04 — Global Financial Safety</div>
+<h2 class="section-title">What Are Foreign Reserves?</h2>
+<p class="section-intro">Every country that trades with the world needs to hold a financial safety net — a stockpile of trusted foreign assets. These are called foreign exchange reserves, and they are one of the most important indicators of a country's economic resilience.</p>
+</div>
+<div class="reserve-what fade-in">
+<strong>Foreign reserves are assets held by a central bank in currencies other than its own.</strong> They typically include foreign banknotes and deposits, government bonds of other countries (especially highly stable ones), gold, and special drawing rights from international financial institutions. The central bank keeps these reserves to manage its currency, pay for imports, and provide confidence to global markets that it can meet its international financial obligations.
+  </div>
+<div class="reserve-why-grid fade-in">
+<div class="why-card">
+<span class="why-num">01</span>
+<h4>Currency Stabilisation</h4>
+<p>When a country's currency is falling too rapidly, the central bank can sell foreign reserves (buying its own currency) to support the exchange rate. Conversely, it can buy foreign currency to prevent excessive appreciation. Reserves are the ammunition for exchange rate management.</p>
+</div>
+<div class="why-card">
+<span class="why-num">02</span>
+<h4>Import Cover</h4>
+<p>A classic measure of reserve adequacy is how many months of imports a country can pay for with its reserves if no new foreign currency were earned. Economists generally consider three months of import cover the minimum safe level. Higher reserves mean greater resilience.</p>
+</div>
+<div class="why-card">
+<span class="why-num">03</span>
+<h4>Debt Repayment Confidence</h4>
+<p>Foreign investors and international lenders look at reserve levels before lending to a country. Strong reserves signal that a government can service its foreign-currency debts even in a crisis — reducing borrowing costs and maintaining access to global capital markets.</p>
+</div>
+<div class="why-card">
+<span class="why-num">04</span>
+<h4>Crisis Firewall</h4>
+<p>Economic shocks — sudden capital outflows, commodity price spikes, global recessions — can deplete a country's foreign currency earnings rapidly. Large reserves provide a buffer, giving policymakers time to respond without being forced into emergency devaluations or austerity.</p>
+</div>
+<div class="why-card">
+<span class="why-num">05</span>
+<h4>Market Confidence Signal</h4>
+<p>In global financial markets, a country's reserve level is constantly watched. Rising reserves signal economic strength and attract foreign investment. Rapidly falling reserves trigger alarm — causing investors to pull capital out, which can turn a concern into a self-fulfilling crisis.</p>
+</div>
+<div class="why-card">
+<span class="why-num">06</span>
+<h4>Gold as the Anchor Reserve</h4>
+<p>Many central banks hold a significant portion of their reserves in gold. Unlike paper currencies, gold cannot be devalued by any government's decision. It is a geopolitically neutral asset — trusted across all borders and throughout all of recorded history.</p>
+</div>
+</div>
+<div class="reserve-comp fade-in">
+<h4>📦 Typical Composition of a Central Bank's Foreign Reserves</h4>
+<div class="comp-bar">
+<div class="comp-seg" style="flex: 55; background: #4A90D9;">55%</div>
+<div class="comp-seg" style="flex: 15; background: #C9A84C;">15%</div>
+<div class="comp-seg" style="flex: 12; background: #5BA85A;">12%</div>
+<div class="comp-seg" style="flex: 10; background: #A87BC9;">10%</div>
+<div class="comp-seg" style="flex: 8; background: #E88A3A;">8%</div>
+</div>
+<div class="comp-legend">
+<div class="comp-legend-item"><div class="comp-dot" style="background:#4A90D9;"></div>Foreign Currency Bonds &amp; Deposits (~55%)</div>
+<div class="comp-legend-item"><div class="comp-dot" style="background:#C9A84C;"></div>Gold (~15%)</div>
+<div class="comp-legend-item"><div class="comp-dot" style="background:#5BA85A;"></div>Other Currencies (~12%)</div>
+<div class="comp-legend-item"><div class="comp-dot" style="background:#A87BC9;"></div>Special Drawing Rights (~10%)</div>
+<div class="comp-legend-item"><div class="comp-dot" style="background:#E88A3A;"></div>Other Assets (~8%)</div>
+</div>
+<p style="font-size:0.73rem; color:rgba(245,240,232,0.3); margin-top:1rem; font-family:'JetBrains Mono',monospace;">Illustrative global average. Actual composition varies significantly by country.</p>
+</div>
+<div class="highlight-box fade-in">
+    🔑 <strong>A useful analogy:</strong> Think of foreign reserves as a household's emergency savings account. A family that earns in one currency but must pay for imported medicine in another currency needs to keep some of that foreign currency available. The same logic applies at national scale — except the stakes involve millions of people and billions in trade.
+  </div>
+</section>
+<!-- SUMMARY -->
+<section class="summary-section" id="summary">
+<div class="fade-in">
+<div class="section-label" style="text-align:center;">Chapter 05 — The Big Picture</div>
+<h2 class="section-title">Money Is a Social Technology</h2>
+<p class="section-intro">Understanding money is understanding how modern civilisation coordinates its most complex activity — the exchange of value across millions of strangers. It is built on trust, disciplined by institutions, and constantly shaped by human choices.</p>
+<div class="key-takeaways">
+<div class="takeaway">
+<strong>Paper is just the token</strong>
+        A banknote's value is not in the paper — it is in the collective agreement of an entire economy to accept it as payment. Trust is the real backing.
+      </div>
+<div class="takeaway">
+<strong>Printing has hard limits</strong>
+        More money chasing the same goods produces inflation. Extreme printing produces hyperinflation — a catastrophe for ordinary people, especially savers and wage earners.
+      </div>
+<div class="takeaway">
+<strong>Gold was an anchor, not money</strong>
+        The gold standard prevented reckless printing but strangled economic flexibility. Modern fiat money is more adaptable — but demands disciplined central banks in return.
+      </div>
+<div class="takeaway">
+<strong>Reserves are national resilience</strong>
+        Foreign reserves are a country's financial immune system. They enable crisis response, currency stability, and international credibility. Gold remains the most trusted reserve asset.
+      </div>
+</div>
+</div>
+</section>
+<!-- FOOTER -->
+<footer>
+<div>
+<strong style="color:rgba(245,240,232,0.6);">MySkillGame</strong> — Free Educational Platform  | 
+    Developed by Surajit Roy
+  </div>
+<footer class="site-footer"> © 2026 MySkillGame • Educational Games &amp; Awareness Projects </footer>
+</footer>
+<script>
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Android back button support
+  history.pushState({ page: 'main' }, '', '');
+  window.addEventListener('popstate', (e) => {
+    if (e.state && e.state.page === 'main') {
+      history.pushState({ page: 'main' }, '', '');
+    }
+  });
+</script>
+<script src="security.js"></script>
+
+<footer class="footer">
+<div style="margin-bottom:18px;">
+<a href="about.html">About</a> |
+<a href="privacy.html">Privacy Policy</a> |
+<a href="terms.html">Terms &amp; Conditions</a> |
+<a href="contact.html">Contact</a> |
+<a href="disclaimer.html">Disclaimer</a>
+</div>
+<div class="footer-name">MYSKILLGAME</div>
+<div class="footer-copy">© 2026 MySkillGame • Developed by Surajit Roy</div>
+</footer>
+</body>
+</html>

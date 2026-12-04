@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ants — The Civilization Underground</title>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-EC8BPWZDWC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-EC8BPWZDWC');
+</script>
+<meta content="Surajit Roy" name="author"/>
+<meta content="© Surajit Roy" name="copyright"/>
+<meta content="index,follow" name="robots"/>
+<link href="style.css" rel="stylesheet"/>
+<meta content="fDyEKiSXue5cIsS7SGLU15BpPCVqkLNuuoRmGpaHEL8" name="google-site-verification"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&amp;family=Inter:wght@300;400;500;600&amp;family=Courier+Prime:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --soil-black: #0d0a07;
+    --deep-earth: #1a1108;
+    --tunnel-brown: #2e1f0d;
+    --amber: #e8900a;
+    --amber-glow: #f5b942;
+    --pale-amber: #fcd98a;
+    --colony-red: #c0392b;
+    --leaf-green: #4a7c59;
+    --silver: #a8b8c8;
+    --text-main: #e8dcc8;
+    --text-muted: #8a7a68;
+    --card-bg: #1e1509;
+    --card-border: #3a2a14;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+/* Security CSS */
+
+body{
+    -webkit-user-select:none;
+    -moz-user-select:none;
+    -ms-user-select:none;
+    user-select:none;
+}
+
+img{
+    pointer-events:none;
+    -webkit-user-drag:none;
+}
+
+/* Copyright Footer */
+
+.site-footer{
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+    font-size:14px;
+    color:#777;
+    border-top:1px solid #ddd;
+}
+  body {
+    background-color: var(--soil-black);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 24px;
+    position: relative;
+    background:
+        linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.65)),
+        url("images/ant-city.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, rgba(232,144,10,0.3) 0%, transparent 0%),
+      radial-gradient(1px 1px at 80% 20%, rgba(232,144,10,0.2) 0%, transparent 0%),
+      radial-gradient(1px 1px at 60% 70%, rgba(232,144,10,0.15) 0%, transparent 0%),
+      radial-gradient(1px 1px at 40% 85%, rgba(232,144,10,0.2) 0%, transparent 0%);
+    background-size: 300px 300px, 200px 200px, 250px 250px, 180px 180px;
+    animation: shimmer 8s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  @keyframes shimmer {
+    0% { opacity: 0.4; }
+    100% { opacity: 1; }
+  }
+
+  /* Tunnel lines decoration */
+  .tunnel-lines {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 200px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .tunnel-lines svg { width: 100%; height: 100%; opacity: 0.15; }
+
+  .hero-eyebrow {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.35em;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 9vw, 7.5rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--pale-amber);
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--amber-glow);
+    display: block;
+  }
+
+  .hero-ant {
+    font-size: clamp(3rem, 8vw, 6rem);
+    margin: 28px 0;
+    display: block;
+    animation: antWalk 3s ease-in-out infinite;
+    position: relative;
+    z-index: 1;
+  }
+.hero-caption{
+    max-width:700px;
+    margin-top:20px;
+    color:#f5d7a1;
+    font-size:1.1rem;
+    line-height:1.8;
+}
+  @keyframes antWalk {
+    0%, 100% { transform: translateX(-8px) rotate(-3deg); }
+    50% { transform: translateX(8px) rotate(3deg); }
+  }
+
+  .hero-stat {
+    margin-top: 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-stat .big-num {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 700;
+    color: var(--amber);
+    display: block;
+    line-height: 1;
+  }
+
+  .hero-stat .label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .scroll-hint .arrow {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--amber), transparent);
+    animation: scrollDown 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollDown {
+    0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+
+  /* ── SECTION WRAPPER ── */
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+
+  .section-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 48px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--card-border), transparent);
+  }
+
+  /* ── FACT CARDS ── */
+  .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2px;
+  }
+
+  .fact-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    padding: 36px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    cursor: default;
+  }
+
+  .fact-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--amber);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .fact-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--amber);
+    z-index: 2;
+  }
+
+  .fact-card:hover::before { opacity: 1; }
+
+  .fact-card .card-icon {
+    font-size: 2rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .fact-card .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--pale-amber);
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+
+  .fact-card .card-body {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  .fact-card .card-body strong {
+    color: var(--amber-glow);
+    font-weight: 600;
+  }
+
+  .fact-card .card-tag {
+    display: inline-block;
+    margin-top: 16px;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber);
+    border: 1px solid var(--card-border);
+    padding: 3px 10px;
+  }
+
+  /* ── FEATURED WIDE CARD ── */
+  .fact-card.wide {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .fact-card.wide .card-visual {
+    font-size: 6rem;
+    text-align: center;
+    opacity: 0.6;
+  }
+
+  /* ── SPECIES SHOWCASE ── */
+  .species-strip {
+    background: var(--deep-earth);
+    border-top: 1px solid var(--card-border);
+    border-bottom: 1px solid var(--card-border);
+    overflow: hidden;
+  }
+
+  .species-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 24px;
+  }
+
+  .species-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 2px;
+    margin-top: 32px;
+  }
+
+  .species-card {
+    background: var(--card-bg);
+    padding: 24px 20px;
+    text-align: center;
+    border: 1px solid var(--card-border);
+    transition: background 0.3s ease;
+  }
+
+  .species-card:hover { background: var(--tunnel-brown); }
+
+  .species-card .sp-emoji { font-size: 2.2rem; display: block; margin-bottom: 12px; }
+
+  .species-card .sp-name {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--amber);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .species-card .sp-desc {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ── STAT ROW ── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 2px;
+    margin-top: 48px;
+  }
+
+  .stat-box {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    padding: 32px 24px;
+    text-align: center;
+    position: relative;
+  }
+
+  .stat-box .s-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--amber);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-box .s-unit {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-top: 8px;
+    display: block;
+  }
+
+  /* ── DID YOU KNOW BAND ── */
+  .dyk-band {
+    background: linear-gradient(135deg, #1a0e03 0%, #2e1505 50%, #1a0e03 100%);
+    border-top: 1px solid var(--amber);
+    border-bottom: 1px solid var(--amber);
+    padding: 64px 24px;
+    text-align: center;
+  }
+
+  .dyk-band .dyk-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .dyk-band blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    font-style: italic;
+    color: var(--pale-amber);
+    max-width: 720px;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+.final-quote{
+    max-width:800px;
+    margin:40px auto;
+    text-align:center;
+    font-size:1.6rem;
+    line-height:1.8;
+    color:#d9b46c;
+    font-family:'Playfair Display',serif;
+}
+.ending-section{
+    text-align:center;
+    padding:80px 20px 100px;
+}
+
+.ending-eyebrow{
+    font-family:'Courier Prime',monospace;
+    letter-spacing:0.35em;
+    color:#e8900a;
+    font-size:0.75rem;
+    text-transform:uppercase;
+    margin-bottom:25px;
+}
+
+.ending-title{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(3rem,8vw,6rem);
+    line-height:0.95;
+    color:#fcd98a;
+    margin-bottom:40px;
+}
+
+.ending-title em{
+    font-style:italic;
+    color:#f5b942;
+}
+
+.final-brand h3{
+    font-family:'Playfair Display',serif;
+    font-size:2rem;
+    color:#ffffff;
+    margin-bottom:8px;
+}
+
+.final-brand p{
+    color:#e8900a;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    font-size:0.9rem;
+}
+  /* ── FOOTER ── */
+  footer {
+    background: var(--soil-black);
+    border-top: 1px solid var(--card-border);
+    padding: 40px 24px;
+    text-align: center;
+  }
+
+  footer p {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+  }
+
+  footer .footer-ant { font-size: 1.2rem; margin-bottom: 16px; display: block; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .fact-card.wide {
+      grid-template-columns: 1fr;
+    }
+    .fact-card.wide .card-visual { display: none; }
+    .facts-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-ant, .scroll-hint .arrow, .hero::before { animation: none; }
+    .fact-card { transition: none; }
+  }
+</style>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1034022057999423"></script><link href="https://myskillgame.netlify.app/11-7-26 website/ants-the-civilization-underground.html" rel="canonical"/></head>
+<body>
+<!-- ── HERO ── -->
+<header class="hero">
+<p class="hero-eyebrow">A documentary in HTML  ·  14,000+ species  ·  100 million years old</p>
+<img alt="Ant City" class="hero-poster" src="images/ant-city-poster.png"/>
+<p class="hero-caption">
+  Beneath every step you take lies a hidden world of engineers,
+  farmers, soldiers, and queens.
+</p>
+<span aria-label="ant" class="hero-ant" role="img">🐜</span>
+<div class="hero-stat">
+<span class="big-num">20 Quadrillion</span>
+<span class="label">Ants alive on Earth right now</span>
+</div>
+<div class="tunnel-lines">
+<svg preserveaspectratio="none" viewbox="0 0 1400 200" xmlns="http://www.w3.org/2000/svg">
+<path d="M0,80 Q350,40 700,100 Q1050,160 1400,80" fill="none" stroke="#e8900a" stroke-width="1"></path>
+<path d="M0,120 Q350,160 700,100 Q1050,40 1400,120" fill="none" stroke="#e8900a" stroke-width="0.5"></path>
+<path d="M0,150 Q400,100 800,140 Q1100,170 1400,130" fill="none" stroke="#e8900a" stroke-width="0.5"></path>
+</svg>
+</div>
+<div aria-hidden="true" class="scroll-hint">
+<div class="arrow"></div>
+<span>Dig deeper</span>
+</div>
+</header>
+<!-- ── FAST FACTS GRID ── -->
+<main>
+<section class="section">
+<p class="section-label">Colony intelligence</p>
+<div class="facts-grid">
+<!-- Wide card -->
+<div class="fact-card wide">
+<div>
+<span class="card-icon">👑</span>
+<h2 class="card-title">A Queen Who Outlives Empires</h2>
+<p class="card-body">
+          Worker ants live for a few weeks to a few months — but a <strong>queen ant can reign for 20–30 years</strong>. In that time she may lay tens of millions of eggs. One Lasius niger queen was recorded living <strong>29 years</strong> in captivity — longer than most pet dogs.
+        </p>
+<span class="card-tag">Longevity record</span>
+</div>
+<div aria-hidden="true" class="card-visual">👑🐜</div>
+</div>
+<div class="fact-card">
+<span class="card-icon">⚖️</span>
+<h2 class="card-title">Outweighing Humanity</h2>
+<p class="card-body">
+        Scientists estimate that all ants on Earth have a combined biomass roughly <strong>equal to all humans on the planet</strong>. Some estimates say ants outnumber us by a ratio of <strong>2.5 million to 1</strong>.
+      </p>
+<span class="card-tag">Biomass</span>
+</div>
+<div class="fact-card">
+<span class="card-icon">💪</span>
+<h2 class="card-title">Superhuman Strength</h2>
+<p class="card-body">
+        Leafcutter ants can carry objects <strong>up to 50× their own body weight</strong>. If a human had the same strength-to-mass ratio, they could pick up a <strong>small car</strong> with one hand.
+      </p>
+<span class="card-tag">Biomechanics</span>
+</div>
+<div class="fact-card">
+<span class="card-icon">🌉</span>
+<h2 class="card-title">Living Bridges &amp; Rafts</h2>
+<p class="card-body">
+        Army ants chain their bodies together to form <strong>living bridges, ramps, and doorways</strong> sized perfectly for the workers passing through. Even more remarkable: when floods hit, they form a <strong>living raft</strong> that can float for weeks.
+      </p>
+<span class="card-tag">Collective behaviour</span>
+</div>
+<div class="fact-card">
+<span class="card-icon">🧟</span>
+<h2 class="card-title">The Zombie Fungus</h2>
+<p class="card-body">
+<em>Ophiocordyceps unilateralis</em> is a parasitic fungus that <strong>hijacks an ant's nervous system</strong>, forcing it to climb to an exact height before killing it — optimised for the fungus to spread its spores over the colony below.
+      </p>
+<span class="card-tag">Parasitology</span>
+</div>
+<div class="fact-card">
+<span class="card-icon">🍄</span>
+<h2 class="card-title">Farmers Since Prehistory</h2>
+<p class="card-body">
+        Leafcutter ants have been <strong>farming fungus for 50 million years</strong> — long before humans discovered agriculture 10,000 years ago. They cut leaves to feed a crop, weed it, apply antibiotic bacteria, and eat only the fungus — never the leaf itself.
+      </p>
+<span class="card-tag">Agriculture · 50 M yrs old</span>
+</div>
+<div class="fact-card">
+<span class="card-icon">🐄</span>
+<h2 class="card-title">Ant Dairy Farms</h2>
+<p class="card-body">
+        Many ant species "herd" aphids like livestock — protecting them from predators, moving them to fresh plants, and <strong>milking them for honeydew</strong> by stroking them with their antennae. Some aphid species have become so dependent they can no longer reproduce without ants.
+      </p>
+<span class="card-tag">Mutualism</span>
+</div>
+<div class="fact-card">
+<span class="card-icon">🏙️</span>
+<h2 class="card-title">Underground Megacities</h2>
+<p class="card-body">
+        A single leafcutter ant colony in Brazil was excavated to reveal <strong>8 metres deep</strong>, over <strong>1,000 chambers</strong>, and corridors spanning the area of a tennis court. The soil moved: <strong>40 tonnes</strong>.
+      </p>
+<span class="card-tag">Architecture</span>
+</div>
+<div class="fact-card">
+<span class="card-icon">⚔️</span>
+<h2 class="card-title">Ant Wars &amp; Slavery</h2>
+<p class="card-body">
+<em>Polyergus</em> ants — called "slave-maker ants" — cannot even feed themselves. They raid neighbouring colonies, <strong>kidnap pupae</strong>, and raise them as workers. Without their captives, the raiders die in days.
+      </p>
+<span class="card-tag">Social parasitism</span>
+</div>
+<div class="fact-card">
+<span class="card-icon">🌡️</span>
+<h2 class="card-title">Desert Sprinters</h2>
+<p class="card-body">
+        The Saharan Silver Ant (<em>Cataglyphis bombycina</em>) survives surface temperatures of <strong>60 °C</strong>. It moves at <strong>108 body-lengths per second</strong> — if scaled to human size, that's running at <strong>280 km/h</strong>.
+      </p>
+<span class="card-tag">Extreme biology</span>
+</div>
+<div class="fact-card">
+<span class="card-icon">🧭</span>
+<h2 class="card-title">No GPS Needed</h2>
+<p class="card-body">
+        Ants navigate using the <strong>sun's polarised light</strong>, Earth's magnetic field, and scent trails. Desert ants can walk kilometres from the nest, then return in a <strong>perfectly straight line</strong> — a feat called "path integration."
+      </p>
+<span class="card-tag">Navigation</span>
+</div>
+<div class="fact-card">
+<span class="card-icon">💣</span>
+<h2 class="card-title">Exploding Ants</h2>
+<p class="card-body">
+        The <em>Camponotus saundersi</em> — or "exploding ant" — can <strong>rupture its own body</strong> to spray toxic goo over attackers, dying in the act. It's the ultimate self-sacrifice for the colony.
+      </p>
+<span class="card-tag">Self-destruction · Defence</span>
+</div>
+<div class="fact-card">
+<span class="card-icon">🗣️</span>
+<h2 class="card-title">Chemical Language</h2>
+<p class="card-body">
+        Ants have <strong>20+ distinct pheromone signals</strong>. They can communicate danger, food location, identity, trail directions, and colony rank — all through chemistry. Their "vocabulary" rivals that of honeybees.
+      </p>
+<span class="card-tag">Communication</span>
+</div>
+<div class="fact-card">
+<span class="card-icon">🩺</span>
+<h2 class="card-title">Ant Field Medicine</h2>
+<p class="card-body">
+        Injured <em>Matabele</em> ants are <strong>carried back to the nest</strong> by their comrades and treated with secretions. Studies found wounded ants who received treatment had a <strong>90% survival rate</strong>; untreated ones mostly died.
+      </p>
+<span class="card-tag">First aid · Discovered 2023</span>
+</div>
+<div class="fact-card">
+<span class="card-icon">🔥</span>
+<h2 class="card-title">Fire Ant Invasion</h2>
+<p class="card-body">
+        The red fire ant (<em>Solenopsis invicta</em>) has spread to <strong>over 50 countries</strong> since leaving South America in the 1930s. They cost the US alone an estimated <strong>$8 billion per year</strong> in damage and control.
+      </p>
+<span class="card-tag">Invasive species</span>
+</div>
+<div class="fact-card">
+<span class="card-icon">🌱</span>
+<h2 class="card-title">Seed Dispersal Giants</h2>
+<p class="card-body">
+        Over <strong>11,000 plant species</strong> worldwide depend on ants to disperse their seeds — a process called <em>myrmecochory</em>. Many seeds have a fatty appendage called an "elaiosome" that ants eat, carrying the seed far from the parent plant in exchange.
+      </p>
+<span class="card-tag">Ecology</span>
+</div>
+</div>
+</section>
+<!-- ── DID YOU KNOW BAND ── -->
+<div class="dyk-band">
+<p class="dyk-label">Perspective check</p>
+<blockquote>
+    "For every human alive today, there are roughly <strong style="color:var(--amber-glow); font-style:normal">2.5 million ants</strong> — and they have been running complex, cooperative societies for <strong style="color:var(--amber-glow); font-style:normal">100 million years</strong> longer than we have."
+  </blockquote>
+</div>
+<!-- ── SPECIES SHOWCASE ── -->
+<div class="species-strip">
+<div class="species-inner">
+<p class="section-label">Most remarkable species</p>
+<div class="species-grid">
+<div class="species-card">
+<span class="sp-emoji">🍃</span>
+<span class="sp-name">Leafcutter Ant</span>
+<span class="sp-desc">Farmer, engineer, and fungus cultivator for 50 million years.</span>
+</div>
+<div class="species-card">
+<span class="sp-emoji">🪡</span>
+<span class="sp-name">Weaver Ant</span>
+<span class="sp-desc">Builds living nests by weaving leaves together with larval silk.</span>
+</div>
+<div class="species-card">
+<span class="sp-emoji">⚔️</span>
+<span class="sp-name">Army Ant</span>
+<span class="sp-desc">Blind, 700,000-strong swarms that reshape the rainforest floor.</span>
+</div>
+<div class="species-card">
+<span class="sp-emoji">🔨</span>
+<span class="sp-name">Carpenter Ant</span>
+<span class="sp-desc">Excavates galleries inside solid wood without eating it.</span>
+</div>
+<div class="species-card">
+<span class="sp-emoji">🌡️</span>
+<span class="sp-name">Saharan Silver Ant</span>
+<span class="sp-desc">Fastest ant alive. Survives 60 °C desert sand for 10-minute forages.</span>
+</div>
+<div class="species-card">
+<span class="sp-emoji">💣</span>
+<span class="sp-name">Exploding Ant</span>
+<span class="sp-desc">Detonates its own body to poison threats — the ultimate sacrifice.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- ── STATS ROW ── -->
+<section class="section">
+<p class="section-label">By the numbers</p>
+<div class="stats-row">
+<div class="stat-box">
+<span class="s-num">14,000+</span>
+<span class="s-unit">Known species</span>
+</div>
+<div class="stat-box">
+<span class="s-num">100M</span>
+<span class="s-unit">Years of evolution</span>
+</div>
+<div class="stat-box">
+<span class="s-num">50×</span>
+<span class="s-unit">Body weight they can lift</span>
+</div>
+<div class="stat-box">
+<span class="s-num">30 yrs</span>
+<span class="s-unit">Max queen lifespan</span>
+</div>
+<div class="stat-box">
+<span class="s-num">6</span>
+<span class="s-unit">Continents inhabited</span>
+</div>
+<div class="stat-box">
+<span class="s-num">20+</span>
+<span class="s-unit">Pheromone signals</span>
+</div>
+</div>
+</section>
+</main>
+<section class="ending-section">
+<p class="ending-eyebrow">
+        FOR 100 MILLION YEARS THEY HAVE THRIVED
+    </p>
+<h2 class="ending-title">
+        The World<br/>
+<em>Below Us</em>
+</h2>
+<div class="final-brand">
+<h3>ANTS</h3>
+<p>The Civilization Underground</p>
+<div class="final-quote">
+  Beneath every step you take,
+  millions of ants are building,
+  farming, defending and expanding
+  a hidden civilization.
+</div>
+</div>
+</section>
+<!-- ── FOOTER ── -->
+<footer>
+<span aria-label="ant" class="footer-ant" role="img">🐜</span>
+<p>ANTS — THE CIVILIZATION UNDERGROUND  ·  AN EDUCATIONAL PAGE  ·  MYSKILLGAME PROJECT</p>
+</footer>
+<footer class="site-footer">
+    © 2026 Surajit Roy. All Rights Reserved.
+</footer>
+<script src="security.js"></script>
+
+<footer class="footer">
+<div style="margin-bottom:18px;">
+<a href="about.html">About</a> |
+<a href="privacy.html">Privacy Policy</a> |
+<a href="terms.html">Terms &amp; Conditions</a> |
+<a href="contact.html">Contact</a> |
+<a href="disclaimer.html">Disclaimer</a>
+</div>
+<div class="footer-name">MYSKILLGAME</div>
+<div class="footer-copy">© 2026 MySkillGame • Developed by Surajit Roy</div>
+</footer>
+</body>
+</html>

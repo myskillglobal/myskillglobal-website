@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MySkillGame — Learn Skills for Real Life</title>
+<meta name="description" content="MySkillGame is a free, offline-friendly educational platform: interactive games, life skills, safety awareness, financial literacy and a growing knowledge library.">
+<meta name="author" content="Surajit Roy">
+<meta name="copyright" content="© Surajit Roy">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:title" content="MySkillGame Educational Platform">
+<meta property="og:description" content="Educational games, life skills, safety awareness and knowledge resources.">
+<meta property="og:image" content="images/myskillgame.png">
+<meta property="og:type" content="website">
+<meta name="google-site-verification" content="fDyEKiSXue5cIsS7SGLU15BpPCVqkLNuuoRmGpaHEL8">
+<link rel="canonical" href="https://myskillgame.netlify.app/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EC8BPWZDWC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-EC8BPWZDWC');
+</script>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1034022057999423"></script>
+<style>
+:root{
+  --mg-bg:#faf7f0; --mg-surface:#ffffff; --mg-soft:#f1ece0;
+  --mg-ink:#14302b; --mg-muted:#5b6d68; --mg-line:#e4dccb;
+  --mg-teal:#0f766e; --mg-teal-d:#0b5a54; --mg-teal-t:#d9f0ec;
+  --mg-sun:#f5a524; --mg-sun-t:#fdecc8;
+  --mg-coral:#e8603c; --mg-coral-t:#fbdfd6;
+  --mg-sky:#2b7bd1; --mg-sky-t:#dbe9f9;
+  --mg-plum:#8a4fb5; --mg-plum-t:#eadcf5;
+  --mg-leaf:#4c9a2a; --mg-leaf-t:#e0f0d5;
+  --mg-rose:#d6407a; --mg-rose-t:#f9dce8;
+  --mg-shadow:0 1px 2px rgba(20,48,43,.06),0 8px 24px rgba(20,48,43,.07);
+  --mg-r:18px;
+  --mg-head:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --mg-body:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --mg-bg:#0d1b19; --mg-surface:#142624; --mg-soft:#1a302d;
+    --mg-ink:#eaf3f0; --mg-muted:#9db3ae; --mg-line:#27403c;
+    --mg-teal:#3fc4b6; --mg-teal-d:#2aa497; --mg-teal-t:#12413d;
+    --mg-sun-t:#3d2f10; --mg-coral-t:#43241a; --mg-sky-t:#17314d; --mg-plum-t:#2f1f3f; --mg-leaf-t:#22381a; --mg-rose-t:#40202f;
+    --mg-shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"]{
+  --mg-bg:#0d1b19; --mg-surface:#142624; --mg-soft:#1a302d;
+  --mg-ink:#eaf3f0; --mg-muted:#9db3ae; --mg-line:#27403c;
+  --mg-teal:#3fc4b6; --mg-teal-d:#2aa497; --mg-teal-t:#12413d;
+  --mg-sun-t:#3d2f10; --mg-coral-t:#43241a; --mg-sky-t:#17314d; --mg-plum-t:#2f1f3f; --mg-leaf-t:#22381a; --mg-rose-t:#40202f;
+  --mg-shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{background:var(--mg-bg);color:var(--mg-ink);font-family:var(--mg-body);font-size:16px;line-height:1.65;overflow-x:hidden;
+  -webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}
+input{-webkit-user-select:text;user-select:text}
+img{max-width:100%;display:block;pointer-events:none;-webkit-user-drag:none}
+img.zoom-img{pointer-events:auto;cursor:zoom-in}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+h1,h2,h3{font-family:var(--mg-head);line-height:1.15;letter-spacing:-.01em}
+:focus-visible{outline:3px solid var(--mg-sun);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.sec{padding:72px 0}
+.eyebrow{display:inline-block;font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mg-teal);margin-bottom:10px}
+.h2{font-size:clamp(1.8rem,4.2vw,2.7rem);font-weight:800;margin-bottom:14px}
+.lead{color:var(--mg-muted);max-width:640px;font-size:1.05rem}
+.sec-head{margin-bottom:34px}
+.sec-head.center{text-align:center}.sec-head.center .lead{margin:0 auto}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--mg-bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--mg-line)}
+.nav-in{display:flex;align-items:center;gap:18px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--mg-head);font-weight:800;font-size:1.15rem;flex:none}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand b{color:var(--mg-teal)}
+.nav-links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{flex:none;padding:8px 13px;border-radius:99px;font-size:.9rem;font-weight:500;color:var(--mg-muted);transition:.15s}
+.nav-links a:hover{background:var(--mg-soft);color:var(--mg-ink)}
+.nav-links a.cta{background:var(--mg-teal);color:#fff;font-weight:700}
+.nav-links a.cta:hover{background:var(--mg-teal-d);color:#fff}
+@media(max-width:640px){.brand span{display:none}}
+
+/* HERO */
+.hero{position:relative;padding:64px 0 40px;overflow-x:clip}
+.hero::before{content:"";position:absolute;inset:-120px -10% auto auto;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,var(--mg-sun-t),transparent 68%);z-index:0}
+.hero::after{content:"";position:absolute;inset:auto auto -160px -8%;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,var(--mg-teal-t),transparent 68%);z-index:0}
+.hero-grid{position:relative;z-index:3;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--mg-teal-t);color:var(--mg-teal-d);font-weight:700;font-size:.82rem;padding:7px 14px;border-radius:99px;margin-bottom:20px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .pill{color:var(--mg-teal)}}
+.hero h1{font-size:clamp(2.4rem,6.4vw,4.4rem);font-weight:800;margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--mg-teal);background:linear-gradient(transparent 68%,var(--mg-sun-t) 68%)}
+.hero p.lead{font-size:1.15rem;margin-bottom:26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:14px;font-weight:700;font-size:.98rem;border:2px solid transparent;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:var(--mg-teal);color:#fff;box-shadow:0 6px 18px color-mix(in srgb,var(--mg-teal) 35%,transparent)}
+.btn.pri:hover{background:var(--mg-teal-d)}
+.btn.sec2{background:var(--mg-surface);border-color:var(--mg-line);color:var(--mg-ink)}
+.btn.sec2:hover{border-color:var(--mg-teal)}
+.btn img{width:22px;height:22px;border-radius:6px}
+
+/* SEARCH */
+.search{position:relative;max-width:520px}
+.search input{width:100%;padding:15px 18px 15px 48px;border-radius:16px;border:2px solid var(--mg-line);background:var(--mg-surface);color:var(--mg-ink);font:inherit;font-size:1rem;box-shadow:var(--mg-shadow)}
+.search input:focus{outline:none;border-color:var(--mg-teal)}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--mg-muted)}
+.results{display:none;position:absolute;left:0;right:0;top:calc(100% + 8px);background:var(--mg-surface);border:1px solid var(--mg-line);border-radius:16px;box-shadow:0 18px 40px rgba(20,48,43,.18);z-index:20;overflow:hidden;max-height:380px;overflow-y:auto}
+.results.show{display:block}
+.results a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--mg-line);font-size:.95rem}
+.results a:last-child{border-bottom:0}
+.results a:hover,.results a.act{background:var(--mg-soft)}
+.results .tag{flex:none;font-size:.72rem;font-weight:700;color:var(--mg-teal);background:var(--mg-teal-t);padding:3px 9px;border-radius:99px}
+.results .none{padding:14px 16px;color:var(--mg-muted)}
+
+/* hero art */
+.hero-art{position:relative;display:flex;justify-content:center}
+.logo-card{position:relative;width:min(320px,80%);aspect-ratio:1;border-radius:36px;background:var(--mg-surface);padding:14px;box-shadow:var(--mg-shadow),0 30px 60px rgba(15,118,110,.18);transform:rotate(3deg)}
+.logo-card img{width:100%;height:100%;object-fit:cover;border-radius:26px}
+.float{position:absolute;background:var(--mg-surface);border:1px solid var(--mg-line);border-radius:14px;padding:9px 14px;font-weight:700;font-size:.85rem;box-shadow:var(--mg-shadow);display:flex;gap:8px;align-items:center}
+.float.f1{top:6%;left:-2%;transform:rotate(-5deg)}
+.float.f2{bottom:12%;right:-2%;transform:rotate(4deg)}
+.float.f3{bottom:-2%;left:8%;transform:rotate(-2deg)}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-art{order:-1}.logo-card{width:200px}.float{display:none}.hero{padding-top:36px}}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px;position:relative;z-index:1}
+.stat{background:var(--mg-surface);border:1px solid var(--mg-line);border-radius:var(--mg-r);padding:20px 16px;text-align:center;box-shadow:var(--mg-shadow)}
+.stat b{display:block;font-family:var(--mg-head);font-size:2rem;font-weight:800;color:var(--mg-teal);line-height:1.1}
+.stat span{font-size:.85rem;color:var(--mg-muted)}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* FEATURED */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.feat{position:relative;display:flex;flex-direction:column;gap:4px;background:var(--mg-surface);border:1px solid var(--mg-line);border-radius:var(--mg-r);padding:18px 18px 18px 64px;box-shadow:var(--mg-shadow);transition:transform .15s,border-color .15s}
+.feat:hover{transform:translateY(-3px);border-color:var(--mg-teal)}
+.feat-n{position:absolute;left:16px;top:16px;width:36px;height:36px;border-radius:11px;background:var(--mg-sun-t);color:var(--mg-ink);display:grid;place-items:center;font-family:var(--mg-head);font-weight:800;font-size:.95rem}
+.feat-t{font-weight:700;line-height:1.3}
+.feat-s{font-size:.82rem;color:var(--mg-muted)}
+div.feat-soon:hover{transform:none;border-color:var(--mg-line)}
+.visit::after{content:"✓ Visited";display:none;position:absolute;right:12px;top:12px;font-size:.7rem;font-weight:700;color:var(--mg-teal);background:var(--mg-teal-t);padding:2px 8px;border-radius:99px}
+.visit.visited-page::after{display:block}
+
+/* CATEGORIES */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:980px){.cats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.cats{grid-template-columns:1fr}}
+.cat{--c:var(--mg-teal-t);display:flex;flex-direction:column;gap:8px;background:var(--c);border-radius:22px;padding:22px;min-height:210px;transition:transform .15s,box-shadow .15s;border:1px solid transparent}
+.cat:hover{transform:translateY(-4px);box-shadow:var(--mg-shadow)}
+.cat-ico{font-size:2rem;line-height:1}
+.cat h3{font-size:1.15rem;font-weight:700}
+.cat p{font-size:.9rem;color:var(--mg-muted);flex:1}
+.cat-go{font-weight:700;font-size:.88rem}
+.c1{--c:var(--mg-rose-t)}.c2{--c:var(--mg-sky-t)}.c3{--c:var(--mg-sun-t)}.c4{--c:var(--mg-leaf-t)}
+.c5{--c:var(--mg-plum-t)}.c6{--c:var(--mg-coral-t)}.c7{--c:var(--mg-teal-t)}.c8{--c:var(--mg-sky-t)}
+.cat-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
+
+/* MODULES marquee */
+.band{background:var(--mg-teal);color:#fff;padding:60px 0;overflow:hidden}
+.band .eyebrow{color:var(--mg-sun)}
+.band .h2{color:#fff}
+.band .lead{color:rgba(255,255,255,.82)}
+.rows{margin-top:30px;display:grid;gap:12px}
+.mq{display:flex;gap:12px;width:max-content;animation:mq 60s linear infinite}
+.mq.rev{animation-direction:reverse;animation-duration:70s}
+.rows:hover .mq{animation-play-state:paused}
+.mq .dup{display:contents}
+.mq li{flex:none;display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:10px 18px;border-radius:99px;font-weight:500;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.mq{animation:none;flex-wrap:wrap;width:auto}.mq .dup{display:none}}
+
+/* APPS */
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.app{display:flex;gap:16px;align-items:center;background:var(--mg-surface);border:1px solid var(--mg-line);border-radius:var(--mg-r);padding:18px;box-shadow:var(--mg-shadow);transition:transform .15s,border-color .15s}
+.app:hover{transform:translateY(-3px);border-color:var(--mg-teal)}
+.app img{width:72px;height:72px;border-radius:18px;object-fit:cover;flex:none;background:var(--mg-soft)}
+.app h3{font-size:1.1rem;font-weight:700;margin-bottom:2px}
+.app p{font-size:.86rem;color:var(--mg-muted);line-height:1.5;margin-bottom:8px}
+.app .get{font-size:.8rem;font-weight:700;color:var(--mg-teal)}
+
+/* MISSION */
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:860px){.mv{grid-template-columns:1fr}}
+.mv-card{background:var(--mg-surface);border:1px solid var(--mg-line);border-radius:24px;padding:28px;box-shadow:var(--mg-shadow)}
+.mv-card.v{background:var(--mg-sun-t);border-color:transparent}
+.mv-card .ico{font-size:2rem}
+.mv-card h3{font-size:1.5rem;font-weight:800;margin:6px 0 12px}
+.mv-card p{color:var(--mg-muted);margin-bottom:12px}
+.mv-card.v p{color:var(--mg-ink);opacity:.85}
+.mv-card ul{display:grid;gap:8px;margin:14px 0}
+.mv-card li{position:relative;padding-left:28px;font-size:.95rem}
+.mv-card li::before{content:"✓";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--mg-teal);color:#fff;font-size:.72rem;font-weight:700;display:grid;place-items:center}
+details.more summary{cursor:pointer;font-weight:700;color:var(--mg-teal);list-style:none;display:inline-flex;gap:6px;align-items:center;margin:4px 0 10px}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"＋";}
+details.more[open] summary::after{content:"－"}
+.quote{margin-top:26px;border-left:5px solid var(--mg-sun);background:var(--mg-surface);border-radius:0 18px 18px 0;padding:20px 24px;font-family:var(--mg-head);font-size:1.2rem;font-weight:600;line-height:1.45}
+
+/* OBJECTIVES */
+.objs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.objs li{display:flex;gap:12px;background:var(--mg-surface);border:1px solid var(--mg-line);border-radius:16px;padding:14px 16px}
+.obj-e{flex:none;width:42px;height:42px;border-radius:12px;background:var(--mg-soft);display:grid;place-items:center;font-size:1.3rem}
+.objs h3{font-size:.98rem;font-weight:700;margin-bottom:2px;font-family:var(--mg-body)}
+.objs p{font-size:.84rem;color:var(--mg-muted);line-height:1.5}
+
+/* FOUNDER */
+.founder{display:grid;grid-template-columns:280px 1fr;gap:36px;align-items:center;background:var(--mg-soft);border-radius:28px;padding:32px}
+@media(max-width:760px){.founder{grid-template-columns:1fr;text-align:center;padding:24px}.founder .tags{justify-content:center}}
+.f-photo{width:100%;max-width:260px;margin:0 auto;aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid var(--mg-surface);box-shadow:var(--mg-shadow);background:var(--mg-teal-t);display:grid;place-items:center;font-size:4rem}
+.f-photo img{width:100%;height:100%;object-fit:cover}
+.f-name{font-family:var(--mg-head);font-weight:800;font-size:1.7rem}
+.f-role{font-weight:700;color:var(--mg-teal);font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
+.founder p{color:var(--mg-muted);margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tags span{font-size:.76rem;font-weight:700;background:var(--mg-surface);border:1px solid var(--mg-line);padding:5px 12px;border-radius:99px}
+
+/* GREETINGS */
+.greets{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.greet{background:var(--mg-surface);border:1px solid var(--mg-line);border-radius:22px;padding:24px;box-shadow:var(--mg-shadow);display:flex;flex-direction:column;gap:18px}
+.greet blockquote{font-size:1.02rem;font-style:italic;flex:1;color:var(--mg-ink)}
+.greet blockquote::before{content:"“";display:block;font-family:var(--mg-head);font-size:3rem;line-height:.6;color:var(--mg-sun)}
+.who{display:flex;gap:14px;align-items:center}
+.who img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid var(--mg-teal-t)}
+.who b{display:block}.who small{display:block;color:var(--mg-muted);font-size:.8rem;line-height:1.4}
+#imgViewer{display:none;position:fixed;inset:0;z-index:100;background:rgba(10,20,18,.92);text-align:center;padding:5vh 16px;cursor:zoom-out;overflow:auto}
+#imgViewer img{max-height:70vh;margin:0 auto;border-radius:16px;pointer-events:none}
+#imgText{color:#fff;margin-top:16px}#imgText h3{font-size:1.4rem}#imgText p{opacity:.8}
+
+/* CLOSING */
+.closing{background:var(--mg-ink);color:var(--mg-bg);border-radius:32px;padding:clamp(28px,6vw,60px);text-align:center}
+:root[data-theme="dark"] .closing{background:var(--mg-soft);color:var(--mg-ink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .closing{background:var(--mg-soft);color:var(--mg-ink)}}
+.closing h2{font-size:clamp(1.6rem,4vw,2.6rem);font-weight:800;max-width:820px;margin:0 auto 18px}
+.closing h2 em{font-style:normal;color:var(--mg-sun)}
+.closing p{max-width:720px;margin:0 auto 14px;opacity:.85}
+.pillars{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+.pillars li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:8px 16px;border-radius:99px;font-size:.9rem;font-weight:500}
+
+/* FOOTER */
+.footer{padding:44px 0 36px;text-align:center;color:var(--mg-muted);font-size:.9rem}
+.footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-bottom:14px}
+.footer nav a:hover{color:var(--mg-teal)}
+.footer .fn{font-family:var(--mg-head);font-weight:800;color:var(--mg-ink);letter-spacing:.08em;margin:14px 0 4px}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><img src="images/myskillgame.png" alt="MySkillGame logo"><span>My<b>Skill</b>Game</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#library">Library</a>
+      <a href="#modules">Modules</a>
+      <a href="#apps">Apps</a>
+      <a href="#community">Community</a>
+      <a href="#mission">Mission</a>
+      <a href="#founder">Founder</a>
+      <a class="cta" href="https://myskillgame.netlify.app/" target="_blank" rel="noopener noreferrer">Play games</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="pill">🌏 Free · Offline-friendly · Multilingual</span>
+        <h1>Learning that goes <em>beyond marks.</em></h1>
+        <p class="lead">MySkillGame brings interactive games, life skills, safety awareness and financial literacy to every learner — wisdom, responsibility, creativity and real-world readiness, with no subscription and no barriers.</p>
+        <div class="btns">
+          <a class="btn pri" href="https://myskillgame.netlify.app/" target="_blank" rel="noopener noreferrer">🎮 Explore game catalog</a>
+          <a class="btn sec2" href="https://play.google.com/store/apps/details?id=com.surajit.childgame" target="_blank" rel="noopener noreferrer"><img src="images/myskillgame.png" alt="">Android app ↗</a>
+        </div>
+        <div class="search" id="library">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="lib-search" type="search" placeholder="Search the knowledge library…" aria-label="Search articles" autocomplete="off">
+          <div class="results" id="lib-search-results" role="listbox"></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="logo-card"><img src="images/myskillgame.png" alt=""></div>
+        <div class="float f1">🛡️ Safety</div>
+        <div class="float f2">💰 Finance</div>
+        <div class="float f3">🌱 Environment</div>
+      </div>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><b>65+</b><span>Learning modules</span></div>
+      <div class="stat"><b>50+</b><span>Subject areas</span></div>
+      <div class="stat"><b>10+</b><span>Languages</span></div>
+      <div class="stat"><b>100%</b><span>Free &amp; offline-ready</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- LIBRARY -->
+<section class="sec" style="padding-top:48px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Knowledge library</span>
+      <h2 class="h2">Explore the knowledge library</h2>
+      <p class="lead">More than a game platform — 16 illustrated reading pages for curiosity and real-world understanding — safety, health, nature, science, history and everyday life.</p>
+    </div>
+    <div class="feat-grid reveal">
+      <a class="feat visit" href="hightension_safety.html"><span class="feat-n">01</span><span class="feat-t">The Tower Above — Risk Below</span><span class="feat-s">Safety</span></a>
+      <a class="feat visit" href="survival_final.html"><span class="feat-n">02</span><span class="feat-t">Survival Awareness</span><span class="feat-s">Survival</span></a>
+      <a class="feat visit" href="water.html"><span class="feat-n">03</span><span class="feat-t">Safe Drinking Water at Home</span><span class="feat-s">Water</span></a>
+      <a class="feat visit" href="body_speaks_2.html"><span class="feat-n">04</span><span class="feat-t">Your Body Is Always Talking</span><span class="feat-s">Health</span></a>
+      <a class="feat visit" href="what-is-money.html"><span class="feat-n">05</span><span class="feat-t">A Piece of Paper — Worth Five Hundred</span><span class="feat-s">Money</span></a>
+      <a class="feat visit" href="lessons-written-by-mistakes.html"><span class="feat-n">06</span><span class="feat-t">Lessons Written by Mistakes</span><span class="feat-s">Life lessons</span></a>
+      <a class="feat visit" href="history-of-ai.html"><span class="feat-n">07</span><span class="feat-t">The Long Road to Intelligence</span><span class="feat-s">History of AI</span></a>
+      <a class="feat visit" href="photography_history.html"><span class="feat-n">08</span><span class="feat-t">Light &amp; Memory</span><span class="feat-s">Photography history</span></a>
+      <a class="feat visit" href="cinema_history.html"><span class="feat-n">09</span><span class="feat-t">The Celluloid Century</span><span class="feat-s">Cinema history</span></a>
+      <a class="feat visit" href="gala-records-spring.html"><span class="feat-n">10</span><span class="feat-t">Gala Records &amp; Spring</span><span class="feat-s">Music history</span></a>
+      <a class="feat visit" href="cutting_technology.html"><span class="feat-n">11</span><span class="feat-t">The Art &amp; Science of Cutting</span><span class="feat-s">Technology</span></a>
+      <a class="feat visit" href="earth-interior.html"><span class="feat-n">12</span><span class="feat-t">The World Beneath Your Feet</span><span class="feat-s">Earth science</span></a>
+      <a class="feat visit" href="green_energy.html"><span class="feat-n">13</span><span class="feat-t">Hydropower · Solar · Frontier</span><span class="feat-s">Energy</span></a>
+      <a class="feat visit" href="mosquito_facts.html"><span class="feat-n">14</span><span class="feat-t">The Tiny Killer</span><span class="feat-s">Mosquito facts</span></a>
+      <a class="feat visit" href="tiny_creatures_enormous.html"><span class="feat-n">15</span><span class="feat-t">Tiny Creatures, Enormous Power</span><span class="feat-s">Insects</span></a>
+      <a class="feat visit" href="ants-the-civilization-underground.html"><span class="feat-n">16</span><span class="feat-t">Ants: The Civilization Underground</span><span class="feat-s">Ants</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="sec" id="categories" style="padding-top:20px">
+  <div class="wrap">
+    <div class="cat-btns">
+      <a class="btn pri visit" href="https://myskillgame.netlify.app/" target="_blank" rel="noopener noreferrer">🎮 Explore game catalog</a>
+      <a class="btn sec2" href="https://play.google.com/store/apps/details?id=com.surajit.childgame" target="_blank" rel="noopener noreferrer"><img src="images/myskillgame.png" alt="">MySkillGame Android app ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section class="band" id="modules">
+  <div class="wrap">
+    <span class="eyebrow">The platform</span>
+    <h2 class="h2">65+ learning modules</h2>
+    <p class="lead">From space exploration to food safety, from financial literacy to civic duties — every module is built with purpose and care.</p>
+  </div>
+  <div class="rows" aria-label="Sample of learning modules">
+    <ul class="mq"><li><span aria-hidden="true">🏛️</span>Civic Heroes</li><li><span aria-hidden="true">👧</span>Girls Safety Quest</li><li><span aria-hidden="true">🚦</span>Road Safety Simulator</li><li><span aria-hidden="true">🧠</span>Mind Journey</li><li><span aria-hidden="true">💡</span>Startup Skill</li><li><span aria-hidden="true">📱</span>Mobile Smart Guide</li><li><span aria-hidden="true">💻</span>Computer Maintenance</li><li><span aria-hidden="true">🛡️</span>Safety Hero</li><li><span aria-hidden="true">🔥</span>Gas Safety Guide</li><li><span aria-hidden="true">🧪</span>Chemical Lab Safety</li><li><span aria-hidden="true">🌾</span>Smart Agriculture</li><li><span aria-hidden="true">🐟</span>Smart Fishing</li><li><span aria-hidden="true">🥛</span>Milk Hero</li><li><span aria-hidden="true">💧</span>Eco Water Mission</li><li><span aria-hidden="true">🌧️</span>Rainwater Mission</li><li><span aria-hidden="true">♻️</span>Biogas Adventure</li><li><span aria-hidden="true">🌿</span>Jute Revival</li><li><span aria-hidden="true">🌍</span>Healthy Planet Challenge</li><li><span aria-hidden="true">🤖</span>Future World AI</li><li><span aria-hidden="true">📡</span>Wireless Technology</li><li><span aria-hidden="true">🚀</span>Chandrayaan Explorer</li><li><span aria-hidden="true">🛸</span>Voyager Explorer</li><li><span aria-hidden="true">✈️</span>Sky Vehicles</li><li><span aria-hidden="true">🏥</span>Smart Health Learning</li><li><span aria-hidden="true">💰</span>Financial Literacy</li><li><span aria-hidden="true">📈</span>Asset vs Liability</li><li><span aria-hidden="true">🛍️</span>Smart Shopper Quest</li><span class="dup" aria-hidden="true"><li><span aria-hidden="true">🏛️</span>Civic Heroes</li><li><span aria-hidden="true">👧</span>Girls Safety Quest</li><li><span aria-hidden="true">🚦</span>Road Safety Simulator</li><li><span aria-hidden="true">🧠</span>Mind Journey</li><li><span aria-hidden="true">💡</span>Startup Skill</li><li><span aria-hidden="true">📱</span>Mobile Smart Guide</li><li><span aria-hidden="true">💻</span>Computer Maintenance</li><li><span aria-hidden="true">🛡️</span>Safety Hero</li><li><span aria-hidden="true">🔥</span>Gas Safety Guide</li><li><span aria-hidden="true">🧪</span>Chemical Lab Safety</li><li><span aria-hidden="true">🌾</span>Smart Agriculture</li><li><span aria-hidden="true">🐟</span>Smart Fishing</li><li><span aria-hidden="true">🥛</span>Milk Hero</li><li><span aria-hidden="true">💧</span>Eco Water Mission</li><li><span aria-hidden="true">🌧️</span>Rainwater Mission</li><li><span aria-hidden="true">♻️</span>Biogas Adventure</li><li><span aria-hidden="true">🌿</span>Jute Revival</li><li><span aria-hidden="true">🌍</span>Healthy Planet Challenge</li><li><span aria-hidden="true">🤖</span>Future World AI</li><li><span aria-hidden="true">📡</span>Wireless Technology</li><li><span aria-hidden="true">🚀</span>Chandrayaan Explorer</li><li><span aria-hidden="true">🛸</span>Voyager Explorer</li><li><span aria-hidden="true">✈️</span>Sky Vehicles</li><li><span aria-hidden="true">🏥</span>Smart Health Learning</li><li><span aria-hidden="true">💰</span>Financial Literacy</li><li><span aria-hidden="true">📈</span>Asset vs Liability</li><li><span aria-hidden="true">🛍️</span>Smart Shopper Quest</li></span></ul>
+  </div>
+</section>
+
+<!-- APPS -->
+<section class="sec" id="apps">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Our applications</span>
+      <h2 class="h2">Educational &amp; utility apps</h2>
+    </div>
+    <div class="apps reveal" style="max-width:520px;margin:0 auto">
+      <a class="app" href="apps.html">
+        <img src="images/myskillgame.png" alt="MySkillGame"><div><h3>All apps &amp; websites</h3><p>Educational games, utility apps and learning websites — everything from MySkillGame in one place.</p><span class="get">📱 View all →</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="sec" style="padding:10px 0 40px">
+<div class="wrap">
+<!-- ══════════════════════════════════════════
+     COMMUNITY, TUTORIALS & UPDATES
+══════════════════════════════════════════ -->
+<div id="community" style="scroll-margin-top: 80px; background: linear-gradient(135deg, #f0f4ff 0%, #e6eeff 100%); border: 1px solid #d0dfff; border-radius: 12px; padding: 28px 20px; margin: 24px auto; max-width: 900px; text-align: center; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; box-shadow: 0 4px 14px rgba(0,0,0,0.06);">
+  <h3 style="color: #1a2b4c; margin-top: 0; margin-bottom: 10px; font-size: 1.4rem;">
+    🤝 Join Our Community, Watch Tutorials &amp; Get Updates
+  </h3>
+  <p style="color: #4a5568; font-size: 0.98rem; line-height: 1.6; max-width: 680px; margin: 0 auto 22px auto;">
+    Have questions, feedback, or want to interact directly with experts and fellow learners on women's safety, digital education, and financial literacy? Connect with us across our official platforms!
+  </p>
+
+  <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;">
+    <!-- WhatsApp Channel Button -->
+    <a href="https://whatsapp.com/channel/0029Vb9QEU59RZAfOomYDA0y" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; background-color: #25D366; color: #ffffff; text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 8px; font-size: 0.95rem; box-shadow: 0 2px 6px rgba(37, 211, 102, 0.28);">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+      </svg>
+      WhatsApp Channel
+    </a>
+
+    <!-- Facebook Group Button -->
+    <a href="https://www.facebook.com/groups/myskillglobalcommunity/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; background-color: #1877F2; color: #ffffff; text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 8px; font-size: 0.95rem; box-shadow: 0 2px 6px rgba(24, 119, 242, 0.25);">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+      </svg>
+      Facebook Community
+    </a>
+
+    <!-- LinkedIn Group Button -->
+    <a href="https://www.linkedin.com/groups/41404050/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; background-color: #0A66C2; color: #ffffff; text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 8px; font-size: 0.95rem; box-shadow: 0 2px 6px rgba(10, 102, 194, 0.25);">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+      </svg>
+      LinkedIn Community
+    </a>
+
+    <!-- YouTube Channel Button (with Subscribe Confirmation) -->
+    <a href="https://www.youtube.com/channel/UCREzIVDfZMtN7qXMh3I-o8Q?sub_confirmation=1" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; background-color: #FF0000; color: #ffffff; text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 8px; font-size: 0.95rem; box-shadow: 0 2px 6px rgba(255, 0, 0, 0.25);">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+      </svg>
+      YouTube Channel
+    </a>
+  </div>
+</div>
+</div>
+</section>
+
+<!-- MISSION -->
+<section class="sec" id="mission" style="background:var(--mg-soft)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Core purpose</span>
+      <h2 class="h2">Mission &amp; vision</h2>
+    </div>
+    <div class="mv">
+      <article class="mv-card reveal">
+        <span class="ico">🎯</span>
+        <h3>Our mission</h3>
+        <p>To harness technology, interactive gamification and innovative learning methods to build a smarter, safer, healthier and more responsible generation.</p>
+        <p>Although the name carries the word “Game”, the purpose extends far beyond entertainment: an integrated educational and awareness initiative combining learning, life skills, social responsibility, environmental awareness, vocational knowledge and future readiness.</p>
+        <details class="more">
+          <summary>Read more</summary>
+          <p>We make education practical, enjoyable and accessible through interactive games, voice narration, quizzes, storytelling, simulations and achievement-based learning. We aim to help learners develop:</p>
+          <ul><li>Critical thinking and decision-making abilities</li><li>Real-world life skills and problem-solving capacity</li><li>Civic awareness, ethics, and social responsibility</li><li>Health awareness and healthy lifestyle practices</li><li>Environmental consciousness and pollution control awareness</li><li>Water conservation and sustainable resource management</li><li>Awareness of food safety, adulterated products, medicines, milk, and public health</li><li>Girls Safety and personal safety awareness</li><li>Vocational skills, entrepreneurship, and employment opportunities for self-reliance</li><li>Scientific curiosity and future technology awareness — Artificial Intelligence, Smart Agriculture, Air Ambulance concepts, and emerging innovations</li></ul>
+          <p>We also encourage young people not to depend solely on traditional employment, but to build skills, creativity and entrepreneurial thinking that create work and strengthen communities.</p>
+          <p>Our mission is to nurture knowledgeable, compassionate, confident and socially responsible individuals who can adapt to a changing world and contribute positively to humanity and future generations.</p>
+        </details>
+      </article>
+      <article class="mv-card v reveal">
+        <span class="ico">🌟</span>
+        <h3>Our vision</h3>
+        <p>A comprehensive educational and awareness ecosystem that empowers learners with knowledge, life skills, safety awareness, environmental responsibility, innovation and future-ready thinking.</p>
+        <p>We believe education should go beyond examination scores and textbooks: children should be able to make the right decision at the right time, and learn from failure on the path to growth.</p>
+        <details class="more">
+          <summary>Read more</summary>
+          <p>Through MySkillGame, we aim to build a generation that will:</p>
+          <ul><li>Learn to live confidently with dignity and self-respect</li><li>Develop practical problem-solving and decision-making abilities</li><li>Understand personal and public safety awareness</li><li>Increase awareness about Girls Safety and child protection</li><li>Identify adulterated food products, medicines, milk, and harmful substances</li><li>Understand environmental protection and help reduce pollution</li><li>Learn methods and awareness related to groundwater conservation</li><li>Gain awareness about future innovations such as AI, Smart Agriculture, and Air Ambulance concepts</li><li>Develop entrepreneurial thinking and explore employment opportunities</li></ul>
+          <p>The world will change significantly within the next twenty years. Future generations must learn not only to adapt, but to grow and thrive responsibly within that change.</p>
+        </details>
+      </article>
+    </div>
+    <p class="quote reveal">“Just as a strong foundation supports a tall building for generations, a child's future depends on education built upon values, practical knowledge, wisdom and essential life skills.”</p>
+  </div>
+</section>
+
+<!-- OBJECTIVES -->
+<section class="sec" id="objectives">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">What we stand for</span>
+      <h2 class="h2">Core objectives</h2>
+      <p class="lead">Twenty-four areas where learning meets everyday life.</p>
+    </div>
+    <ul class="objs reveal"><li><span class="obj-e" aria-hidden="true">📘</span><div><h3>Foundation First</h3><p>A rock-solid educational and moral groundwork for real life.</p></div></li><li><span class="obj-e" aria-hidden="true">🎮</span><div><h3>Active Learning</h3><p>Immersive, joyful learning through gamification and storytelling.</p></div></li><li><span class="obj-e" aria-hidden="true">🛠️</span><div><h3>Real-World Readiness</h3><p>Practical problem-solving, critical thinking and emergency preparedness.</p></div></li><li><span class="obj-e" aria-hidden="true">💰</span><div><h3>Financial Literacy</h3><p>Economic awareness rarely taught in classrooms — from saving to enterprise.</p></div></li><li><span class="obj-e" aria-hidden="true">🌱</span><div><h3>Environmental Stewardship</h3><p>Conservation, recycling and sustainable living through simulation.</p></div></li><li><span class="obj-e" aria-hidden="true">🚀</span><div><h3>STEM &amp; Science</h3><p>Curiosity about science, space, agriculture and technology.</p></div></li><li><span class="obj-e" aria-hidden="true">🤝</span><div><h3>Character Building</h3><p>Civic sense, ethics, empathy and moral courage.</p></div></li><li><span class="obj-e" aria-hidden="true">🛡️</span><div><h3>Safety Awareness</h3><p>Life-saving knowledge — roads, fire, digital threats, food safety.</p></div></li><li><span class="obj-e" aria-hidden="true">👧</span><div><h3>Girls Safety</h3><p>Self-defense awareness, online safety and personal security tools.</p></div></li><li><span class="obj-e" aria-hidden="true">✍️</span><div><h3>Smart Writer</h3><p>Instant PDF generation for applications, resumes and formal letters.</p></div></li><li><span class="obj-e" aria-hidden="true">🌍</span><div><h3>Multilingual Learning</h3><p>Communication skills and cultural understanding across languages.</p></div></li><li><span class="obj-e" aria-hidden="true">🌾</span><div><h3>Smart Agriculture</h3><p>Modern farming, crop awareness and future agri-technology.</p></div></li><li><span class="obj-e" aria-hidden="true">🐄</span><div><h3>Rural Livelihood</h3><p>Animal husbandry, dairy, fisheries and sustainable rural work.</p></div></li><li><span class="obj-e" aria-hidden="true">🧠</span><div><h3>Mental Wellness</h3><p>Emotional health, confidence building and stress management.</p></div></li><li><span class="obj-e" aria-hidden="true">❤️</span><div><h3>Health Education</h3><p>Hygiene, nutrition, disease prevention and healthy habits.</p></div></li><li><span class="obj-e" aria-hidden="true">⚙️</span><div><h3>Vocational Skills</h3><p>Electrical work, workshops, carpentry and technical awareness.</p></div></li><li><span class="obj-e" aria-hidden="true">💡</span><div><h3>Entrepreneurship</h3><p>Self-employment, startup ideas and innovation.</p></div></li><li><span class="obj-e" aria-hidden="true">📦</span><div><h3>Local Industry &amp; Export</h3><p>Local products, value creation and global market opportunities.</p></div></li><li><span class="obj-e" aria-hidden="true">🏛️</span><div><h3>Civic Responsibility</h3><p>Constitutional rights, duties and responsible citizenship.</p></div></li><li><span class="obj-e" aria-hidden="true">🤖</span><div><h3>AI &amp; Future Technology</h3><p>Artificial intelligence and emerging technologies.</p></div></li><li><span class="obj-e" aria-hidden="true">🚨</span><div><h3>Emergency Preparedness</h3><p>Disasters, fire safety, weather risks and emergencies.</p></div></li><li><span class="obj-e" aria-hidden="true">📱</span><div><h3>Digital Smartness</h3><p>Safe technology use and responsible digital habits.</p></div></li><li><span class="obj-e" aria-hidden="true">🚑</span><div><h3>Life Skills</h3><p>Practical awareness and smart decision-making.</p></div></li><li><span class="obj-e" aria-hidden="true">🌟</span><div><h3>Self-Reliance</h3><p>Confidence and skills to become independent future leaders.</p></div></li></ul>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="sec" id="founder" style="padding-top:10px">
+  <div class="wrap">
+    <div class="founder reveal">
+      <div class="f-photo">
+        <img src="images/founder.jpg" alt="Surajit Roy" onerror="this.style.display='none';this.parentNode.appendChild(document.createTextNode('👤'))">
+      </div>
+      <div>
+        <span class="eyebrow">Behind the platform</span>
+        <div class="f-name">Surajit Roy</div>
+        <div class="f-role">Vocational teacher · Dhanicha High School (H.S.)</div>
+        <p>Surajit Roy is a Vocational Education teacher at Dhanicha High School, West Bengal, India. Believing that education should be practical, safe, engaging and accessible to all, he started MySkillGame as an independent educational initiative combining learning, awareness, life skills and interactive experiences for learners of all ages.</p>
+        <p>The platform grows from years of classroom experience and a commitment to civic responsibility, environmental awareness, digital literacy and practical skills relevant to everyday life.</p>
+        <div class="tags"><span>Vocational education</span><span>Educational games</span><span>Digital learning</span><span>Life skills</span><span>Safety awareness</span><span>Rural education</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GREETINGS -->
+<section class="sec" id="greetings" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Words of encouragement</span>
+      <h2 class="h2">Greetings &amp; blessings</h2>
+      <p class="lead">We are grateful for the encouragement of educators and community members who share our belief in the power of education.</p>
+    </div>
+    <div class="greets">
+      <figure class="greet reveal">
+        <blockquote>Mother's Blessing — Though you are no longer with us, your kindness, compassion, and humanity continue to illuminate the lives of others. 🌺</blockquote>
+        <figcaption class="who"><img class="zoom-img" src="images/greetings/principal.jpg" alt="Ujjala Ray" data-title="Mother's Blessing" data-desc="Ujjala Ray"><div><b>Ujjala Ray</b><small>Former Railway Employee<br>Kanchrapara, North 24 Parganas, West Bengal</small></div></figcaption>
+      </figure>
+      <figure class="greet reveal">
+        <blockquote>MySkillGame is a remarkable initiative that combines education, values, and technology in a highly engaging way for students. I appreciate the vision and dedication behind this platform.</blockquote>
+        <figcaption class="who"><img class="zoom-img" src="images/greetings/bijali.jpg" alt="Mrs. Bijali Roy" data-title="Teacher Message" data-desc="Broadway Accent High School"><div><b>Mrs. Bijali Roy</b><small>Teacher<br>📍 Broadway Accent High School, Chakdaha, Nadia, West Bengal</small></div></figcaption>
+      </figure>
+    </div>
+    <div class="cat-btns reveal">
+      <a class="btn sec2" href="https://prismatic-pithivier-dae5da.netlify.app/" target="_blank" rel="noopener noreferrer">📄 Project review &amp; learning overview (PDF)</a>
+    </div>
+  </div>
+</section>
+<div id="imgViewer"><img id="viewerImg" alt=""><div id="imgText"><h3 id="imgTitle"></h3><p id="imgDesc"></p></div></div>
+
+<!-- CLOSING -->
+<section class="wrap" style="padding-bottom:72px">
+  <div class="closing reveal">
+    <h2>Education is not just about <em>scoring marks</em> — it is about building values, life skills and compassion.</h2>
+    <p>In a world shaped by technology and constant change, kindness, honesty, responsibility, safety awareness, environmental consciousness, financial wisdom and practical skills matter more than ever.</p>
+    <p>Through interactive games, storytelling, voice-guided learning and quizzes, MySkillGame helps young learners build these qualities in a meaningful, real-world context.</p>
+    <ul class="pillars"><li>📘 Knowledgeable Learners</li><li>🛠️ Skilled Individuals</li><li>🤝 Responsible Citizens</li><li>🌱 Environmentally Conscious</li><li>💰 Financially Aware</li><li>💻 Technology Ready</li><li>❤️ Morally Strong</li><li>🧠 Critical Thinkers</li><li>🚀 Future Ready</li></ul>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <nav aria-label="Legal">
+      <a href="about.html">About</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="contact.html">Contact</a><a href="disclaimer.html">Disclaimer</a>
+    </nav>
+    <nav aria-label="Sitemaps" style="font-size:.82rem"><a href="sitemap.html">HTML Sitemap</a><a href="sitemap.xml">XML Sitemap</a></nav>
+    <div class="fn">MYSKILLGAME</div>
+    <div>© 2026 MySkillGame • Developed by Surajit Roy</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // scroll reveal
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('visible')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{threshold:.08});
+  els.forEach(function(e){io.observe(e)});
+})();
+// image zoom
+document.querySelectorAll('.zoom-img').forEach(function(img){
+  img.addEventListener('click',function(){
+    document.getElementById('imgViewer').style.display='block';
+    document.getElementById('viewerImg').src=img.src;
+    document.getElementById('imgTitle').textContent=img.dataset.title||'';
+    document.getElementById('imgDesc').textContent=img.dataset.desc||'';
+  });
+});
+document.getElementById('imgViewer').addEventListener('click',function(){this.style.display='none'});
+
+// visited pages
+(function(){
+  var KEY="msg_visitedPages",MAX=50;
+  function get(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
+  function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  var links=document.querySelectorAll('.visit[href]');
+  var seen=new Set(get().map(function(h){return h.href}));
+  links.forEach(function(l){
+    var href=l.getAttribute('href');
+    if(seen.has(href))l.classList.add('visited-page');
+    if(/^(https?:|#)/.test(href))return;
+    l.addEventListener('click',function(){
+      var h=get().filter(function(x){return x.href!==href});
+      h.unshift({href:href});save(h.slice(0,MAX));
+    });
+  });
+})();
+</script>
+<script src="security.js"></script>
+<script>
+var libSearchIndex = [
+    {t:"The Tower Above — Risk Below", u:"hightension_safety.html", c:"Family & Safety"},
+    {t:"Survival Awareness", u:"survival_final.html", c:"Nature & Survival"},
+    {t:"Safe Drinking Water at Home", u:"water.html", c:"Nature & Survival"},
+    {t:"Your Body Is Always Talking", u:"body_speaks_2.html", c:"Life, Philosophy & Finance"},
+    {t:"A Piece of Paper — Worth Five Hundred", u:"what-is-money.html", c:"Life, Philosophy & Finance"},
+    {t:"Lessons Written by Mistakes", u:"lessons-written-by-mistakes.html", c:"Stories & Novels"},
+    {t:"The Long Road to Intelligence", u:"history-of-ai.html", c:"History & Civilization"},
+    {t:"Light & Memory", u:"photography_history.html", c:"History & Civilization"},
+    {t:"The Celluloid Century", u:"cinema_history.html", c:"History & Civilization"},
+    {t:"Gala Records & Spring", u:"gala-records-spring.html", c:"History & Civilization"},
+    {t:"The Art & Science of Cutting", u:"cutting_technology.html", c:"Science & Technology"},
+    {t:"The World Beneath Your Feet", u:"earth-interior.html", c:"Science & Technology"},
+    {t:"Hydropower · Solar · Frontier", u:"green_energy.html", c:"Science & Technology"},
+    {t:"The Tiny Killer", u:"mosquito_facts.html", c:"Nature & Survival"},
+    {t:"Tiny Creatures, Enormous Power", u:"tiny_creatures_enormous.html", c:"Nature & Survival"},
+    {t:"Ants: The Civilization Underground", u:"ants-the-civilization-underground.html", c:"Nature & Survival"}
+  ];
+(function(){
+  var input=document.getElementById('lib-search'),box=document.getElementById('lib-search-results');
+  if(!input||!box)return;
+  var act=-1;
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  function render(q){
+    q=q.trim().toLowerCase();act=-1;
+    if(!q){box.classList.remove('show');box.innerHTML='';return}
+    var m=libSearchIndex.filter(function(i){return i.t.toLowerCase().indexOf(q)>-1||i.c.toLowerCase().indexOf(q)>-1}).slice(0,8);
+    box.innerHTML=m.length?m.map(function(i){return '<a href="'+i.u+'" role="option">'+esc(i.t)+'<span class="tag">'+esc(i.c)+'</span></a>'}).join(''):'<div class="none">No matching articles found.</div>';
+    box.classList.add('show');
+  }
+  input.addEventListener('input',function(){render(input.value)});
+  input.addEventListener('focus',function(){if(input.value.trim())render(input.value)});
+  input.addEventListener('keydown',function(e){
+    var a=box.querySelectorAll('a');if(!a.length)return;
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+      e.preventDefault();act=(act+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;
+      a.forEach(function(x,i){x.classList.toggle('act',i===act)});
+    }else if(e.key==='Enter'&&act>-1){window.location=a[act].getAttribute('href')}
+    else if(e.key==='Escape'){box.classList.remove('show')}
+  });
+  document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==input)box.classList.remove('show')});
+})();
+</script>
+</body>
+</html>

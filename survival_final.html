@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Surajit Roy" name="author"/>
+<meta content="© Surajit Roy" name="copyright"/>
+<meta content="index,follow" name="robots"/>
+<title>Nature Survival &amp; Awareness</title>
+<meta content="Practical parenting, communication and child development guidance from MySkillGame." name="description"/>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-EC8BPWZDWC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){
+    dataLayer.push(arguments);
+  }
+  gtag('js', new Date());
+  gtag('config', 'G-EC8BPWZDWC');
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&amp;family=Lora:ital,wght@0,400;0,600;1,400&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#05100a;
+  --card:#0e1f14;
+  --card2:#122419;
+  --green:#4fe89a;
+  --green2:#22c76d;
+  --green3:#1a9e55;
+  --lime:#a8ff78;
+  --gold:#e8c84a;
+  --amber:#f0a030;
+  --blue:#6fd5ff;
+  --orange:#ffb95e;
+  --red:#ff6060;
+  --text:#e8f5ec;
+  --muted:#8aaa96;
+  --border:rgba(78,232,154,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Lora',Georgia,serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  min-height:100vh;user-select:none;
+}
+
+/* ── BACKGROUND ── */
+.bg-layer{
+  position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(ellipse 70% 60% at 10% 20%,rgba(78,232,154,.09),transparent 55%),
+    radial-gradient(ellipse 60% 70% at 90% 80%,rgba(26,158,85,.07),transparent 55%),
+    radial-gradient(ellipse 80% 50% at 50% 50%,#071209,#030a05 100%);
+}
+.leaf-bg{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.leaf{
+  position:absolute;font-size:1rem;opacity:0;
+  animation:leaffall linear infinite;
+}
+@keyframes leaffall{
+  0%{transform:translateY(-30px) rotate(0deg);opacity:0}
+  10%{opacity:.14}
+  90%{opacity:.08}
+  100%{transform:translateY(105vh) rotate(400deg);opacity:0}
+}
+
+/* ── HOME BUTTON ── */
+.home-btn{
+  position:fixed;top:14px;left:18px;z-index:1000;
+  background:rgba(14,31,20,.85);
+  border:1px solid var(--border);
+  border-radius:40px;
+  padding:9px 18px;
+  color:var(--green);
+  font-family:'Space Mono',monospace;
+  font-size:.72rem;
+  letter-spacing:.08em;
+  text-decoration:none;
+  backdrop-filter:blur(10px);
+  transition:.3s;
+  display:flex;align-items:center;gap:7px;
+}
+.home-btn:hover{background:rgba(78,232,154,.18);color:var(--lime)}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;width:100%;z-index:999;
+  backdrop-filter:blur(14px);
+  background:rgba(3,10,5,.78);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{
+  max-width:1400px;margin:auto;
+  padding:14px 22px 14px 160px;
+  display:flex;justify-content:space-between;align-items:center;gap:20px;
+}
+.logo{
+  font-family:'Cinzel',serif;font-size:20px;font-weight:900;
+  color:var(--green);letter-spacing:.04em;
+  display:flex;align-items:center;gap:8px;
+}
+.menu{display:flex;gap:6px;flex-wrap:wrap}
+.menu a{
+  text-decoration:none;color:var(--muted);
+  padding:8px 14px;border-radius:30px;transition:.25s;font-size:13px;
+  font-family:'Space Mono',monospace;
+}
+.menu a:hover{background:rgba(78,232,154,.12);color:white}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:160px 20px 100px;
+}
+.hero-content{max-width:950px}
+.hero-eyebrow{
+  font-family:'Space Mono',monospace;
+  font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--green);opacity:.75;margin-bottom:22px;
+}
+.hero h1{
+  font-family:'Cinzel',serif;
+  font-size:clamp(2.8rem,6.5vw,5.5rem);
+  line-height:1.1;margin-bottom:28px;
+  background:linear-gradient(135deg,#a8ff78 0%,#4fe89a 40%,#ffffff 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  text-shadow:none;
+}
+.hero p{
+  max-width:760px;margin:0 auto 40px;
+  line-height:1.9;color:var(--muted);font-size:1.05rem;
+}
+.hero-btns{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.btn{
+  padding:14px 28px;border-radius:40px;text-decoration:none;
+  font-family:'Space Mono',monospace;font-size:.78rem;
+  letter-spacing:.06em;font-weight:700;transition:.3s;border:none;cursor:pointer;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--green),var(--green3));
+  color:#031009;box-shadow:0 10px 30px rgba(78,232,154,.25);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(78,232,154,.35)}
+.btn-outline{border:1px solid rgba(255,255,255,.12);color:white}
+.btn-outline:hover{background:rgba(255,255,255,.07)}
+
+/* ── SECTIONS ── */
+.section{max-width:1380px;margin:auto;padding:90px 22px}
+.sec-header{margin-bottom:48px}
+.sec-header h2{
+  font-family:'Cinzel',serif;
+  font-size:clamp(1.9rem,4vw,2.7rem);margin-bottom:12px;
+}
+.sec-header p{color:var(--muted);line-height:1.8;font-size:.98rem}
+
+/* ── CARDS ── */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:26px}
+.card{
+  background:linear-gradient(160deg,var(--card),var(--card2));
+  border:1px solid var(--border);border-radius:24px;
+  overflow:hidden;transition:.3s;
+}
+.card:hover{
+  transform:translateY(-8px);
+  border-color:rgba(78,232,154,.3);
+  box-shadow:0 20px 45px rgba(0,0,0,.4);
+}
+.card-top{padding:28px;border-bottom:1px solid rgba(255,255,255,.04)}
+.emoji-wrap{font-size:52px;margin-bottom:14px;display:block}
+.card h3{font-family:'Cinzel',serif;font-size:1.3rem;margin-bottom:10px}
+.tag{
+  display:inline-block;padding:6px 13px;border-radius:40px;
+  font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.05em;
+}
+.tag-high{background:rgba(255,96,96,.12);color:#ffaaaa}
+.tag-med{background:rgba(255,185,94,.12);color:#ffcf94}
+.tag-low{background:rgba(78,232,154,.12);color:#9effcb}
+.card-body{padding:24px}
+.clabel{
+  color:var(--green);font-family:'Space Mono',monospace;
+  text-transform:uppercase;font-size:11px;letter-spacing:.14em;
+  margin-bottom:8px;font-weight:700;
+}
+.ctext{line-height:1.85;color:#cde3d5;font-size:.9rem}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{
+  background:rgba(255,255,255,.06);border-radius:30px;
+  padding:6px 12px;font-size:11px;
+  font-family:'Space Mono',monospace;color:var(--muted);
+}
+.warning-box{
+  margin-top:18px;background:rgba(255,96,96,.07);
+  border-left:3px solid var(--red);padding:14px 16px;
+  border-radius:12px;color:#ffcccc;line-height:1.8;font-size:.88rem;
+}
+.fact-box{
+  margin-top:18px;background:rgba(111,213,255,.07);
+  border-left:3px solid var(--blue);padding:14px 16px;
+  border-radius:12px;color:#c8eeff;line-height:1.8;font-size:.88rem;
+}
+.eschar-box{
+  margin-top:18px;background:rgba(139,0,0,.2);
+  border:1px solid rgba(139,0,0,.45);border-left:3px solid #8b0000;
+  border-radius:10px;padding:12px 14px;
+  color:#f0c8c0;line-height:1.7;font-size:.87rem;
+}
+
+/* ── HABITAT GUIDE (tabs) ── */
+.habitat-wrap{max-width:900px;margin:0 auto}
+.htabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.htab{
+  padding:9px 18px;border-radius:24px;
+  border:1px solid rgba(255,255,255,.1);
+  font-family:'Space Mono',monospace;font-size:.72rem;
+  letter-spacing:.06em;text-transform:uppercase;
+  cursor:pointer;background:rgba(14,31,20,.6);color:var(--muted);transition:.25s;
+}
+.htab.active{background:var(--green3);border-color:var(--green3);color:#fff}
+.zone-banner{
+  border-radius:18px;padding:18px 22px;margin-bottom:20px;
+  display:flex;align-items:center;gap:14px;
+}
+.zone-icon{font-size:36px;flex-shrink:0}
+.zone-title{font-family:'Cinzel',serif;font-size:1.1rem}
+.zone-sub{font-size:.8rem;opacity:.8;margin-top:3px;font-family:'Space Mono',monospace}
+.creature-card{
+  background:rgba(14,31,20,.7);
+  border:1px solid rgba(255,255,255,.07);border-radius:16px;
+  margin-bottom:10px;overflow:hidden;cursor:pointer;transition:.2s;
+}
+.creature-card:hover{border-color:rgba(78,232,154,.25)}
+.cc-header{display:flex;align-items:center;gap:12px;padding:14px 18px}
+.cc-emoji{
+  font-size:28px;width:46px;height:46px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:50%;background:rgba(78,232,154,.08);flex-shrink:0;
+}
+.cc-name{font-family:'Cinzel',serif;font-size:.95rem}
+.cc-tag{font-size:.75rem;color:var(--muted);margin-top:2px;font-family:'Space Mono',monospace}
+.cc-badge{
+  margin-left:auto;font-family:'Space Mono',monospace;
+  font-size:10px;padding:4px 10px;border-radius:14px;font-weight:700;flex-shrink:0;
+}
+.d-high{background:#FAECE7;color:#993C1D}
+.d-med{background:#FAEEDA;color:#854F0B}
+.d-low{background:#EAF3DE;color:#3B6D11}
+.cc-body{
+  display:none;padding:0 18px 16px;
+  border-top:1px solid rgba(255,255,255,.05);
+}
+.cc-body.open{display:block}
+.slabel{
+  font-family:'Space Mono',monospace;font-size:10px;font-weight:700;
+  letter-spacing:.6px;text-transform:uppercase;color:var(--muted);
+  margin:10px 0 6px;
+}
+.pill-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.pill-sym{background:#FAEEDA;color:#854F0B;border:1px solid #FAC775}
+.pill-do{background:rgba(78,232,154,.12);color:#3B6D11;border:1px solid #C0DD97}
+.pill-dont{background:#FCEBEB;color:#A32D2D;border:1px solid #F7C1C1}
+.cc-myth{
+  background:rgba(14,31,20,.9);border-left:3px solid #378ADD;
+  border-radius:10px;padding:10px 12px;margin-top:8px;
+}
+.cc-myth .myth-lbl{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;color:#5ba3e0;margin-bottom:3px}
+.cc-myth p{font-size:.82rem;color:var(--muted);line-height:1.5}
+
+/* ── GAME SECTION ── */
+.game-wrap{
+  max-width:760px;margin:0 auto;
+  background:linear-gradient(160deg,var(--card),var(--card2));
+  border:1px solid var(--border);border-radius:28px;
+  overflow:hidden;
+}
+.game-header-strip{
+  background:rgba(0,0,0,.4);
+  padding:18px 26px;
+  border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+}
+.game-header-strip h3{
+  font-family:'Cinzel',serif;font-size:1.2rem;color:var(--gold);
+}
+.stat-row{display:flex;gap:18px;flex-wrap:wrap}
+.stat-b{
+  font-family:'Space Mono',monospace;font-size:.72rem;
+  color:var(--green);display:flex;align-items:center;gap:5px;
+}
+.stat-b span{color:var(--gold);font-size:.95rem;font-weight:700}
+.game-body{padding:24px}
+.mode-tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.mode-tab{
+  font-family:'Space Mono',monospace;font-size:.62rem;text-transform:uppercase;
+  letter-spacing:.1em;padding:6px 14px;border-radius:20px;
+  border:1px solid rgba(78,232,154,.2);background:transparent;
+  color:rgba(240,237,230,.4);cursor:pointer;transition:.2s;white-space:nowrap;
+}
+.mode-tab.active{background:rgba(78,232,154,.15);border-color:var(--green);color:var(--green)}
+.progress-wrap{height:5px;background:rgba(0,0,0,.4);border-radius:20px;margin-bottom:14px;overflow:hidden}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--green3),var(--green));border-radius:20px;transition:width .5s ease}
+.chapter-lbl{
+  font-family:'Space Mono',monospace;font-size:.62rem;color:var(--amber);
+  text-transform:uppercase;letter-spacing:.2em;text-align:center;margin-bottom:10px;opacity:.7;
+}
+.scene-card{
+  background:linear-gradient(140deg,rgba(26,46,26,.9),rgba(13,26,13,.95));
+  border:1px solid rgba(78,232,154,.2);border-radius:16px;
+  padding:22px;position:relative;overflow:hidden;
+}
+.scene-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--green),transparent);
+}
+.scene-emoji-big{
+  font-size:4rem;text-align:center;display:block;
+  margin-bottom:10px;animation:breathe 3s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.creature-name-big{
+  font-family:'Cinzel',serif;font-size:1.3rem;
+  color:var(--gold);text-align:center;margin-bottom:8px;
+}
+.danger-badge-big{
+  display:block;text-align:center;margin:0 auto 14px;
+  width:fit-content;background:rgba(192,57,43,.3);color:#ffb8a0;
+  font-family:'Space Mono',monospace;font-size:.65rem;
+  padding:5px 14px;border-radius:20px;letter-spacing:.1em;text-transform:uppercase;
+}
+.info-sec{margin-bottom:14px}
+.info-lbl{
+  font-family:'Space Mono',monospace;font-size:.66rem;color:var(--green);
+  text-transform:uppercase;letter-spacing:.15em;margin-bottom:6px;
+  display:flex;align-items:center;gap:6px;
+}
+.info-lbl::after{content:'';flex:1;height:1px;background:rgba(78,232,154,.15)}
+.info-txt{font-size:.92rem;line-height:1.75;color:rgba(232,245,236,.85)}
+.sympl-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sympl-pill{
+  background:rgba(192,57,43,.18);border:1px solid rgba(192,57,43,.35);
+  color:#e8a090;font-family:'Space Mono',monospace;
+  font-size:.62rem;padding:3px 9px;border-radius:12px;
+}
+.sympl-pill.green{
+  background:rgba(78,232,154,.12);border-color:rgba(78,232,154,.3);color:var(--green);
+}
+.quiz-wrap{
+  background:rgba(0,0,0,.3);border:1px solid rgba(232,200,74,.2);
+  border-radius:12px;padding:18px;margin-top:14px;
+}
+.quiz-q{
+  font-family:'Cinzel',serif;font-size:.92rem;
+  color:var(--gold);margin-bottom:14px;line-height:1.5;
+}
+.opts{display:grid;gap:8px}
+.opt-btn{
+  background:rgba(26,46,26,.7);border:1px solid rgba(78,232,154,.2);
+  border-radius:10px;color:var(--text);
+  font-family:'Lora',serif;font-size:.88rem;
+  padding:10px 14px;cursor:pointer;text-align:left;transition:.2s;
+}
+.opt-btn:hover:not(:disabled){
+  background:rgba(78,232,154,.12);border-color:var(--green);transform:translateX(4px);
+}
+.opt-btn.correct{background:rgba(26,188,156,.22)!important;border-color:#1abc9c!important;color:#1abc9c}
+.opt-btn.wrong{background:rgba(192,57,43,.22)!important;border-color:#c0392b!important;color:#e8a090}
+.feedback{
+  margin-top:10px;padding:10px 14px;border-radius:10px;
+  font-size:.88rem;line-height:1.6;display:none;
+}
+.feedback.show{display:block;animation:fadein .3s ease}
+.feedback.good{background:rgba(26,188,156,.13);border:1px solid rgba(26,188,156,.28);color:#a8f0e0}
+.feedback.bad{background:rgba(192,57,43,.13);border:1px solid rgba(192,57,43,.28);color:#f0b8a8}
+@keyframes fadein{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.game-nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px;flex-wrap:wrap}
+.gbtn{
+  font-family:'Cinzel',serif;font-size:.78rem;font-weight:700;
+  padding:10px 22px;border-radius:10px;border:none;cursor:pointer;transition:.2s;letter-spacing:.05em;
+}
+.gbtn-p{background:linear-gradient(135deg,var(--green3),var(--green));color:#031009}
+.gbtn-p:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(78,232,154,.3)}
+.gbtn-s{background:rgba(240,160,48,.12);border:1px solid var(--amber);color:var(--amber)}
+.gbtn-s:hover{background:rgba(240,160,48,.2)}
+.gbtn:disabled{opacity:.35;cursor:not-allowed;transform:none!important}
+/* intro/result */
+.gscreen{text-align:center;padding:32px 20px}
+.gscreen h2{font-family:'Cinzel',serif;font-size:clamp(1.3rem,5vw,2rem);color:var(--gold);margin-bottom:14px;line-height:1.3}
+.gscreen p{font-size:.95rem;line-height:1.85;max-width:520px;margin:0 auto 14px;color:rgba(232,245,236,.8)}
+.big-e{font-size:4.5rem;display:block;margin-bottom:12px}
+.score-display{
+  font-family:'Cinzel',serif;font-size:3rem;color:var(--green);
+  text-shadow:0 0 30px rgba(78,232,154,.45);margin:10px 0;
+}
+.score-grade{
+  font-family:'Space Mono',monospace;font-size:.82rem;
+  padding:7px 20px;border-radius:20px;display:inline-block;margin-bottom:14px;
+}
+.grade-a{background:rgba(26,188,156,.18);border:1px solid #1abc9c;color:#1abc9c}
+.grade-b{background:rgba(78,232,154,.18);border:1px solid var(--green);color:var(--green)}
+.grade-c{background:rgba(240,160,48,.18);border:1px solid var(--amber);color:var(--amber)}
+.grade-d{background:rgba(192,57,43,.18);border:1px solid #c0392b;color:#e8a090}
+
+/* ── QUIZ SECTION (standalone) ── */
+.quiz-standalone{max-width:860px;margin:0 auto}
+.quiz-block{
+  background:linear-gradient(160deg,var(--card),var(--card2));
+  border:1px solid var(--border);border-radius:20px;
+  padding:28px;margin-bottom:22px;transition:.3s;
+}
+.quiz-block:hover{border-color:rgba(78,232,154,.25)}
+.quiz-num{
+  font-family:'Space Mono',monospace;font-size:.65rem;
+  color:var(--green);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;
+}
+.quiz-question{
+  font-family:'Cinzel',serif;font-size:1.05rem;color:var(--gold);
+  line-height:1.6;margin-bottom:18px;
+}
+.quiz-options{display:grid;gap:10px}
+.quiz-opt{
+  background:rgba(14,31,20,.6);border:1px solid rgba(255,255,255,.08);
+  border-radius:12px;color:var(--text);
+  font-family:'Lora',serif;font-size:.92rem;
+  padding:13px 18px;cursor:pointer;text-align:left;transition:.25s;
+}
+.quiz-opt:hover:not(:disabled){background:rgba(78,232,154,.1);border-color:rgba(78,232,154,.3);transform:translateX(5px)}
+.quiz-opt.correct{background:rgba(26,188,156,.18)!important;border-color:#1abc9c!important;color:#a8f0e0}
+.quiz-opt.wrong{background:rgba(192,57,43,.18)!important;border-color:#c0392b!important;color:#f0b8a8}
+.quiz-feedback{
+  margin-top:12px;padding:12px 16px;border-radius:12px;
+  font-size:.88rem;line-height:1.7;display:none;
+}
+.quiz-feedback.show{display:block;animation:fadein .3s ease}
+.quiz-feedback.ok{background:rgba(26,188,156,.12);border:1px solid rgba(26,188,156,.25);color:#a8f0e0}
+.quiz-feedback.bad{background:rgba(192,57,43,.12);border:1px solid rgba(192,57,43,.25);color:#f0b8a8}
+.quiz-score-bar{
+  background:rgba(0,0,0,.3);border-radius:12px;padding:18px 22px;
+  text-align:center;margin-top:10px;
+  font-family:'Space Mono',monospace;font-size:.8rem;color:var(--green);
+}
+.qs-num{font-size:1.8rem;font-family:'Cinzel',serif;color:var(--gold);display:block;margin-bottom:4px}
+
+/* ── MYTHS ── */
+.myths-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+.myth-card{
+  background:linear-gradient(160deg,var(--card),var(--card2));
+  border:1px solid var(--border);border-radius:20px;padding:24px;transition:.3s;
+}
+.myth-card:hover{transform:translateY(-6px);border-color:rgba(78,232,154,.28)}
+.myth-card .emoji-wrap{font-size:40px;margin-bottom:12px}
+.myth-card h4{font-family:'Cinzel',serif;font-size:1.1rem;margin-bottom:10px}
+.fact-inner{
+  background:rgba(111,213,255,.07);border-left:3px solid var(--blue);
+  padding:12px 14px;border-radius:10px;color:#c8eeff;line-height:1.8;font-size:.88rem;
+}
+
+/* ── FOOTER ── */
+footer{
+  text-align:center;padding:80px 20px;
+  border-top:1px solid rgba(255,255,255,.05);margin-top:60px;
+}
+footer h2{font-family:'Cinzel',serif;font-size:2rem;margin-bottom:16px}
+footer p{max-width:700px;margin:0 auto;color:var(--muted);line-height:1.9}
+
+/* ── DIVIDER ── */
+.divider{
+  max-width:1380px;margin:0 auto;
+  height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);
+}
+
+@media(max-width:700px){
+  .nav-inner{padding:12px 18px 12px 140px}
+  .hero h1{font-size:2.5rem}
+  .sec-header h2{font-size:1.7rem}
+  .game-nav{flex-direction:column}
+  .gbtn{width:100%;text-align:center}
+}
+@media(max-width:420px){
+  .nav-inner{flex-direction:column;padding:60px 14px 12px}
+  .home-btn{font-size:.65rem;padding:7px 13px}
+}
+</style>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1034022057999423"></script><link href="https://myskillgame.netlify.app/11-7-26 website/survival_final.html" rel="canonical"/></head>
+<body>
+<div class="bg-layer"></div>
+<div class="leaf-bg" id="leafbg"></div>
+<a class="home-btn" href="index.html">🏠 Home</a>
+<nav>
+<div class="nav-inner">
+<div class="logo">🌿 Survival Awareness</div>
+<div class="menu">
+<a href="#water">🌊 Water</a>
+<a href="#land">🌿 Land</a>
+<a href="#jungle">🌲 Jungle</a>
+<a href="#mountain">⛰️ Mountain</a>
+<a href="#sky">☁️ Sky</a>
+<a href="#habitat">🗺️ Habitat Guide</a>
+<a href="#game">🎮 Game</a>
+<a href="#myths">🧠 Myths</a>
+<a href="#quiz">❓ Quiz</a>
+</div>
+</div>
+</nav>
+<!-- HERO -->
+<section class="hero">
+<div class="hero-content">
+<div class="hero-eyebrow">🌿 Educational Awareness Guide</div>
+<h1>Nature Survival &amp; Awareness</h1>
+<p>Dangerous animals, venomous insects, deadly diseases, toxic plants, snake bites, water hazards, and myths debunked. Knowledge and rapid action save lives — this guide is designed to help you and your community stay safe.</p>
+<div class="hero-btns">
+<a class="btn btn-primary" href="#water">Explore Awareness</a>
+<a class="btn btn-outline" href="#game">🎮 Play Learning Game</a>
+<a class="btn btn-outline" href="#quiz">❓ Take the Quiz</a>
+</div>
+</div>
+</section>
+<!-- WATER -->
+<section class="section" id="water">
+<div class="sec-header">
+<h2>🌊 Water Awareness</h2>
+<p>Dangerous aquatic animals and marine survival awareness along rivers, ponds, coastlines and wetlands.</p>
+</div>
+<div class="grid">
+<div class="card">
+<div class="card-top"><span class="emoji-wrap">🐊</span><h3>Crocodile</h3><span class="tag tag-high">HIGH DANGER</span></div>
+<div class="card-body">
+<div class="clabel">Danger</div>
+<div class="ctext">Powerful ambush predator found in rivers, mangroves, and wetlands. The death roll drags victims underwater. Even a single bite can be fatal from blood loss.</div>
+<div class="pills"><div class="pill">Crushing bite</div><div class="pill">Drowning risk</div><div class="pill">Blood loss</div></div>
+<div class="warning-box">⚠️ Never approach muddy riverbanks alone at dusk or dawn. Avoid wading in shallow swamp water.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><span class="emoji-wrap">🪼</span><h3>Jellyfish</h3><span class="tag tag-med">VENOMOUS TENTACLES</span></div>
+<div class="card-body">
+<div class="ctext">Burning pain, blisters, breathing problems in severe species. Box jellyfish can cause cardiac arrest within minutes.</div>
+<div class="fact-box">❌ Urinating on jellyfish stings makes them WORSE. Use seawater or vinegar only — never fresh water.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><span class="emoji-wrap">🐍</span><h3>Sea Snake</h3><span class="tag tag-high">EXTREMELY VENOMOUS</span></div>
+<div class="card-body">
+<div class="ctext">Bite may feel like a small prick — often unnoticed by fishermen. Muscle paralysis and respiratory failure may develop within 30 minutes to hours.</div>
+<div class="warning-box">⚠️ Never grab sea snakes from fishing nets. Cut the net section instead.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><span class="emoji-wrap">🐙</span><h3>Blue-Ringed Octopus</h3><span class="tag tag-high">PARALYSIS RISK</span></div>
+<div class="card-body">
+<div class="ctext">Tiny but deadly — its venom can stop breathing within minutes. Blue rings glow as a warning. No antivenom exists; only supportive breathing keeps victims alive.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><span class="emoji-wrap">🐠</span><h3>Stonefish</h3><span class="tag tag-high">EXTREME PAIN</span></div>
+<div class="card-body">
+<div class="ctext">World's most venomous fish. Camouflaged on ocean floors. Soak sting in hot water (as hot as tolerable) — heat denatures the venom protein and significantly reduces pain.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><span class="emoji-wrap">🦈</span><h3>Shark</h3><span class="tag tag-high">SEVERE INJURY</span></div>
+<div class="card-body">
+<div class="ctext">Rare but life-threatening. Most bites are exploratory, not predatory. Apply firm pressure immediately and get to shore fast.</div>
+<div class="fact-box">💡 Avoid swimming with open wounds, wearing shiny jewelry, or near fishing activity.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><span class="emoji-wrap">🐚</span><h3>Cone Snail</h3><span class="tag tag-high">NEUROTOXIC</span></div>
+<div class="card-body">
+<div class="ctext">Beautiful shell but dangerous neurotoxic venom causing paralysis. No antivenom. Never pick up live cone snails, even small ones.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><span class="emoji-wrap">⚡</span><h3>Electric Eel</h3><span class="tag tag-med">ELECTRIC SHOCK</span></div>
+<div class="card-body">
+<div class="ctext">Discharge can exceed 600 volts, causing muscle spasm, unconsciousness, and drowning risk in shallow water.</div>
+</div>
+</div>
+</div>
+</section>
+<div class="divider"></div>
+<!-- LAND -->
+<section class="section" id="land">
+<div class="sec-header">
+<h2>🌿 Land &amp; Village Awareness</h2>
+<p>Common rural, household, and grassland dangers near homes and farms.</p>
+</div>
+<div class="grid">
+<div class="card">
+<div class="card-top"><span class="emoji-wrap">🐕</span><h3>Rabid Dog</h3><span class="tag tag-high">RABIES RISK</span></div>
+<div class="card-body">
+<div class="warning-box">🚨 Wash the bite wound with soap and water for 15 full minutes, then get rabies vaccine within 24 hours. Complete all 5 doses. Once rabies symptoms appear, it is nearly always fatal.</div>
+<div class="fact-box">💡 A healthy-looking vaccinated dog can still carry rabies. Treat every unknown dog bite seriously.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><span class="emoji-wrap">🦂</span><h3>Scorpion</h3><span class="tag tag-high">VENOMOUS STING</span></div>
+<div class="card-body">
+<div class="ctext">Children under 5 are at highest risk of convulsions and death. Shake out shoes every morning in rocky or rural areas — this single habit prevents most stings.</div>
+<div class="warning-box">⚠️ Cold compress only. Hospital immediately for children. Antivenom available in most hospitals.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><span class="emoji-wrap">🐀</span><h3>Rats</h3><span class="tag tag-med">LEPTOSPIROSIS</span></div>
+<div class="card-body">
+<div class="ctext">Can contaminate food and water with urine, spreading Leptospirosis even without direct contact. Jaundice + fever after field exposure = go to hospital.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><span class="emoji-wrap">🪳</span><h3>Cockroach</h3><span class="tag tag-med">DISEASE SPREAD</span></div>
+<div class="card-body">
+<div class="ctext">Can spread food poisoning, allergies, diarrhea, and bacteria. Keep food sealed and surfaces clean.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><span class="emoji-wrap">🌿</span><h3>Toxic Plants</h3><span class="tag tag-med">POISON RISK</span></div>
+<div class="card-body">
+<div class="ctext">Datura (Dhatura) causes hallucinations and heart problems. Oleander is deadly even in small amounts. Never eat unknown berries, seeds, or plant parts.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><span class="emoji-wrap">🐸</span><h3>Toxic Frogs</h3><span class="tag tag-med">SKIN TOXINS</span></div>
+<div class="card-body">
+<div class="ctext">Some frogs release toxins causing skin irritation or systemic poisoning. Always wash hands after handling any frog or toad.</div>
+</div>
+</div>
+</div>
+</section>
+<div class="divider"></div>
+<!-- JUNGLE -->
+<section class="section" id="jungle">
+<div class="sec-header">
+<h2>🌲 Jungle Awareness</h2>
+<p>Forest dangers — venomous snakes, deadly insects, and life-threatening diseases from the wild.</p>
+</div>
+<div class="grid">
+<div class="card">
+<div class="card-top"><span class="emoji-wrap">🐍</span><h3>Indian Cobra</h3><span class="tag tag-high">NEUROTOXIC</span></div>
+<div class="card-body">
+<div class="ctext">Famous hood display when threatened. Spectacle marking on the hood's back. Moderate-severe local pain, drooping eyelids, tissue necrosis (blackened dead flesh), respiratory failure within 1–3 hours.</div>
+<div class="warning-box">⚠️ Keep patient still and calm. Immobilize the bitten limb. Rush to hospital — Anti-Snake Venom (ASV) is the ONLY cure.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><span class="emoji-wrap">🐍</span><h3>Indian Krait</h3><span class="tag tag-high">NIGHT BITE — SILENT KILLER</span></div>
+<div class="card-body">
+<div class="ctext">Bite at night feels like a small scratch. No pain — person may sleep through it. 1–4 hrs later: drooping eyelids, difficulty swallowing, ascending paralysis, respiratory failure.</div>
+<div class="warning-box">🚨 Never assume a painless night bite is harmless. Go to hospital even with no symptoms — Krait bites kill silently.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><span class="emoji-wrap">🐍</span><h3>Russell's Viper</h3><span class="tag tag-high">HEMOTOXIC</span></div>
+<div class="card-body">
+<div class="ctext">Immediate severe pain, heavy swelling, bleeding from gums and nose, blood clotting failure (DIC), kidney failure. Heavy-bodied brownish snake with oval spots and a loud hiss.</div>
+<div class="fact-box">❌ Do NOT apply tourniquet, cut the wound, or use electric shock — these cause additional harm.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><span class="emoji-wrap">🦟</span><h3>Scrub Typhus</h3><span class="tag tag-high">LIFE-THREATENING</span></div>
+<div class="card-body">
+<div class="ctext">Spread by invisible chigger mites in tall grass. Key sign: a painless BLACK ESCHAR (scab like a cigarette burn) at the bite site, found in armpits, groin, behind ears.</div>
+<div class="eschar-box">🔴 Fever 5+ days + severe headache + black eschar + rural exposure = Scrub Typhus. Doxycycline must be started immediately — delay can affect lungs, kidneys, and brain.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><span class="emoji-wrap">🐝</span><h3>Hornet &amp; Wasp Swarms</h3><span class="tag tag-high">ANAPHYLAXIS</span></div>
+<div class="card-body">
+<div class="ctext">Run straight indoors — do NOT swat or wave arms. 50+ stings can be fatal even without allergy. Jumping into water does NOT escape bees; they hover and sting when you surface.</div>
+<div class="warning-box">🚨 Throat swelling + BP drop = Anaphylaxis. Epinephrine (adrenaline) injection is the only life-saving first treatment.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><span class="emoji-wrap">🕷️</span><h3>Spiders &amp; Tarantulas</h3><span class="tag tag-med">BITE RISK</span></div>
+<div class="card-body">
+<div class="ctext">Some species cause necrosis and severe muscle pain. Wash with soap and antiseptic. Doctor if fever, spreading redness, or muscle spasms develop. Never put hands into bark holes blindly.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><span class="emoji-wrap">🦎</span><h3>Monitor Lizard</h3><span class="tag tag-med">STRONG BITE</span></div>
+<div class="card-body">
+<div class="ctext">Large claws and strong bite may cause deep wounds with serious infection. Give plenty of space and do not corner them.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><span class="emoji-wrap">🐆</span><h3>Leopard</h3><span class="tag tag-high">LETHAL ATTACK</span></div>
+<div class="card-body">
+<div class="ctext">Attacks are sudden and from behind. Travel in groups, make noise on trails. Never run — it triggers chase instinct. Making yourself look bigger is your best deterrent.</div>
+</div>
+</div>
+</div>
+</section>
+<div class="divider"></div>
+<!-- MOUNTAIN -->
+<section class="section" id="mountain">
+<div class="sec-header">
+<h2>⛰️ Mountain Awareness</h2>
+<p>Mountain wildlife and survival dangers in high-altitude, rocky, and cold terrain.</p>
+</div>
+<div class="grid">
+<div class="card">
+<div class="card-top"><span class="emoji-wrap">🐻</span><h3>Bears</h3><span class="tag tag-high">SEVERE ATTACK</span></div>
+<div class="card-body">
+<div class="ctext">Never approach cubs — mothers are extremely dangerous. Make noise while hiking (bells, talking). Leave no food exposed at campsite.</div>
+<div class="fact-box">💡 Playing dead works for grizzly/brown bears. For black bears — fight back aggressively. Know the difference.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><span class="emoji-wrap">🐍</span><h3>Mountain Pit Viper</h3><span class="tag tag-high">VENOMOUS</span></div>
+<div class="card-body">
+<div class="ctext">Wear boots and gaiters on trails. Watch where you step. Mountain rescue delay makes snakebite doubly dangerous — descend to hospital immediately.</div>
+<div class="fact-box">💡 Cold weather does NOT reduce venom potency. Snakes in cold regions are equally dangerous.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><span class="emoji-wrap">🦂</span><h3>Scorpions</h3><span class="tag tag-high">ESPECIALLY DEADLY FOR CHILDREN</span></div>
+<div class="card-body">
+<div class="ctext">Check shoes, bedding, and dark corners every morning in rocky areas. Cold compress only on sting. Hospital immediately, especially for children under 5.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><span class="emoji-wrap">🌨️</span><h3>Cold Exposure / Hypothermia</h3><span class="tag tag-med">HYPOTHERMIA</span></div>
+<div class="card-body">
+<div class="ctext">Body temperature drops below safe levels. Shivering stops when critical — this is a danger sign, not a good sign. Insulate immediately and seek shelter.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><span class="emoji-wrap">⛰️</span><h3>Landslide</h3><span class="tag tag-high">NATURAL DISASTER</span></div>
+<div class="card-body">
+<div class="ctext">Avoid unstable slopes during heavy rain. Cracking sounds, small rockfalls, or unusual water flow are early warning signs. Move horizontally away from the slide path.</div>
+</div>
+</div>
+</div>
+</section>
+<div class="divider"></div>
+<!-- SKY -->
+<section class="section" id="sky">
+<div class="sec-header">
+<h2>☁️ Sky &amp; Open Area Awareness</h2>
+<p>Birds, bats, and airborne disease awareness in open terrain and near human habitation.</p>
+</div>
+<div class="grid">
+<div class="card">
+<div class="card-top"><span class="emoji-wrap">🦇</span><h3>Bats</h3><span class="tag tag-high">RABIES RISK</span></div>
+<div class="card-body">
+<div class="ctext">Bat bites can be so small they are invisible. If you wake up in a room with a bat, assume possible exposure. Rabies from bats is fatal once symptoms appear.</div>
+<div class="warning-box">🚨 Never touch bats bare-handed. Wash immediately with soap for 15 minutes, then get rabies vaccination advice urgently — even if you feel fine.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><span class="emoji-wrap">🦅</span><h3>Birds of Prey</h3><span class="tag tag-med">TALON INJURY</span></div>
+<div class="card-body">
+<div class="ctext">Hawks and eagles may attack children and small pets. Supervision is essential in open areas near nesting zones. Wear a hat, walk away calmly — do NOT wave arms.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><span class="emoji-wrap">🦜</span><h3>Bird Flu (Avian Influenza)</h3><span class="tag tag-med">RESPIRATORY DISEASE</span></div>
+<div class="card-body">
+<div class="ctext">High fever, cough, severe respiratory illness. Spreads from infected birds to humans. Do not handle dead wild birds. Report sick or dead birds to authorities.</div>
+<div class="fact-box">💡 Bird flu does NOT spread easily person-to-person currently — but bird-to-human risk at farms is real.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-top"><span class="emoji-wrap">🦉</span><h3>Owls</h3><span class="tag tag-low">FARMER'S FRIEND</span></div>
+<div class="card-body">
+<div class="ctext">Owls are beneficial — they control rats and protect crops. They are NOT symbols of bad luck. Protect owl habitats to control rodent-borne diseases naturally.</div>
+</div>
+</div>
+</div>
+</section>
+<div class="divider"></div>
+<!-- HABITAT GUIDE (Interactive Zone Tabs) -->
+<section class="section" id="habitat">
+<div class="sec-header">
+<h2>🗺️ Habitat Threat Guide</h2>
+<p>Select your habitat zone to see specific threats with symptoms, first aid, and critical dos and don'ts.</p>
+</div>
+<div class="habitat-wrap">
+<div class="htabs" id="htabs">
+<button class="htab active" onclick="switchZone(0)">🌾 Grassland</button>
+<button class="htab" onclick="switchZone(1)">🌊 Water</button>
+<button class="htab" onclick="switchZone(2)">🌿 Forest</button>
+<button class="htab" onclick="switchZone(3)">⛰️ Mountain</button>
+<button class="htab" onclick="switchZone(4)">🦅 Sky</button>
+</div>
+<div id="zone-content"></div>
+</div>
+</section>
+<div class="divider"></div>
+<!-- GAME -->
+<section class="section" id="game">
+<div class="sec-header">
+<h2>🎮 Survival Learning Game</h2>
+<p>Test your awareness through an interactive field medic mission. Learn about venomous snakes, dangerous insects, and deadly Scrub Typhus disease.</p>
+</div>
+<div class="game-wrap">
+<div class="game-header-strip">
+<h3>🌿 Jungle Survival Mission</h3>
+<div class="stat-row">
+<div class="stat-b">❤️ Lives: <span id="g-lives">3</span></div>
+<div class="stat-b">⭐ Score: <span id="g-score">0</span></div>
+<div class="stat-b">📖 Chapter: <span id="g-chapter">1/10</span></div>
+<button id="g-audio" onclick="toggleAudio()" style="background:none;border:1px solid var(--border);border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:.9rem;color:var(--green)" title="Toggle sound">🔊</button>
+</div>
+</div>
+<div class="game-body">
+<div class="gscreen" id="g-intro">
+<span class="big-e">🌴</span>
+<h2>Venomous Creatures &amp;<br/>Scrub Typhus Awareness</h2>
+<p>You are a field medic in rural Bengal. Your mission: identify venomous snakes, dangerous insects, and the deadly Scrub Typhus disease — before it's too late.</p>
+<p style="font-family:'Space Mono',monospace;font-size:.7rem;color:var(--amber);letter-spacing:.07em">⚠️ EDUCATIONAL CONTENT · BASED ON REAL MEDICINE</p>
+<button class="gbtn gbtn-p" onclick="startGame()" style="margin-top:14px;font-size:.9rem;padding:13px 32px">BEGIN MISSION 🎯</button>
+</div>
+<div id="g-screen" style="display:none">
+<div class="mode-tabs" id="g-modetabs"></div>
+<div class="progress-wrap"><div class="progress-bar" id="g-pbar" style="width:0%"></div></div>
+<div class="chapter-lbl" id="g-clbl">CHAPTER 1</div>
+<div id="g-cardarea"></div>
+<div class="game-nav">
+<button class="gbtn gbtn-s" disabled="" id="g-prev" onclick="gNavigate(-1)">← Previous</button>
+<button class="gbtn gbtn-p" disabled="" id="g-next" onclick="gNavigate(1)">Next →</button>
+</div>
+</div>
+<div class="gscreen" id="g-result" style="display:none">
+<span class="big-e" id="g-emoji">🏆</span>
+<h2 id="g-rtitle">Mission Complete!</h2>
+<div class="score-display" id="g-finalscore">0/100</div>
+<div class="score-grade" id="g-grade">Loading...</div>
+<p id="g-rmsg"></p>
+<button class="gbtn gbtn-p" onclick="restartGame()" style="margin-top:12px">🔄 Play Again</button>
+</div>
+</div>
+</div>
+</section>
+<div class="divider"></div>
+<!-- MYTHS -->
+<section class="section" id="myths">
+<div class="sec-header">
+<h2>🧠 Myths &amp; Scientific Facts</h2>
+<p>Dangerous misconceptions that cost lives — know the truth.</p>
+</div>
+<div class="myths-grid">
+<div class="myth-card">
+<div class="emoji-wrap">🐍</div>
+<h4>Rat Snake Milk Myth</h4>
+<div class="fact-inner">❌ Rat snakes do NOT drink milk from cows.<br/><br/>✅ Rat snakes are farmers' allies — they eat rats and control pest populations. Never kill them.</div>
+</div>
+<div class="myth-card">
+<div class="emoji-wrap">🦎</div>
+<h4>House Lizard Poison Myth</h4>
+<div class="fact-inner">❌ Common house lizards (geckos) do NOT throw or spit poison. They are harmless and eat insects. Never kill them.</div>
+</div>
+<div class="myth-card">
+<div class="emoji-wrap">⚡</div>
+<h4>Electric Shock for Snakebite</h4>
+<div class="fact-inner">❌ Electric shock treatment for snakebite has ZERO scientific basis and causes additional harm (burns, cardiac arrest). Only ASV at a hospital saves lives.</div>
+</div>
+<div class="myth-card">
+<div class="emoji-wrap">🦉</div>
+<h4>Owls as Bad Luck</h4>
+<div class="fact-inner">❌ Owls are NOT symbols of bad luck. They are ecologically vital, controlling rats and protecting crops. Superstition has led to their unnecessary killing.</div>
+</div>
+<div class="myth-card">
+<div class="emoji-wrap">🪼</div>
+<h4>Urine on Jellyfish Stings</h4>
+<div class="fact-inner">❌ Urinating on jellyfish stings actually worsens them by triggering unfired stinging cells. Use seawater first, then vinegar. Never use fresh water or urine.</div>
+</div>
+<div class="myth-card">
+<div class="emoji-wrap">🐍</div>
+<h4>Sucking Out Snake Venom</h4>
+<div class="fact-inner">❌ Cutting or sucking a snakebite wound does NOT remove venom — it causes more harm, delays hospital treatment, and spreads infection. Keep calm, immobilize, go to hospital.</div>
+</div>
+<div class="myth-card">
+<div class="emoji-wrap">🦟</div>
+<h4>Scrub Typhus from Mosquitoes</h4>
+<div class="fact-inner">❌ Scrub Typhus is NOT caused by mosquitoes. It is spread by microscopic larval mites (chiggers) invisible to the naked eye, found in tall grass and scrubland.</div>
+</div>
+<div class="myth-card">
+<div class="emoji-wrap">🐝</div>
+<h4>Zigzag Running from Bees</h4>
+<div class="fact-inner">❌ Running in a zigzag does NOT confuse hornets or bees. Run straight to indoor shelter immediately. Jumping into water doesn't help — they wait for you to surface.</div>
+</div>
+</div>
+</section>
+<div class="divider"></div>
+<!-- STANDALONE QUIZ -->
+<section class="section" id="quiz">
+<div class="sec-header">
+<h2>❓ Awareness Quiz</h2>
+<p>Test your knowledge of survival awareness. Each question is drawn from real medical emergencies and field situations. Your score appears at the bottom.</p>
+</div>
+<div class="quiz-standalone" id="sq-wrap"></div>
+</section>
+<footer>
+<h2>🌿 Awareness Saves Lives</h2>
+<p>Never ignore dangerous bites, unexplained fever after outdoor exposure, severe allergic reactions, or toxic exposure. Rapid recognition and proper medical treatment can save lives. Share this knowledge with your family and community — awareness is the first medicine.</p>
+<p> © 2026 MySkillGame • Educational Games &amp; Awareness Projects</p>
+</footer>
+<script>
+// ════════ LEAF PARTICLES ════════
+const leafChars=['🍃','🌿','🍀','🌱'];
+const lb=document.getElementById('leafbg');
+for(let i=0;i<20;i++){
+  const l=document.createElement('div');
+  l.className='leaf';
+  l.textContent=leafChars[Math.floor(Math.random()*4)];
+  l.style.left=Math.random()*100+'%';
+  l.style.animationDuration=(9+Math.random()*12)+'s';
+  l.style.animationDelay=(-Math.random()*22)+'s';
+  l.style.fontSize=(0.7+Math.random()*0.7)+'rem';
+  lb.appendChild(l);
+}
+
+// ════════ AUDIO ════════
+let audioOn=true,actx=null;
+function getActx(){if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();return actx}
+function tone(f,t,d,v=0.25,dl=0){
+  if(!audioOn)return;
+  try{
+    const c=getActx(),o=c.createOscillator(),g=c.createGain();
+    o.connect(g);g.connect(c.destination);
+    o.type=t;o.frequency.setValueAtTime(f,c.currentTime+dl);
+    g.gain.setValueAtTime(v,c.currentTime+dl);
+    g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+dl+d);
+    o.start(c.currentTime+dl);o.stop(c.currentTime+dl+d);
+  }catch(e){}
+}
+function sfx(n){
+  if(!audioOn)return;
+  if(n==='correct'){tone(523,'sine',.14,.2);tone(659,'sine',.14,.22,.14);tone(784,'sine',.22,.28,.28)}
+  else if(n==='wrong'){tone(220,'sawtooth',.1,.18);tone(180,'sawtooth',.18,.18,.1)}
+  else if(n==='click'){tone(440,'sine',.06,.1)}
+  else if(n==='start'){[261,329,392,523].forEach((f,i)=>tone(f,'sine',.14,.2,i*.12))}
+  else if(n==='win'){[392,494,587,698,784].forEach((f,i)=>tone(f,'sine',.18,.22,i*.1))}
+}
+function toggleAudio(){
+  audioOn=!audioOn;
+  document.getElementById('g-audio').textContent=audioOn?'🔊':'🔇';
+  if(audioOn)sfx('click');
+}
+document.addEventListener('click',()=>{getActx()},{once:true});
+
+// ════════ HABITAT GUIDE DATA ════════
+const zones=[
+  {name:"Grassland & Village",icon:"🌾",color:"background:rgba(78,232,154,.1);color:var(--green)",sub:"Fields, farms, roadsides, homesteads",
+   creatures:[
+    {emoji:"🐍",name:"Indian Cobra",tag:"Neurotoxic",danger:"HIGH",habitat:"Paddy fields, rat burrows, thatched roofs",
+     symptoms:["Drooping eyelids","Slurred speech","Difficulty swallowing","Paralysis","Respiratory failure"],
+     warning:["Breathing difficulty","Loss of consciousness","Rapid heart rate"],
+     doList:["Keep patient still and calm","Immobilize the bitten limb","Rush to hospital urgently","ASV (anti-snake venom) needed"],
+     dontList:["Cut the wound","Suck out venom","Apply kerosene or chemicals","Tie tight tourniquet"],
+     myth:"Cobra bite may have minimal early pain — do NOT wait for pain before going to hospital. Necrosis (tissue death) can occur at bite site."},
+    {emoji:"🐍",name:"Indian Krait",tag:"Most deadly at night",danger:"HIGH",habitat:"Low ground, near water, inside homes at night",
+     symptoms:["Bite barely felt","Abdominal cramps","Weakness","Paralysis starts 1–6 hrs later"],
+     warning:["Breathing stops quietly","Person may sleep and not wake up"],
+     doList:["Go to hospital even if no pain","Tell doctor about night exposure","ASV is essential"],
+     dontList:["Assume it was harmless","Wait overnight","Use folk remedies"],
+     myth:"Krait bite often feels like a small scratch — people ignore it. This delay kills."},
+    {emoji:"🐝",name:"Hornets & Wasps",tag:"Multiple stings · Anaphylaxis",danger:"HIGH",habitat:"Tree branches, old walls, eaves of houses",
+     symptoms:["Intense burning pain","Swelling","Hives","Throat tightening (allergy)"],
+     warning:["Breathing difficulty","BP drop","Loss of consciousness"],
+     doList:["Move away fast, cover face","Scrape sting out (don't squeeze)","Cold compress","Hospital if multiple stings"],
+     dontList:["Swat near a nest","Use fire or smoke near swarm","Squeeze the sting sac"],
+     myth:"Running in a zigzag does not confuse hornets — run straight to indoor shelter."},
+    {emoji:"🐕",name:"Rabid Dog",tag:"Rabies · Fatal if untreated",danger:"HIGH",habitat:"Roadsides, waste areas, villages",
+     symptoms:["Bite wound","Tingling at wound site","Fear of water","Aggression","Confusion"],
+     warning:["Once rabies symptoms appear it is nearly always fatal"],
+     doList:["Wash with soap and water 15 mins","Start vaccine within 24 hours","Complete all 5 doses","Hospital immediately"],
+     dontList:["Wait to see if symptoms appear","Use turmeric or herbs only","Ignore even a scratch from unknown dog"],
+     myth:"A vaccinated-looking dog can still carry rabies. Always treat unknown dog bites seriously."},
+    {emoji:"🐀",name:"Rats",tag:"Leptospirosis · Rat bite fever",danger:"MED",habitat:"Grain stores, kitchens, fields",
+     symptoms:["Fever","Body ache","Jaundice","Red eyes","Muscle pain"],
+     warning:["Jaundice + fever = go to hospital immediately"],
+     doList:["Keep food sealed","Wash hands after field work","Wear gloves in wet fields","Treat bite with soap + antiseptic"],
+     dontList:["Ignore fever after rat contact","Store grain in open sacks"],
+     myth:"You don't need to be bitten — Leptospirosis spreads through water contaminated by rat urine."},
+   ],
+   quiz:[
+    {q:"You find a cobra in your field. It bites your hand but there's no pain. What do you do?",opts:["Wait at home and rest","Wash with water and observe overnight","Go to hospital immediately — ASV needed","Apply herb paste and bandage"],ans:2,fb:"Cobra venom may cause NO pain initially. Paralysis can begin within hours. Hospital immediately."},
+    {q:"A dog bites you. It appeared healthy. What is the most critical first step?",opts:["Apply turmeric and watch for 3 days","Wash wound with soap and water for 15 mins, then get rabies vaccine","Just clean the wound, vaccines are optional","Tie a tight bandage above the wound"],ans:1,fb:"Rabies vaccine must start within 24 hours. Washing with soap destroys the virus on the wound surface."},
+   ]
+  },
+  {name:"Rivers, Ponds & Sea",icon:"🌊",color:"background:rgba(111,213,255,.1);color:#6fd5ff",sub:"Freshwater bodies, coastlines, estuaries",
+   creatures:[
+    {emoji:"🐊",name:"Crocodile",tag:"Ambush predator · Lethal",danger:"HIGH",habitat:"Rivers, mangroves, marshes",
+     symptoms:["Crushing bite","Bone fractures","Massive blood loss","Drowning"],
+     warning:["Death roll drags victim underwater","Even a single bite can be fatal"],
+     doList:["Never approach river edges at dusk or dawn","If attacked: gouge eyes, hit snout","Shout for help","Stop bleeding urgently"],
+     dontList:["Approach muddy riverbanks alone","Swim in unknown crocodile habitats","Wade in shallow swamp water"],
+     myth:"Crocodiles move in fast short bursts on land. Never take chances near their habitat."},
+    {emoji:"🐍",name:"Sea Snake",tag:"Highly venomous · Painless bite",danger:"HIGH",habitat:"Coastal waters, fishing nets",
+     symptoms:["Painless bite often unnoticed","Muscle pain after 30 mins","Weakness","Dark urine","Respiratory failure"],
+     warning:["Bite may feel like a small prick — do NOT ignore"],
+     doList:["Do not handle sea snakes from nets","Immobilize limb","Rush to coastal hospital","Tell doctor it was a sea snake"],
+     dontList:["Throw back by hand","Ignore a small prick while at sea"],
+     myth:"Sea snakes are generally non-aggressive but defensive bites are extremely toxic."},
+    {emoji:"🪼",name:"Jellyfish",tag:"Stinging tentacles",danger:"MED",habitat:"Sea surface, coastal zones",
+     symptoms:["Burning red welts","Blisters","Nausea","Chest tightness (severe cases)"],
+     warning:["Box jellyfish can cause cardiac arrest within minutes"],
+     doList:["Rinse with seawater (not fresh water)","Remove tentacles with card","Vinegar neutralizes most stings","Hospital for severe reactions"],
+     dontList:["Rub the sting area","Use fresh water (worsens sting)","Urinate on the sting"],
+     myth:"Urinating on jellyfish stings makes them worse. Use seawater or vinegar only."},
+    {emoji:"🦈",name:"Shark",tag:"Rare but fatal",danger:"HIGH",habitat:"Open sea, river mouths",
+     symptoms:["Severe laceration","Massive bleeding","Shock"],
+     warning:["Even a single bite can cause death from blood loss"],
+     doList:["Apply direct firm pressure to wound","Get to shore fast","Emergency medical help immediately","Treat for shock: lay flat"],
+     dontList:["Enter water with open wounds","Wear shiny jewelry in sea","Swim near fishing activity"],
+     myth:"Sharks rarely target humans — most bites are exploratory. But any bite is a medical emergency."},
+   ],
+   quiz:[
+    {q:"A sea snake is caught in your fishing net. What is the safest action?",opts:["Grab it by the tail and throw it back","Cut the net near the snake to free it without touching","Hold it firmly behind the head","It is harmless — no action needed"],ans:1,fb:"Sea snakes are highly venomous. Cut the net section if needed. Never grab with bare hands."},
+    {q:"A jellyfish stings your leg. What should you rinse with first?",opts:["Fresh water from a bottle","Your own urine","Seawater","Alcohol"],ans:2,fb:"Fresh water triggers unfired stinging cells to fire more venom. Always rinse with seawater first. Vinegar also works."},
+   ]
+  },
+  {name:"Forest & Jungle",icon:"🌿",color:"background:rgba(78,232,154,.08);color:var(--green)",sub:"Dense vegetation, trails, wilderness areas",
+   creatures:[
+    {emoji:"🦟",name:"Scrub Typhus (Chigger Mite)",tag:"Bacterial infection · Eschar marker",danger:"HIGH",habitat:"Tall grass, scrubland, forest edges",
+     symptoms:["Fever 5+ days","Severe headache","Black scab-like eschar","Rash","Confusion"],
+     warning:["Brain, lung, kidney involvement possible","Untreated can be fatal"],
+     doList:["Wear full-sleeved clothing in forest","Check skin after forest walks","Use DEET repellent","Doxycycline is the treatment — see doctor urgently"],
+     dontList:["Ignore persistent fever after forest exposure","Sit on bare ground"],
+     myth:"Scrub typhus is NOT caused by mosquitoes — it is spread by tiny larval mites (chiggers) invisible to the naked eye."},
+    {emoji:"🐍",name:"Russell's Viper",tag:"Hemotoxic · Severe tissue damage",danger:"HIGH",habitat:"Rocky forest edges, scrubland, rural farms",
+     symptoms:["Immediate severe pain","Rapid swelling","Bleeding from gums/urine","Kidney failure"],
+     warning:["Coagulopathy — blood stops clotting"],
+     doList:["Keep limb below heart level","No tight binding","Hospital urgently","ASV essential"],
+     dontList:["Cut wound","Apply electric shock","Use tourniquets"],
+     myth:"Electric shock treatment for snakebite has no scientific basis and causes additional harm."},
+    {emoji:"🕷️",name:"Large Spiders",tag:"Bite risk · Infection",danger:"MED",habitat:"Bark, logs, leaf litter, old structures",
+     symptoms:["Pain and redness","Swelling","Muscle cramps (some species)","Necrosis (rare)"],
+     warning:["Seek help if: fever, spreading redness, muscle spasms"],
+     doList:["Wash with soap and water","Antiseptic application","Doctor if symptoms worsen","Save or photo the spider"],
+     dontList:["Squeeze or crush on skin","Put hands in bark holes blindly"],
+     myth:"Most large spiders are not deadly to adults, but bites in children or allergic individuals need medical attention."},
+    {emoji:"🐆",name:"Leopard",tag:"Rare · Lethal attack",danger:"HIGH",habitat:"Dense jungle, forest-village edges at night",
+     symptoms:["Deep puncture wounds","Neck/skull injury","Severe blood loss"],
+     warning:["Attacks are sudden and from behind"],
+     doList:["Travel in groups in forest","Make noise on trails","If attacked: fight back targeting eyes","Seek emergency care"],
+     dontList:["Run away (triggers chase instinct)","Go alone at dawn or dusk","Leave children unattended near forest edge"],
+     myth:"Making yourself look bigger and making noise is your best deterrent — never run from a large cat."},
+   ],
+   quiz:[
+    {q:"After a forest hike you develop fever, headache, and notice a dark scab in your armpit. This suggests:",opts:["Normal insect bite reaction","Malaria — take anti-malarial pills","Possible Scrub Typhus — see a doctor urgently","Sunburn reaction"],ans:2,fb:"The black eschar (dark scab) is the key sign of Scrub Typhus. It needs urgent antibiotic treatment (Doxycycline). Delay can affect brain and lungs."},
+   ]
+  },
+  {name:"Mountains & Hills",icon:"⛰️",color:"background:rgba(168,168,255,.08);color:#b8b8ff",sub:"High altitude, rocky terrain, cold zones",
+   creatures:[
+    {emoji:"🐻",name:"Bears",tag:"Surprise attack · Crushing force",danger:"HIGH",habitat:"Forest mountain zones, berry fields",
+     symptoms:["Severe lacerations","Crush injuries","Head/face trauma"],
+     warning:["Mothers with cubs are extremely dangerous"],
+     doList:["Make noise while hiking (bells, talking)","If attacked by black bear: fight back","If attacked by grizzly: play dead face down","Carry bear spray if available"],
+     dontList:["Run away","Approach cubs","Leave food exposed at campsite"],
+     myth:"Playing dead works for brown/grizzly bears but NOT for black bears — fight back aggressively."},
+    {emoji:"🦂",name:"Scorpions",tag:"Venom sting · Children at risk",danger:"HIGH",habitat:"Rock piles, shoes, bedding, dark corners",
+     symptoms:["Immediate intense pain","Numbness","Drooling","Muscle twitching","Convulsions in children"],
+     warning:["Children under 5 can die from scorpion sting — treat as emergency"],
+     doList:["Shake out shoes before wearing","Cold compress only","Hospital immediately, especially for children","Antivenom available in many hospitals"],
+     dontList:["Cut or suck sting site","Apply heat","Delay hospital for children"],
+     myth:"Check your shoes every morning in rocky mountain areas — this one habit prevents most scorpion stings."},
+    {emoji:"🐍",name:"Mountain Pit Vipers",tag:"Venomous · Cold region",danger:"HIGH",habitat:"Rocky crevices, mountain trails, bushes",
+     symptoms:["Local pain and swelling","Blistering","Bleeding","Nausea"],
+     warning:["High altitude slows rescue — bite is doubly dangerous"],
+     doList:["Wear boots and gaiters on trails","Watch where you step","Immobilize limb immediately","Descend to lower altitude and hospital"],
+     dontList:["Handle unknown snakes","Reach into rock crevices blindly"],
+     myth:"Cold weather does not make snakes less dangerous — venom potency is unchanged."},
+   ],
+   quiz:[
+    {q:"You wake up in a mountain camp with a small wound on your foot and mild weakness. What is most likely?",opts:["Mosquito bite — apply cream","Blister from hiking boot","Possible Krait bite — go to hospital immediately","Frostbite — warm the area"],ans:2,fb:"Krait bites are nearly painless but can cause fatal paralysis. Any unexplained bite during mountain sleep = emergency."},
+   ]
+  },
+  {name:"Sky & Open Areas",icon:"🦅",color:"background:rgba(240,160,48,.08);color:var(--amber)",sub:"Open sky, rooftops, farmland, open terrain",
+   creatures:[
+    {emoji:"🦇",name:"Bats",tag:"Rabies vector · Silent risk",danger:"HIGH",habitat:"Caves, attics, trees, open night sky",
+     symptoms:["Bite may be tiny and painless","Tingling at wound","Later: confusion, hydrophobia, aggression"],
+     warning:["Rabies from bats is fatal once symptoms appear"],
+     doList:["Never handle bats bare-handed","If bitten: wash 15 mins with soap","Rabies vaccination urgently","Even a sleeping bat found indoors = possible exposure"],
+     dontList:["Touch bats with bare hands ever","Assume bat scratch is harmless","Allow children near bats"],
+     myth:"Bat teeth are so small the bite may not be felt — if you wake up near a bat, assume possible exposure."},
+    {emoji:"🦅",name:"Birds of Prey",tag:"Talon injury · Eye risk",danger:"MED",habitat:"Open fields, rooftops, near cliffs",
+     symptoms:["Deep talon puncture wounds","Eye injury if targeted","Scalp lacerations"],
+     warning:["Nesting season attacks are unpredictable"],
+     doList:["Protect children in open areas","Wear hat outdoors near nesting zones","If attacked: cover head, walk away calmly"],
+     dontList:["Leave infants unattended outdoors","Approach nests","Wave arms — triggers attack reflex"],
+     myth:"Hawks rarely attack adults but can and do attack children and small pets — supervision is essential."},
+    {emoji:"🦜",name:"Bird Flu (Avian Influenza)",tag:"Zoonotic virus · Respiratory",danger:"MED",habitat:"Poultry farms, live bird markets, open water",
+     symptoms:["High fever","Cough","Sore throat","Muscle ache","Severe respiratory illness"],
+     warning:["Human cases have high fatality rate"],
+     doList:["Wash hands after touching birds","Cook poultry thoroughly","Do not handle dead wild birds","Report sick/dead birds to authorities"],
+     dontList:["Handle dead birds without gloves","Allow children near sick poultry","Eat undercooked poultry from outbreak areas"],
+     myth:"Bird flu does NOT spread easily person-to-person currently — but bird-to-human transmission at farms is a real risk."},
+   ],
+   quiz:[
+    {q:"You wake up and find a bat had been in your room overnight. You feel fine. What should you do?",opts:["Nothing — you feel fine","Check for bites, wash any marks, get rabies vaccine advice immediately","Open window and let it out next time","Catch and release it tomorrow"],ans:1,fb:"Bat bites can be so small they are invisible. Rabies from bats is fatal. Even potential exposure = consult a doctor about vaccination immediately."},
+   ]
+  }
+];
+
+let curZone=0,openCC={};
+function switchZone(i){curZone=i;openCC={};document.querySelectorAll('.htab').forEach((t,idx)=>t.classList.toggle('active',idx===i));renderZone()}
+function toggleCC(z,c){const k=z+'-'+c;openCC[k]=!openCC[k];renderZone()}
+function renderZone(){
+  const z=zones[curZone];
+  let h=`<div class="zone-banner" style="${z.color}"><span class="zone-icon">${z.icon}</span><div><div class="zone-title">${z.name}</div><div class="zone-sub">${z.sub}</div></div></div>`;
+  z.creatures.forEach((c,ci)=>{
+    const k=curZone+'-'+ci,isOpen=!!openCC[k];
+    const dc=c.danger==='HIGH'?'d-high':c.danger==='MED'?'d-med':'d-low';
+    h+=`<div class="creature-card" onclick="toggleCC(${curZone},${ci})"><div class="cc-header"><div class="cc-emoji">${c.emoji}</div><div><div class="cc-name">${c.name}</div><div class="cc-tag">${c.tag}</div></div><span class="cc-badge ${dc}">${c.danger}</span></div>`;
+    h+=`<div class="cc-body${isOpen?' open':''}"><div class="slabel">Habitat</div><p style="font-size:.82rem;color:var(--muted);margin-bottom:8px">${c.habitat}</p>`;
+    h+=`<div class="slabel">Symptoms</div><div class="pill-row">${c.symptoms.map(s=>`<span class="pill pill-sym">${s}</span>`).join('')}</div>`;
+    if(c.warning&&c.warning.length){h+=`<div class="slabel">Warning Signs</div><div class="pill-row">${c.warning.map(w=>`<span class="pill pill-dont">${w}</span>`).join('')}</div>`}
+    h+=`<div class="slabel">What to Do</div><div class="pill-row">${c.doList.map(d=>`<span class="pill pill-do">${d}</span>`).join('')}</div>`;
+    h+=`<div class="slabel">Do NOT Do</div><div class="pill-row">${c.dontList.map(d=>`<span class="pill pill-dont">${d}</span>`).join('')}</div>`;
+    if(c.myth){h+=`<div class="cc-myth"><div class="myth-lbl">Key Fact / Common Myth</div><p>${c.myth}</p></div>`}
+    h+=`</div></div>`;
+  });
+  if(z.quiz&&z.quiz.length){
+    h+=`<div style="margin-top:18px;background:rgba(14,31,20,.7);border:1px solid var(--border);border-radius:16px;padding:20px"><div style="font-family:'Cinzel',serif;font-size:1rem;color:var(--gold);margin-bottom:14px">Quick Check</div>`;
+    z.quiz.forEach((q,qi)=>{
+      const qk='hz-'+curZone+'-'+qi;
+      const answered=window['ha_'+qk];
+      h+=`<div style="margin-bottom:16px"><div style="font-size:.88rem;font-weight:600;margin-bottom:10px;line-height:1.5;color:var(--text)">${q.q}</div><div style="display:flex;flex-direction:column;gap:7px">`;
+      q.opts.forEach((o,oi)=>{
+        let cls='quiz-opt';
+        if(answered!==undefined){if(oi===q.ans)cls+=' correct';else if(oi===answered&&answered!==q.ans)cls+=' wrong'}
+        h+=`<button class="${cls}" onclick="hzAnswer('${qk}',${curZone},${qi},${oi})" ${answered!==undefined?'disabled':''}>${o}</button>`;
+      });
+      const fbc=answered!==undefined?(answered===q.ans?'ok':'bad'):'';
+      h+=`</div><div id="hzfb-${qk}" class="quiz-feedback${answered!==undefined?' show '+fbc:''}">${answered!==undefined?((answered===q.ans?'✅ Correct! ':'❌ Wrong. ')+q.fb):''}</div></div>`;
+    });
+    h+=`</div>`;
+  }
+  document.getElementById('zone-content').innerHTML=h;
+}
+function hzAnswer(qk,z,qi,oi){
+  if(window['ha_'+qk]!==undefined)return;
+  window['ha_'+qk]=oi;
+  const q=zones[z].quiz[qi];
+  const correct=oi===q.ans;
+  sfx(correct?'correct':'wrong');
+  renderZone();
+}
+renderZone();
+
+// ════════ GAME DATA ════════
+const gChapters=[
+  {label:'CHAPTER 1 · VENOMOUS SNAKES',tab:'🐍 Snakes'},
+  {label:'CHAPTER 2 · DANGEROUS INSECTS',tab:'🦟 Insects'},
+  {label:'CHAPTER 3 · SCRUB TYPHUS',tab:'🦠 Typhus'},
+];
+const gCards=[
+  {chapter:0,emoji:'🐍',name:'Indian Krait (Bungarus caeruleus)',danger:'⚠️ HIGHLY DEADLY · NEUROTOXIC',
+   secs:[
+    {lbl:'🔍 Identification',txt:'Slender, glossy black body with narrow white crossbands. Grows 0.9–1.5m. Nocturnal. Found under rocks, logs, and inside homes.'},
+    {lbl:'💀 Bite Symptoms',txt:'Minimal local pain — victim may sleep through the bite. After 1–4 hrs: drooping eyelids, difficulty swallowing, abdominal cramps, ascending paralysis, then respiratory failure.'},
+    {lbl:'🛡️ First Aid',txt:'NEVER cut/suck the wound. Immobilize limb, rush to hospital immediately — anti-snake venom (ASV) is the ONLY cure.',pills:['No tourniquet','No incision','ASV required','Hospital ASAP'],pc:'green'},
+   ],
+   quiz:{q:'A patient was bitten at night, felt minimal pain and went to sleep. Morning: eyelids drooping, can\'t swallow. Which snake most likely caused this?',opts:['King Cobra','Indian Krait','Pit Viper','Rat Snake'],ans:1,good:'✅ Correct! The Indian Krait is famous for painless bites at night and delayed neurotoxic symptoms — patients often don\'t seek help until severe paralysis sets in.',bad:'❌ Wrong. The Krait\'s bite is nearly painless (people sleep through it!), and symptoms appear hours later — drooping eyelids, dysphagia, then respiratory paralysis.'}},
+  {chapter:0,emoji:'🟡',name:'Russell\'s Viper (Daboia russelii)',danger:'⚠️ EXTREMELY DANGEROUS · HEMOTOXIC',
+   secs:[
+    {lbl:'🔍 Identification',txt:'Heavy-bodied, brownish-yellow with three rows of large dark brown oval spots. Loud hissing alarm sound. Found in open grasslands and farmlands.'},
+    {lbl:'💀 Bite Symptoms',txt:'Immediate severe pain and swelling. Bleeding from gums, nose, and bite site. Blood clotting failure (DIC). Kidney failure is a major complication.'},
+    {lbl:'🛡️ First Aid',txt:'Wear footwear in fields. Keep grass short. Immobilize the bitten limb. Do NOT apply tourniquet. Rush to hospital — ASV (polyvalent) is essential.',pills:['Severe local pain','Bleeding signs','ASV urgent','Kidney risk']},
+   ],
+   quiz:{q:'A farmer is bitten in the field. Immediate severe pain, heavy swelling, bleeding from gums. Blood tests show clotting failure. Which snake?',opts:['Indian Cobra','Krait','Russell\'s Viper','Python'],ans:2,good:'✅ Correct! Russell\'s Viper causes hemotoxic envenomation — severe local pain, coagulopathy (DIC), kidney failure. Polyvalent ASV is life-saving.',bad:'❌ Wrong. Bleeding from gums + clotting failure + severe local pain = classic Russell\'s Viper (hemotoxic). Neurotoxic snakes like Krait show paralysis instead.'}},
+  {chapter:0,emoji:'🐍',name:'Indian Cobra (Naja naja)',danger:'⚠️ DANGEROUS · NEURO + CYTOTOXIC',
+   secs:[
+    {lbl:'🔍 Identification',txt:'Famous for hood display when threatened. Brown to black, sometimes with spectacle marking on hood\'s back. Found near villages, paddy fields, rat burrows.'},
+    {lbl:'💀 Bite Symptoms',txt:'Moderate-severe local pain, swelling with tissue death (necrosis), drowsiness, drooping eyelids, difficulty breathing within 1–3 hours.'},
+    {lbl:'🛡️ First Aid',txt:'Do not corner or provoke. Calm the patient — panic worsens venom spread. Immobilize the limb. Hospital immediately with ASV.',pills:['Local necrosis','Hood display','Paralysis risk','ASV needed'],pc:'green'},
+   ],
+   quiz:{q:'A man finds a snake that spreads a "hood" and hisses loudly. He is bitten. The wound begins developing blackened dead tissue. What is this?',opts:['Krait','Indian Cobra','Saw-Scaled Viper','King Cobra'],ans:1,good:'✅ Correct! The Cobra\'s cytotoxic venom causes local tissue necrosis (blackened dead flesh). The iconic hood-display is its warning sign.',bad:'❌ Wrong. Hood display + local necrosis = Indian Cobra. Its cytotoxic component destroys local tissue while neurotoxins cause paralysis later.'}},
+  {chapter:1,emoji:'🦟',name:'Anopheles Mosquito (Malaria Vector)',danger:'⚠️ DEADLY DISEASE VECTOR · MALARIA',
+   secs:[
+    {lbl:'🔍 Identification',txt:'Rests with body at 45° angle. Bites at dusk and dawn. Found near stagnant water — puddles, rice fields, pots, drains.'},
+    {lbl:'💀 Malaria Symptoms',txt:'Classic cyclical fever with chills and rigors every 48–72 hrs. Headache, muscle aches, sweating. Severe malaria: jaundice, dark urine, altered consciousness, kidney failure.',pills:['Cyclical fever','Rigors/chills','Headache','Jaundice possible']},
+    {lbl:'🛡️ Prevention',txt:'Eliminate standing water. Use insecticide-treated bed nets. Apply DEET repellent. Wear long sleeves at dawn/dusk.',pills:['Bed nets','Repellent','Drain water','Early treatment'],pc:'green'},
+   ],
+   quiz:{q:'A patient gets fever every alternate day with severe shaking chills, then profuse sweating. Fever resolves then returns. Your diagnosis?',opts:['Dengue','Scrub Typhus','Malaria','Typhoid'],ans:2,good:'✅ Correct! Cyclical fever with rigors every 48–72 hrs is classic malaria. Artemisinin-based combination therapy (ACT) is first-line.',bad:'❌ Wrong. The key clue is CYCLICAL fever — specific patterns of chills → fever → sweating → resolution = Malaria\'s signature pattern.'}},
+  {chapter:1,emoji:'🕷️',name:'Trombiculid Mite (Chigger) — Scrub Typhus Vector',danger:'⚠️ CRITICAL · SCRUB TYPHUS VECTOR',
+   secs:[
+    {lbl:'🔍 What Is It?',txt:'Microscopic orange-red larval mites invisible to naked eye. Found in tall grass, scrub vegetation, forest edges. Only the larval stage bites humans — you rarely feel the bite.'},
+    {lbl:'💀 The Eschar',txt:'The chigger injects Orientia tsutsugamushi bacteria while feeding. Bite site develops the classic ESCHAR — a painless black-crusted ulcer like a cigarette burn. This is the #1 diagnostic clue for Scrub Typhus.'},
+    {lbl:'🛡️ Prevention',txt:'Avoid sitting/lying on bare ground in grasslands. Tuck trousers into socks. Use DEET-based repellents. Shower after outdoor exposure. Check body folds for the eschar.',pills:['DEET repellent','Tuck socks','Check for eschar','Shower after exposure'],pc:'green'},
+   ],
+   eschar:'🔴 ESCHAR: A painless, black, necrotic crust with a red halo — found in hidden areas: armpits, groin, behind ears, scalp. Looks like a cigarette burn. Found in 50–70% of Scrub Typhus patients. Always examine the whole body.',
+   quiz:{q:'A rural worker has fever for 5 days. Examination reveals a painless black-crusted ulcer with red border behind the left ear. This is called a/an?',opts:['Petechiae','Eschar','Vesicle','Chancre'],ans:1,good:'✅ Correct! An ESCHAR is the hallmark of Scrub Typhus — a black necrotic crust at the mite bite site. Finding it changes the diagnosis and guides antibiotic treatment.',bad:'❌ Wrong. This black-crusted painless lesion = ESCHAR, pathognomonic of Scrub Typhus. It\'s the mite\'s bite site where Orientia tsutsugamushi entered the body.'}},
+  {chapter:1,emoji:'🐝',name:'Honey Bee / Wasp Swarm Attack',danger:'⚠️ ANAPHYLAXIS RISK · MULTIPLE STINGS FATAL',
+   secs:[
+    {lbl:'🔍 Risk',txt:'Swarm when nest is disturbed. A single sting is usually mild; mass stinging (>50 stings) can cause systemic toxicity. One sting can kill if you\'re allergic.'},
+    {lbl:'💀 Symptoms',txt:'Local: Pain, redness, swelling. Allergic reaction: hives, throat swelling, difficulty breathing, low BP (anaphylaxis). Mass attack: vomiting, fever, organ failure.',pills:['Local pain/swelling','Hives/rash','Throat tightness','BP drops']},
+    {lbl:'🛡️ First Aid',txt:'Escape immediately — don\'t swat. Remove stingers by scraping (not squeezing). Anaphylaxis → Epinephrine (Adrenaline) injection is life-saving. Do NOT apply bandage or tourniquet.',pills:['Scrape stingers','Ice pack','Adrenaline for anaphylaxis','Hospital ER'],pc:'green'},
+   ],
+   quiz:{q:'A boy is stung by bees. Minutes later: hives all over body, throat tightening, BP drops, nearly unconscious. What is the FIRST emergency treatment?',opts:['Antihistamine (oral)','Ice pack only','Epinephrine (adrenaline) injection','Tourniquet above sting'],ans:2,good:'✅ Correct! Anaphylaxis requires IMMEDIATE Epinephrine (adrenaline) IM injection. This is the only first-line drug. Antihistamines are too slow for life-threatening anaphylaxis.',bad:'❌ Wrong. Hives + throat swelling + BP drop = ANAPHYLAXIS. Only Epinephrine (IM adrenaline) saves life here. Antihistamines and ice are insufficient.'}},
+  {chapter:2,emoji:'🦠',name:'Scrub Typhus: Overview',danger:'⚠️ LIFE-THREATENING IF UNDIAGNOSED',
+   secs:[
+    {lbl:'🧬 What Is It?',txt:'Bacterial infection caused by Orientia tsutsugamushi, transmitted by infected larval mites (chiggers). Common in rural Bengal, Northeast India, and South/Southeast Asia. Seasonal peak: monsoon and post-monsoon.'},
+    {lbl:'⚡ Early Symptoms (Days 1–5)',txt:'Sudden high fever (39–41°C), severe headache, body aches, chills, loss of appetite. Looks like viral fever — which is why it gets missed. The eschar clue may appear around day 3–5.',pills:['High fever','Severe headache','Body aches','Eschar (look for it!)']},
+    {lbl:'🔬 Diagnosis',txt:'Weil-Felix test (OX-K positive), Scrub Typhus IgM ELISA, or IFA test. In endemic areas, clinical suspicion + eschar finding is enough to start treatment immediately.',pills:['Weil-Felix OX-K','IgM ELISA','Clinical diagnosis OK','Don\'t delay treatment'],pc:'green'},
+   ],
+   quiz:{q:'A 25-year-old farmer has 7 days of fever, severe headache, and vomiting. Looks like "viral fever." What should the doctor do first?',opts:['Prescribe paracetamol and send home','Check for eschar and consider Scrub Typhus','Start IV antibiotics for UTI','Do CT scan of brain'],ans:1,good:'✅ Correct! In endemic areas, unexplained fever for >5 days means Scrub Typhus until proven otherwise. Examine the whole body for the eschar. Start Doxycycline immediately.',bad:'❌ Wrong. Fever + severe headache + rural Bengal = Scrub Typhus must be ruled out FIRST. Examine hidden areas for eschar. Missing this diagnosis can be fatal within days.'}},
+  {chapter:2,emoji:'🧠',name:'Scrub Typhus: Severe Complications',danger:'🚨 CRITICAL · ORGAN FAILURE POSSIBLE',
+   secs:[
+    {lbl:'🔴 Organ Attack',txt:'Orientia infects blood vessel lining, causing systemic inflammation damaging: Lungs (ARDS), Liver (jaundice), Kidneys (acute kidney injury), Heart (myocarditis), Brain (encephalitis).'},
+    {lbl:'🧠 Brain Involvement',txt:'When bacteria reaches the brain: confusion, extreme drowsiness, irritability, seizures, coma. This stage is ICU-level emergency. Early treatment prevents reaching this stage.',pills:['Confusion','Seizures','Altered consciousness','Coma possible']},
+    {lbl:'⚠️ Warning Signs Needing ICU',txt:'Persistent low BP (septic shock), oxygen saturation <94%, inability to speak or recognize family, uncontrolled seizures, kidney shutdown (no urine).',pills:['Low BP/shock','Low oxygen','No urine','Seizures']},
+   ],
+   eschar:'🧠 KEY POINT: Scrub Typhus with brain involvement (altered sensorium, seizures, coma) = Meningoencephalitis. Mortality is HIGH without aggressive ICU care + antibiotics. Doxycycline must be started within hours.',
+   quiz:{q:'Day 9 of scrub typhus: patient suddenly becomes confused, can\'t recognize family, has a seizure. BP drops. What organ system is now involved?',opts:['Kidneys','Liver','Brain (CNS)','Skin only'],ans:2,good:'✅ Correct! Confusion + seizure + altered consciousness = CNS involvement (meningoencephalitis). This is the most dangerous stage of Scrub Typhus requiring urgent ICU care + IV Doxycycline.',bad:'❌ Wrong. Confusion + seizures = BRAIN involvement in Scrub Typhus. This is a medical emergency.'}},
+  {chapter:2,emoji:'💊',name:'Scrub Typhus: Treatment & Prevention',danger:'✅ TREATABLE IF CAUGHT EARLY',
+   secs:[
+    {lbl:'💊 Treatment',txt:'Doxycycline 100mg twice daily for 7–14 days — dramatic response within 24–48 hours if caught early. For children or pregnancy: Azithromycin 500mg once daily. DO NOT use penicillin or cephalosporins — they do NOT work against Orientia.'},
+    {lbl:'🛡️ Prevention',txt:'DEET repellent on skin and clothing, wear full-sleeve shirts and tucked socks in grassland areas. Avoid sitting directly on grass or bare ground in endemic zones. Clear vegetation around homes.',pills:['Doxycycline 1st line','Azithromycin 2nd line','NOT penicillin','NOT cephalosporins'],pc:'green'},
+   ],
+   eschar:'🌟 GOLDEN RULE: "Unexplained fever + eschar + rural exposure = Scrub Typhus. Start Doxycycline NOW, don\'t wait for test results." — Every minute counts when the brain is at risk.',
+   quiz:{q:'A 30-year-old woman, 5 months pregnant, is diagnosed with Scrub Typhus. Which antibiotic should be given?',opts:['Doxycycline','Azithromycin','Amoxicillin','Cefuroxime'],ans:1,good:'✅ Correct! Doxycycline is avoided in pregnancy. Azithromycin 500mg once daily is the safe alternative for pregnant women and young children with Scrub Typhus.',bad:'❌ Wrong. Doxycycline is contraindicated in pregnancy. The correct choice is AZITHROMYCIN — safe for the fetus, effective against Orientia tsutsugamushi.'}},
+  {chapter:2,emoji:'🩺',name:'When to Seek Emergency Help',danger:'🚨 DO NOT DELAY · LIVES AT STAKE',
+   secs:[
+    {lbl:'🚨 Emergency Red Flags',txt:'Go to hospital IMMEDIATELY if: Fever for more than 5 days unresponsive to paracetamol, severe headache or neck stiffness, confusion or strange behavior, seizures or loss of consciousness, difficulty breathing, inability to urinate, blood in urine or stools.'},
+    {lbl:'🔴 Snake Bite Emergency',txt:'ANY snake bite should be treated as emergency until proven otherwise. Immobilize bitten limb. Remove watches and rings. Keep patient calm. Go to nearest hospital with ASV within 1–2 hours. Time = Life.',pills:['Immobilize limb','Remove jewelry','No tourniquet','ASV hospital only']},
+    {lbl:'💡 Remember',txt:'You don\'t need to identify the snake — doctors treat based on symptoms. For insect bites: observe for 30 minutes for any allergic signs. For mite/chigger exposure: check body for 2 weeks for fever or black scar.',pills:['Fever 5+ days = hospital','Confusion = emergency','Any snake bite = ER','Eschar = Scrub Typhus'],pc:'green'},
+   ],
+   quiz:{q:'Which combination should make you IMMEDIATELY suspect Scrub Typhus and start treatment?',opts:['Cold, runny nose, sore throat','Fever + severe headache + eschar + rural exposure','Diarrhea + vomiting for 1 day','Rash only, no fever'],ans:1,good:'✅ Excellent! Fever + severe headache + eschar + rural/grassland exposure = Scrub Typhus until proven otherwise. Start Doxycycline immediately — response within 24–48 hrs confirms diagnosis.',bad:'❌ Wrong. The classic Scrub Typhus combination is: Unexplained fever + severe headache + eschar (black skin ulcer) + history of grass/field exposure. This is the most important clinical pattern to memorize!'}},
+];
+
+let gCurCard=0,gScore=0,gLives=3,gAnswered={};
+function startGame(){sfx('start');document.getElementById('g-intro').style.display='none';document.getElementById('g-screen').style.display='block';buildGTabs();renderGCard()}
+function buildGTabs(){
+  const tb=document.getElementById('g-modetabs');tb.innerHTML='';
+  gChapters.forEach((ch,i)=>{
+    const b=document.createElement('button');b.className='mode-tab'+(i===0?' active':'');b.textContent=ch.tab;
+    b.onclick=()=>{gCurCard=gCards.findIndex(c=>c.chapter===i);renderGCard()};tb.appendChild(b);
+  });
+}
+function updateGTabs(){const cc=gCards[gCurCard].chapter;document.querySelectorAll('.mode-tab').forEach((t,i)=>t.classList.toggle('active',i===cc))}
+function renderGCard(){
+  sfx('click');
+  const card=gCards[gCurCard],total=gCards.length;
+  document.getElementById('g-pbar').style.width=((gCurCard+1)/total*100)+'%';
+  document.getElementById('g-chapter').textContent=(gCurCard+1)+'/'+total;
+  document.getElementById('g-clbl').textContent=gChapters[card.chapter].label;
+  document.getElementById('g-lives').textContent='❤️'.repeat(gLives)+'🖤'.repeat(Math.max(0,3-gLives));
+  document.getElementById('g-score').textContent=gScore;
+  updateGTabs();
+  const prev=document.getElementById('g-prev'),next=document.getElementById('g-next');
+  prev.disabled=gCurCard===0;
+  const ans=gAnswered[gCurCard];
+  next.disabled=ans===undefined;
+  next.textContent=gCurCard===total-1?'Finish 🏁':'Next →';
+  let secsH=card.secs.map(s=>`<div class="info-sec"><div class="info-lbl">${s.lbl}</div><div class="info-txt">${s.txt}</div>${s.pills?`<div class="sympl-pills">${s.pills.map(p=>`<span class="sympl-pill ${s.pc||''}">${p}</span>`).join('')}</div>`:''}</div>`).join('');
+  let escharH=card.eschar?`<div class="eschar-box">${card.eschar}</div>`:'';
+  const q=card.quiz;
+  const optsH=q.opts.map((o,i)=>{
+    let cls='opt-btn';
+    if(ans!==undefined){if(i===q.ans)cls+=' correct';else if(i===ans&&ans!==q.ans)cls+=' wrong'}
+    return `<button class="${cls}" onclick="gAnswer(${i})" ${ans!==undefined?'disabled':''}>${String.fromCharCode(65+i)}. ${o}</button>`;
+  }).join('');
+  let fbH=ans!==undefined?`<div class="feedback ${ans===q.ans?'good':'bad'} show">${ans===q.ans?q.good:q.bad}</div>`:'';
+  document.getElementById('g-cardarea').innerHTML=`<div class="scene-card"><span class="scene-emoji-big">${card.emoji}</span><div class="creature-name-big">${card.name}</div><div class="danger-badge-big">${card.danger}</div>${secsH}${escharH}<div class="quiz-wrap"><div class="quiz-q">🎯 QUIZ: ${q.q}</div><div class="opts">${optsH}</div>${fbH}</div></div>`;
+}
+function gAnswer(idx){
+  if(gAnswered[gCurCard]!==undefined)return;
+  gAnswered[gCurCard]=idx;
+  const correct=idx===gCards[gCurCard].quiz.ans;
+  if(correct){gScore+=10;sfx('correct')}else{gLives=Math.max(0,gLives-1);sfx('wrong')}
+  renderGCard();
+  document.getElementById('g-next').disabled=false;
+  document.getElementById('g-next').textContent=gCurCard===gCards.length-1?'Finish 🏁':'Next →';
+}
+function gNavigate(dir){
+  sfx('click');
+  if(dir===1&&gCurCard===gCards.length-1){showGResult();return}
+  gCurCard=Math.max(0,Math.min(gCards.length-1,gCurCard+dir));
+  renderGCard();
+}
+function showGResult(){
+  sfx('win');
+  document.getElementById('g-screen').style.display='none';
+  const rs=document.getElementById('g-result');rs.style.display='block';
+  const max=gCards.length*10,pct=gScore/max*100;
+  let grade,gc,emoji,msg;
+  if(pct>=90){grade='⭐ EXPERT MEDIC';gc='grade-a';emoji='🏆';msg='Outstanding! You\'ve mastered these threats. Your knowledge could save real lives in rural communities.'}
+  else if(pct>=70){grade='✅ FIELD READY';gc='grade-b';emoji='🎖️';msg='Great work! You have solid knowledge. Review the chapters you missed and you\'ll be fully prepared.'}
+  else if(pct>=50){grade='⚠️ LEARNING';gc='grade-c';emoji='📚';msg='Good start. Some dangerous gaps remain — particularly around Scrub Typhus and snake bite first aid. Please replay and study those chapters.'}
+  else{grade='🔴 NEEDS STUDY';gc='grade-d';emoji='⚠️';msg='Important gaps in knowledge. In real emergencies, these gaps cost lives. Please replay and review each chapter carefully.'}
+  document.getElementById('g-emoji').textContent=emoji;
+  document.getElementById('g-finalscore').textContent=gScore+'/'+max;
+  document.getElementById('g-grade').textContent=grade;
+  document.getElementById('g-grade').className='score-grade '+gc;
+  document.getElementById('g-rtitle').textContent=pct>=70?'Mission Accomplished!':'Mission Needs Review';
+  document.getElementById('g-rmsg').textContent=msg;
+}
+function restartGame(){sfx('start');gCurCard=0;gScore=0;gLives=3;gAnswered={};document.getElementById('g-result').style.display='none';document.getElementById('g-screen').style.display='block';renderGCard()}
+
+// ════════ STANDALONE QUIZ ════════
+const sqQuestions=[
+  {q:"You find a cobra in your field. It bites your hand but there's no pain. What do you do?",opts:["Wait at home and observe","Wash with water and sleep it off","Go to hospital immediately — ASV needed","Apply herb paste and bandage"],ans:2,fb:"Cobra venom (neurotoxin) may cause NO pain initially. Paralysis can begin within hours. Hospital immediately."},
+  {q:"A dog bites you. It appeared healthy. What is the most critical FIRST step?",opts:["Apply turmeric and watch for 3 days","Wash wound with soap & water for 15 mins, then get rabies vaccine","Just clean the wound; vaccines are optional","Tie a tight bandage above the wound"],ans:1,fb:"Rabies vaccine must start within 24 hours. Washing with soap for 15 minutes destroys the virus on the wound surface."},
+  {q:"A sea snake is caught in your fishing net. What is the SAFEST action?",opts:["Grab it by the tail and throw it back","Cut the net near the snake to free it without touching","Hold it firmly behind the head","It is harmless — no action needed"],ans:1,fb:"Sea snakes are highly venomous. Cut the net section if needed. Never grab with bare hands."},
+  {q:"A jellyfish stings your leg. What should you rinse with FIRST?",opts:["Fresh water from a bottle","Your own urine","Seawater","Alcohol"],ans:2,fb:"Fresh water triggers unfired stinging cells to fire more venom. Always rinse with seawater first. Vinegar also works."},
+  {q:"After a forest hike you develop fever, headache, and notice a dark scab in your armpit. This most likely suggests:",opts:["Normal insect bite reaction","Malaria — take anti-malarial pills","Possible Scrub Typhus — see a doctor urgently","Sunburn reaction"],ans:2,fb:"The black eschar (dark scab) is the key sign of Scrub Typhus. It needs urgent antibiotic treatment (Doxycycline). Delay can affect brain and lungs."},
+  {q:"Which antibiotic does NOT work against Scrub Typhus (Orientia tsutsugamushi)?",opts:["Doxycycline","Azithromycin","Amoxicillin (Penicillin)","Chloramphenicol"],ans:2,fb:"Penicillin-type antibiotics (Amoxicillin, Cephalosporins) do NOT work against Orientia tsutsugamushi. Use Doxycycline (first-line) or Azithromycin (pregnancy/children)."},
+  {q:"A boy has anaphylaxis from bee stings — hives, throat swelling, BP dropping. What is the FIRST emergency treatment?",opts:["Oral antihistamine","Ice pack only","Epinephrine (adrenaline) injection","Tourniquet above the sting"],ans:2,fb:"Anaphylaxis requires IMMEDIATE Epinephrine (adrenaline) IM injection. This is the only first-line life-saving drug. Antihistamines are too slow for life-threatening anaphylaxis."},
+  {q:"You wake up in your room and find a bat had been inside overnight. You feel fine. What should you do?",opts:["Nothing — you feel fine","Check for bites, wash any marks, get rabies vaccine advice immediately","Open window and let it out if it happens again","Catch the bat and examine it"],ans:1,fb:"Bat bites can be so tiny they are invisible. Rabies from bats is fatal. Even potential exposure (sleeping in a room with a bat) = consult a doctor about vaccination immediately."},
+  {q:"In snakebite first aid, which of these is CORRECT?",opts:["Cut the bite wound and suck out venom","Apply a tight tourniquet above the bite","Immobilize the bitten limb and rush to hospital","Apply electric shock to the wound"],ans:2,fb:"Immobilizing the limb (like a splint) slows venom spread. NEVER cut, suck, tourniquet, or use electric shock. Anti-Snake Venom (ASV) at a hospital is the only cure."},
+  {q:"Scrub Typhus can be identified by a characteristic sign. What is it called?",opts:["Petechiae","Eschar","Vesicle","Chancre"],ans:1,fb:"The ESCHAR is the hallmark of Scrub Typhus — a painless, black, necrotic crust with a red halo at the mite bite site. It looks like a cigarette burn and is found in hidden areas like armpits, groin, behind ears."},
+];
+let sqAnswers={},sqScore=0;
+function renderSQ(){
+  const wrap=document.getElementById('sq-wrap');
+  let h='';
+  sqQuestions.forEach((q,qi)=>{
+    const ans=sqAnswers[qi];
+    h+=`<div class="quiz-block"><div class="quiz-num">Question ${qi+1} of ${sqQuestions.length}</div><div class="quiz-question">${q.q}</div><div class="quiz-options">`;
+    q.opts.forEach((o,oi)=>{
+      let cls='quiz-opt';
+      if(ans!==undefined){if(oi===q.ans)cls+=' correct';else if(oi===ans&&ans!==q.ans)cls+=' wrong'}
+      h+=`<button class="${cls}" onclick="sqAnswer(${qi},${oi})" ${ans!==undefined?'disabled':''}>${o}</button>`;
+    });
+    const fbc=ans!==undefined?(ans===q.ans?'ok':'bad'):'';
+    h+=`</div><div class="quiz-feedback${ans!==undefined?' show '+fbc:''}">${ans!==undefined?((ans===q.ans?'✅ Correct! ':'❌ Wrong. ')+q.fb):''}</div></div>`;
+  });
+  const answered=Object.keys(sqAnswers).length;
+  h+=`<div class="quiz-score-bar"><span class="qs-num" id="sq-scorenum">${sqScore} / ${sqQuestions.length}</span>Score — ${answered} of ${sqQuestions.length} answered</div>`;
+  wrap.innerHTML=h;
+}
+function sqAnswer(qi,oi){
+  if(sqAnswers[qi]!==undefined)return;
+  sqAnswers[qi]=oi;
+  const correct=oi===sqQuestions[qi].ans;
+  if(correct)sqScore++;
+  sfx(correct?'correct':'wrong');
+  renderSQ();
+}
+renderSQ();
+</script>
+<script src="security.js"></script>
+
+<footer class="footer">
+<div style="margin-bottom:18px;">
+<a href="about.html">About</a> |
+<a href="privacy.html">Privacy Policy</a> |
+<a href="terms.html">Terms &amp; Conditions</a> |
+<a href="contact.html">Contact</a> |
+<a href="disclaimer.html">Disclaimer</a>
+</div>
+<div class="footer-name">MYSKILLGAME</div>
+<div class="footer-copy">© 2026 MySkillGame • Developed by Surajit Roy</div>
+</footer>
+</body>
+</html>

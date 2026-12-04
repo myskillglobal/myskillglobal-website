@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Surajit Roy" name="author"/>
+<meta content="© Surajit Roy" name="copyright"/>
+<meta content="index,follow" name="robots"/>
+<title>Insect Guardians of Nature — MySkillGame</title>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-EC8BPWZDWC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EC8BPWZDWC');
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&amp;family=Nunito:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --forest:    #0D2818;
+    --canopy:    #1A5C2E;
+    --leaf:      #2E8B4A;
+    --moss:      #4CAF70;
+    --amber:     #E8A020;
+    --amber-lt:  #F5C055;
+    --parch:     #F4EDD8;
+    --parch-dk:  #EBE0C4;
+    --sky:       #7EC8C8;
+    --warn-red:  #C0392B;
+    --warn-bg:   #3D0A0A;
+    --text-dk:   #1C2E1C;
+    --text-mid:  #3D5A3D;
+    --text-lt:   rgba(244,237,216,0.7);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--forest);
+    color: var(--parch);
+    overflow-x: hidden;
+    line-height: 1.7;user-select:none;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    background: rgba(13,40,24,0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(232,160,32,0.2);
+    padding: 0 5vw;
+    height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-brand {
+    font-family: 'Lora', serif;
+    font-size: 1rem; font-weight: 700;
+    color: var(--amber);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+  }
+  .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+  .nav-links a {
+    color: rgba(244,237,216,0.65);
+    text-decoration: none;
+    font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--amber); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 5vw 60px;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 20% 60%, rgba(46,139,74,0.25) 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 30%, rgba(126,200,200,0.08) 0%, transparent 45%),
+                linear-gradient(160deg, #071810 0%, var(--forest) 100%);
+  }
+
+  .float-insect {
+    position: absolute;
+    font-size: clamp(1.5rem, 3vw, 2.8rem);
+    opacity: 0.18;
+    animation: floatDrift linear infinite;
+    pointer-events: none;
+  }
+  @keyframes floatDrift {
+    0%   { transform: translate(0,0) rotate(0deg); }
+    25%  { transform: translate(15px,-20px) rotate(8deg); }
+    50%  { transform: translate(-10px,-35px) rotate(-5deg); }
+    75%  { transform: translate(20px,-15px) rotate(12deg); }
+    100% { transform: translate(0,0) rotate(0deg); }
+  }
+
+  .hero-eyebrow {
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--moss);
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 {
+    font-family: 'Lora', serif;
+    font-size: clamp(2.6rem, 6vw, 5.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    max-width: 800px;
+    margin-bottom: 1.4rem;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--amber);
+  }
+  .hero-sub {
+    font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+    color: var(--text-lt);
+    max-width: 520px;
+    font-weight: 400;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+  .hero-stats {
+    display: flex; gap: 2rem; flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+  .h-stat {
+    background: rgba(46,139,74,0.15);
+    border: 1px solid rgba(46,139,74,0.3);
+    border-radius: 10px;
+    padding: 0.9rem 1.4rem;
+    text-align: center;
+    min-width: 110px;
+  }
+  .h-stat-num {
+    font-family: 'Lora', serif;
+    font-size: 1.8rem; font-weight: 700;
+    color: var(--amber);
+    display: block; line-height: 1;
+  }
+  .h-stat-label {
+    font-size: 0.68rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--text-lt);
+    margin-top: 0.3rem;
+  }
+  .scroll-cue {
+    display: flex; align-items: center; gap: 0.6rem;
+    color: rgba(244,237,216,0.3);
+    font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.15em; text-transform: uppercase;
+  }
+  .scroll-cue::before {
+    content: ''; display: block;
+    width: 28px; height: 1px;
+    background: rgba(244,237,216,0.3);
+  }
+
+  /* ── SHARED ── */
+  section { padding: 88px 5vw; }
+  .s-label {
+    font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--moss);
+    margin-bottom: 0.8rem;
+  }
+  .s-title {
+    font-family: 'Lora', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700; line-height: 1.2;
+    margin-bottom: 1.2rem;
+  }
+  .s-intro {
+    font-size: 1rem;
+    color: var(--text-lt);
+    max-width: 600px;
+    font-weight: 400; line-height: 1.85;
+    margin-bottom: 3rem;
+  }
+
+  /* ── INSECT CARDS ── */
+  .insects-section { background: var(--parch); color: var(--text-dk); }
+  .insects-section .s-title { color: var(--text-dk); }
+  .insects-section .s-intro { color: var(--text-mid); }
+  .insects-section .s-label { color: var(--canopy); }
+
+  .insects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.4rem;
+  }
+  .insect-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(13,40,24,0.08);
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+  }
+  .insect-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 36px rgba(13,40,24,0.15);
+  }
+  .card-top {
+    background: linear-gradient(135deg, var(--canopy) 0%, var(--leaf) 100%);
+    padding: 2rem 1.5rem 1.5rem;
+    text-align: center;
+    position: relative;
+  }
+  .card-emoji { font-size: 3.8rem; display: block; margin-bottom: 0.5rem; }
+  .card-name {
+    font-family: 'Lora', serif;
+    font-size: 1.3rem; font-weight: 700;
+    color: white;
+  }
+  .card-sciname {
+    font-size: 0.75rem; font-weight: 400;
+    color: rgba(255,255,255,0.6);
+    font-style: italic;
+    margin-top: 0.2rem;
+  }
+  .card-body { padding: 1.4rem 1.5rem; }
+  .card-role-tag {
+    display: inline-block;
+    background: rgba(46,139,74,0.1);
+    color: var(--canopy);
+    font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.25rem 0.7rem; border-radius: 20px;
+    margin-bottom: 0.9rem;
+  }
+  .card-body p {
+    font-size: 0.88rem; color: #3D5A3D;
+    line-height: 1.75; margin-bottom: 1rem;
+  }
+  .fun-fact {
+    background: rgba(232,160,32,0.1);
+    border-left: 3px solid var(--amber);
+    padding: 0.7rem 0.9rem;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.8rem; color: #5A4010;
+    line-height: 1.6;
+  }
+  .fun-fact strong { color: #8B6014; }
+
+  /* ── SPARROW STORY ── */
+  .sparrow-section {
+    background: var(--warn-bg);
+    position: relative; overflow: hidden;
+  }
+  .sparrow-section::before {
+    content: '🐦';
+    position: absolute; right: -30px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 22rem;
+    opacity: 0.04;
+    pointer-events: none;
+  }
+  .sparrow-section .s-label { color: #FF8080; }
+  .sparrow-section .s-title { color: #FFCDD2; }
+  .sparrow-section .s-intro { color: rgba(255,205,210,0.7); max-width: 650px; }
+
+  .story-timeline {
+    display: flex; flex-direction: column; gap: 0;
+    max-width: 720px; position: relative;
+  }
+  .story-timeline::before {
+    content: '';
+    position: absolute; left: 20px; top: 20px; bottom: 20px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--warn-red), rgba(192,57,43,0.15));
+  }
+  .story-step {
+    display: flex; gap: 1.8rem;
+    padding: 1.4rem 0;
+    opacity: 0; transform: translateX(-20px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+  .story-step.visible { opacity: 1; transform: translateX(0); }
+  .step-marker {
+    width: 42px; height: 42px; flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--warn-bg);
+    border: 2px solid var(--warn-red);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; position: relative; z-index: 1;
+  }
+  .step-content h4 {
+    font-family: 'Lora', serif;
+    font-size: 1.1rem; font-weight: 600;
+    color: #FFCDD2;
+    margin-bottom: 0.4rem;
+  }
+  .step-content p {
+    font-size: 0.9rem; color: rgba(255,205,210,0.65);
+    line-height: 1.75;
+  }
+  .step-year {
+    font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--warn-red);
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+  }
+
+  .web-container {
+    margin-top: 3rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(192,57,43,0.25);
+    border-radius: 16px;
+    padding: 2rem;
+    max-width: 680px;
+  }
+  .web-title {
+    font-family: 'Lora', serif;
+    font-size: 1rem; font-weight: 600;
+    color: #FFCDD2;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+  .web-chain {
+    display: flex; align-items: center;
+    justify-content: center; flex-wrap: wrap;
+    gap: 0; row-gap: 1rem;
+  }
+  .web-node {
+    text-align: center; padding: 0.6rem 0.8rem;
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px; min-width: 88px;
+  }
+  .web-node-emoji { font-size: 2rem; display: block; }
+  .web-node-label {
+    font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    color: rgba(255,205,210,0.55);
+    margin-top: 0.3rem;
+  }
+  .web-arrow {
+    font-size: 1.3rem;
+    color: rgba(192,57,43,0.6);
+    padding: 0 0.3rem;
+  }
+  .web-arrow.broken {
+    color: var(--warn-red);
+    font-size: 1.6rem;
+  }
+  .web-broken-label {
+    font-size: 0.72rem; font-weight: 700;
+    color: var(--warn-red);
+    text-align: center; margin-top: 1.2rem;
+    padding: 0.6rem;
+    background: rgba(192,57,43,0.1);
+    border-radius: 8px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── THREATS ── */
+  .threats-section { background: var(--forest); }
+  .threats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .threat-card {
+    background: rgba(26,92,46,0.15);
+    border: 1px solid rgba(46,139,74,0.15);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: border-color 0.25s, background 0.25s;
+  }
+  .threat-card:hover {
+    border-color: rgba(232,160,32,0.3);
+    background: rgba(26,92,46,0.25);
+  }
+  .threat-icon { font-size: 2rem; margin-bottom: 0.8rem; display: block; }
+  .threat-card h4 {
+    font-family: 'Lora', serif;
+    font-size: 1rem; font-weight: 600;
+    color: var(--amber-lt);
+    margin-bottom: 0.5rem;
+  }
+  .threat-card p {
+    font-size: 0.85rem; color: var(--text-lt); line-height: 1.7;
+  }
+
+  /* ── ECOLOGY LESSONS ── */
+  .ecology-section {
+    background: linear-gradient(160deg, #0A1F14 0%, #0D2818 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .ecology-section::after {
+    content: '🌍';
+    position: absolute; right: -20px; top: 40%;
+    font-size: 20rem; opacity: 0.04;
+    pointer-events: none;
+  }
+  .ecology-section .s-label { color: var(--sky); }
+  .ecology-section .s-title { color: var(--parch); }
+  .ecology-section .s-intro { color: var(--text-lt); max-width: 660px; }
+
+  .ecology-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.4rem;
+  }
+  .eco-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(126,200,200,0.15);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    cursor: default;
+  }
+  .eco-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(126,200,200,0.35);
+    box-shadow: 0 12px 36px rgba(0,0,0,0.3);
+  }
+  .eco-card-header {
+    padding: 1.6rem 1.6rem 1.2rem;
+    display: flex; align-items: flex-start; gap: 1rem;
+    border-bottom: 1px solid rgba(126,200,200,0.08);
+  }
+  .eco-icon-wrap {
+    width: 56px; height: 56px; flex-shrink: 0;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem;
+  }
+  .eco-card-meta { flex: 1; }
+  .eco-location {
+    font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--sky);
+    margin-bottom: 0.3rem;
+    opacity: 0.8;
+  }
+  .eco-card-title {
+    font-family: 'Lora', serif;
+    font-size: 1.05rem; font-weight: 700;
+    color: var(--parch);
+    line-height: 1.3;
+  }
+  .eco-card-body { padding: 1.2rem 1.6rem 1.6rem; }
+  .eco-removed {
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--warn-red);
+    margin-bottom: 0.7rem;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .eco-removed::before {
+    content: '✂';
+    font-size: 0.9rem;
+  }
+  .eco-card-body p {
+    font-size: 0.87rem;
+    color: rgba(244,237,216,0.65);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+  .eco-chain {
+    display: flex; align-items: center; gap: 0.4rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  .eco-node {
+    font-size: 0.72rem; font-weight: 600;
+    padding: 0.3rem 0.65rem;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.06);
+    color: rgba(244,237,216,0.75);
+    letter-spacing: 0.04em;
+  }
+  .eco-node.removed {
+    background: rgba(192,57,43,0.15);
+    color: rgba(255,150,130,0.8);
+    text-decoration: line-through;
+    text-decoration-color: rgba(192,57,43,0.6);
+  }
+  .eco-chain-arrow {
+    color: rgba(126,200,200,0.35);
+    font-size: 0.85rem;
+  }
+  .eco-outcome {
+    background: rgba(126,200,200,0.06);
+    border-left: 3px solid var(--sky);
+    padding: 0.75rem 0.9rem;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.8rem;
+    color: rgba(126,200,200,0.85);
+    line-height: 1.65;
+  }
+  .eco-outcome strong {
+    color: var(--sky);
+    font-weight: 700;
+  }
+  .eco-restored {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    margin-top: 0.85rem;
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--moss);
+    background: rgba(76,175,112,0.1);
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+  }
+  .eco-restored::before { content: '↩'; font-size: 0.9rem; }
+
+  /* Lesson box at section bottom */
+  .ecology-lesson-box {
+    max-width: 700px;
+    margin-top: 3.5rem;
+    background: rgba(126,200,200,0.06);
+    border: 1px solid rgba(126,200,200,0.2);
+    border-radius: 16px;
+    padding: 2rem 2.2rem;
+  }
+  .ecology-lesson-box .elb-title {
+    font-family: 'Lora', serif;
+    font-size: 1.05rem; font-weight: 600;
+    color: var(--sky);
+    margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .ecology-lesson-box p {
+    font-size: 0.9rem;
+    color: rgba(244,237,216,0.65);
+    line-height: 1.85;
+  }
+
+  /* ── GALLERY ── */
+  .gallery-section { background: var(--parch); color: var(--text-dk); }
+  .gallery-section .s-title { color: var(--text-dk); }
+  .gallery-section .s-intro { color: var(--text-mid); }
+  .gallery-section .s-label { color: var(--canopy); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  .gallery-item {
+    background: linear-gradient(135deg, var(--canopy) 0%, var(--leaf) 100%);
+    border-radius: 16px;
+    aspect-ratio: 1;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .gallery-item::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,0);
+    transition: background 0.3s;
+  }
+  .gallery-item:hover { transform: scale(1.04); box-shadow: 0 10px 30px rgba(13,40,24,0.3); }
+  .gallery-item:hover::before { background: rgba(0,0,0,0.15); }
+  .gallery-emoji { font-size: clamp(2.5rem, 7vw, 4.5rem); z-index: 1; }
+  .gallery-label {
+    font-size: 0.78rem; font-weight: 700;
+    color: rgba(255,255,255,0.85);
+    text-transform: uppercase; letter-spacing: 0.08em;
+    margin-top: 0.6rem; z-index: 1;
+  }
+
+  /* ── ACTIONS ── */
+  .actions-section { background: var(--canopy); }
+  .actions-section .s-label { color: var(--amber-lt); }
+  .actions-section .s-title { color: white; }
+  .actions-section .s-intro { color: rgba(255,255,255,0.75); }
+  .actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.2rem;
+  }
+  .action-card {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 14px;
+    padding: 1.6rem;
+    transition: background 0.25s;
+  }
+  .action-card:hover { background: rgba(255,255,255,0.18); }
+  .action-card .a-icon { font-size: 2rem; margin-bottom: 0.8rem; display: block; }
+  .action-card h4 {
+    font-family: 'Lora', serif;
+    font-size: 1rem; font-weight: 600;
+    color: var(--amber-lt);
+    margin-bottom: 0.5rem;
+  }
+  .action-card p {
+    font-size: 0.85rem; color: rgba(255,255,255,0.7); line-height: 1.7;
+  }
+
+  /* ── PLEDGE ── */
+  .pledge-section {
+    background: linear-gradient(160deg, #071810 0%, var(--forest) 100%);
+    text-align: center;
+    padding: 100px 5vw;
+  }
+  .pledge-section .s-title { max-width: 600px; margin: 0 auto 1.2rem; }
+  .pledge-section .s-intro { margin: 0 auto 2.5rem; text-align: center; }
+  .pledge-box {
+    max-width: 560px; margin: 0 auto;
+    background: rgba(46,139,74,0.1);
+    border: 1px solid rgba(46,139,74,0.3);
+    border-radius: 16px;
+    padding: 2.5rem;
+  }
+  .pledge-box p {
+    font-family: 'Lora', serif;
+    font-size: 1.05rem; line-height: 1.9;
+    color: rgba(244,237,216,0.85);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+  .pledge-signature {
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--moss);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #040F08;
+    padding: 2.2rem 5vw;
+    border-top: 1px solid rgba(232,160,32,0.1);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+    font-size: 0.8rem; color: rgba(244,237,216,0.3);
+  }
+  footer a { color: var(--amber); text-decoration: none; }
+
+  /* ── FADE IN ── */
+  .fade-up {
+    opacity: 0; transform: translateY(22px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .sparrow-section::before { display: none; }
+    .hero-stats { gap: 1rem; }
+    .ecology-section::after { display: none; }
+    .eco-card-header { flex-direction: column; gap: 0.7rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fade-up, .story-step { opacity: 1; transform: none; transition: none; }
+    .float-insect { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1034022057999423"></script><link href="https://myskillgame.netlify.app/11-7-26 website/tiny_creatures_enormous.html" rel="canonical"/></head>
+<body>
+<!-- NAV -->
+<nav>
+<a class="nav-brand" href="#">MySkillGame</a>
+<ul class="nav-links">
+<li><a href="#insects">Insects</a></li>
+<li><a href="#sparrow">Ecology Lesson</a></li>
+<li><a href="#lessons">More Lessons</a></li>
+<li><a href="#threats">Threats</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#actions">Act Now</a></li>
+</ul>
+</nav>
+<!-- HERO -->
+<section class="hero">
+<span class="float-insect" style="top:15%;left:70%;animation-duration:9s;animation-delay:0s;">🦋</span>
+<span class="float-insect" style="top:65%;left:82%;animation-duration:12s;animation-delay:2s;">🐝</span>
+<span class="float-insect" style="top:30%;left:88%;animation-duration:8s;animation-delay:4s;">🐞</span>
+<span class="float-insect" style="top:78%;left:60%;animation-duration:11s;animation-delay:1s;">🦗</span>
+<span class="float-insect" style="top:50%;left:75%;animation-duration:10s;animation-delay:3s;">🐛</span>
+<div class="hero-eyebrow">Ecology · Biodiversity · Nature Education</div>
+<h1>Tiny Creatures,<br/><em>Enormous Power</em></h1>
+<p class="hero-sub">Insects and small creatures run the world beneath our feet — pollinating our food, cleaning our soil, and holding nature in balance. Lose them, and everything unravels.</p>
+<div class="hero-stats">
+<div class="h-stat">
+<span class="h-stat-num">75%</span>
+<span class="h-stat-label">Food crops depend on pollinators</span>
+</div>
+<div class="h-stat">
+<span class="h-stat-num">40%</span>
+<span class="h-stat-label">Insect species are declining</span>
+</div>
+<div class="h-stat">
+<span class="h-stat-num">1M+</span>
+<span class="h-stat-label">Known insect species globally</span>
+</div>
+</div>
+<div class="scroll-cue">Discover why every small life matters</div>
+</section>
+<!-- INSECT CARDS -->
+<section class="insects-section" id="insects">
+<div class="fade-up">
+<div class="s-label">Meet the Guardians</div>
+<h2 class="s-title">Nature's Tiny Architects</h2>
+<p class="s-intro">Each of these creatures plays a role so essential that removing it can cascade into ecological collapse. They are not pests — they are partners.</p>
+</div>
+<div class="insects-grid fade-up">
+<div class="insect-card">
+<div class="card-top">
+<span class="card-emoji">🐝</span>
+<div class="card-name">Honey Bee</div>
+<div class="card-sciname">Apis mellifera</div>
+</div>
+<div class="card-body">
+<div class="card-role-tag">Master Pollinator</div>
+<p>Bees transfer pollen between flowers as they gather nectar, fertilising plants and enabling them to produce fruit and seeds. Without this service, most flowering crops simply fail to reproduce.</p>
+<div class="fun-fact"><strong>🌟 Fact:</strong> A single bee colony can pollinate up to 300 million flowers in a single day. One-third of every meal we eat exists because of bee pollination.</div>
+</div>
+</div>
+<div class="insect-card">
+<div class="card-top" style="background: linear-gradient(135deg, #6A2E8A 0%, #9B4FCC 100%);">
+<span class="card-emoji">🦋</span>
+<div class="card-name">Butterfly</div>
+<div class="card-sciname">Order Lepidoptera</div>
+</div>
+<div class="card-body">
+<div class="card-role-tag" style="background:rgba(106,46,138,0.1);color:#6A2E8A;">Indicator Species</div>
+<p>Butterflies pollinate wildflowers and serve as a sensitive "canary" for ecosystem health. When butterfly populations drop, it signals that pesticides, habitat loss, or climate change are damaging the wider environment.</p>
+<div class="fun-fact"><strong>🌟 Fact:</strong> Scientists monitor butterfly populations as an early warning system — they react faster to environmental changes than almost any other creature.</div>
+</div>
+</div>
+<div class="insect-card">
+<div class="card-top" style="background: linear-gradient(135deg, #B22222 0%, #E84040 100%);">
+<span class="card-emoji">🐞</span>
+<div class="card-name">Ladybird Beetle</div>
+<div class="card-sciname">Coccinellidae</div>
+</div>
+<div class="card-body">
+<div class="card-role-tag" style="background:rgba(178,34,34,0.1);color:#B22222;">Natural Pest Control</div>
+<p>A single ladybird can eat up to 5,000 aphids in its lifetime. Aphids destroy crops by draining sap from plants — ladybirds are the farmer's best natural ally, eliminating the need for chemical pesticides.</p>
+<div class="fun-fact"><strong>🌟 Fact:</strong> Farmers in organic agriculture deliberately introduce ladybirds into greenhouses to control pest populations without any chemicals at all.</div>
+</div>
+</div>
+<div class="insect-card">
+<div class="card-top" style="background: linear-gradient(135deg, #374151 0%, #6B7280 100%);">
+<span class="card-emoji">🕷️</span>
+<div class="card-name">Spider</div>
+<div class="card-sciname">Order Araneae</div>
+</div>
+<div class="card-body">
+<div class="card-role-tag" style="background:rgba(55,65,81,0.1);color:#374151;">Ecosystem Regulator</div>
+<p>Spiders are among nature's most efficient hunters of insects. They consume mosquitoes, flies, and other pests, keeping populations from exploding. Without spiders, disease-carrying insects would multiply rapidly.</p>
+<div class="fun-fact"><strong>🌟 Fact:</strong> Spiders collectively eat an estimated 400–800 million tonnes of insects every year — more than the total weight of all humans on Earth.</div>
+</div>
+</div>
+<div class="insect-card">
+<div class="card-top" style="background: linear-gradient(135deg, #7B5E3A 0%, #A0784E 100%);">
+<span class="card-emoji">🪱</span>
+<div class="card-name">Earthworm</div>
+<div class="card-sciname">Lumbricina</div>
+</div>
+<div class="card-body">
+<div class="card-role-tag" style="background:rgba(123,94,58,0.1);color:#7B5E3A;">Soil Engineer</div>
+<p>Earthworms tunnel through soil, aerating it and allowing water to penetrate deeply. They break down dead organic matter and convert it into rich nutrients that plants absorb. Charles Darwin called them the most important creatures in the world.</p>
+<div class="fun-fact"><strong>🌟 Fact:</strong> One hectare of healthy farmland can contain over 3 million earthworms, turning over and enriching tonnes of soil every year.</div>
+</div>
+</div>
+<div class="insect-card">
+<div class="card-top" style="background: linear-gradient(135deg, #065F6B 0%, #0E9EB0 100%);">
+<span class="card-emoji">🪰</span>
+<div class="card-name">Dragonfly</div>
+<div class="card-sciname">Order Odonata</div>
+</div>
+<div class="card-body">
+<div class="card-role-tag" style="background:rgba(6,95,107,0.1);color:#065F6B;">Wetland Guardian</div>
+<p>Dragonflies are expert aerial hunters, catching mosquitoes mid-flight with nearly 95% success rates. Their presence in lakes and rivers signals clean, healthy water. Disappearing dragonflies warn of wetland pollution.</p>
+<div class="fun-fact"><strong>🌟 Fact:</strong> Dragonflies have been flying for over 300 million years — long before dinosaurs existed. Their extraordinary hunting skill hasn't changed in all that time.</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SPARROW STORY -->
+<section class="sparrow-section" id="sparrow">
+<div class="fade-up">
+<div class="s-label">⚠️ A Lesson From History</div>
+<h2 class="s-title">When Nature's Balance Was Broken</h2>
+<p class="s-intro">In the late 1950s, a large-scale campaign to eliminate sparrows was launched in an effort to protect crops. The result became one of history's most famous lessons about ecological balance and the unintended consequences of disrupting food chains.</p>
+</div>
+<div class="story-timeline fade-up">
+<div class="story-step">
+<div class="step-marker">🐦</div>
+<div class="step-content">
+<div class="step-year">1958 — The Decision</div>
+<h4>The Campaign Begins</h4>
+<p>In 1958, a nationwide pest-control campaign sought to reduce animals believed to be damaging crops. Sparrows were included, leading to a dramatic decline in their population and unexpected effects on the ecosystem.</p>
+</div>
+</div>
+<div class="story-step">
+<div class="step-marker">📣</div>
+<div class="step-content">
+<div class="step-year">1958 — The Hunt</div>
+<h4>Hundreds of Millions Mobilised</h4>
+<p>Millions of citizens banged drums, crashed cymbals, and waved flags continuously to prevent sparrows from landing. Exhausted birds fell from the sky. Nests were destroyed, eggs smashed. Estimates suggest over one billion sparrows were killed.</p>
+</div>
+</div>
+<div class="story-step">
+<div class="step-marker">🐛</div>
+<div class="step-content">
+<div class="step-year">1959 — The Unintended Consequence</div>
+<h4>The Insects Explode</h4>
+<p>What planners had forgotten: sparrows don't only eat grain. They eat enormous quantities of crop-destroying insects — especially locusts and caterpillars. With their natural predator gone, insect populations exploded across farmland.</p>
+</div>
+</div>
+<div class="story-step">
+<div class="step-marker">🌾</div>
+<div class="step-content">
+<div class="step-year">1959–1961 — Famine</div>
+<h4>Harvests Collapse</h4>
+<p>Swarms of locusts and other crop pests devastated fields that the sparrows would have protected. Combined with other factors of the Great Leap Forward, this contributed to one of history's most severe famines. Scientists estimate 15–55 million people perished.</p>
+</div>
+</div>
+<div class="story-step">
+<div class="step-marker">📚</div>
+<div class="step-content">
+<div class="step-year">1960 — The Correction</div>
+<h4>Sparrows Removed from the "Pest" List</h4>
+<p>Scientists eventually recognized the vital role sparrows played in controlling insect populations. Restoration efforts followed, but the episode remains a powerful reminder that every species has a place in the web of life.</p>
+</div>
+</div>
+</div>
+<div class="web-container fade-up">
+<div class="web-title">🔗 The Food Chain the Campaign Broke</div>
+<div class="web-chain">
+<div class="web-node">
+<span class="web-node-emoji">🌾</span>
+<div class="web-node-label">Crops</div>
+</div>
+<div class="web-arrow">←</div>
+<div class="web-node">
+<span class="web-node-emoji">🐛</span>
+<div class="web-node-label">Insects</div>
+</div>
+<div class="web-arrow broken">✂️</div>
+<div class="web-node" style="opacity:0.4;">
+<span class="web-node-emoji">🐦</span>
+<div class="web-node-label">Sparrows</div>
+</div>
+<div class="web-arrow" style="opacity:0.3;">←</div>
+<div class="web-node" style="opacity:0.3;">
+<span class="web-node-emoji">🌿</span>
+<div class="web-node-label">Ecosystem</div>
+</div>
+</div>
+<div class="web-broken-label">When sparrows were removed, insects destroyed the crops the campaign was meant to protect.</div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════════════════
+     LESSONS FROM ECOLOGY — NEW SECTION
+     ══════════════════════════════════════════════════════ -->
+<section class="ecology-section" id="lessons">
+<div class="fade-up">
+<div class="s-label">Lessons from Ecology</div>
+<h2 class="s-title">Five Times Nature Fought Back</h2>
+<p class="s-intro">History repeats itself when we ignore nature's design. These five stories from around the world show what happens when a single species is removed — and what it takes to restore what was lost.</p>
+</div>
+<div class="ecology-cards fade-up">
+<!-- 1. Yellowstone Wolves -->
+<div class="eco-card">
+<div class="eco-card-header">
+<div class="eco-icon-wrap" style="background:rgba(108,99,255,0.12);">🐺</div>
+<div class="eco-card-meta">
+<div class="eco-location">Yellowstone, USA · 1920s–1995</div>
+<div class="eco-card-title">The Wolves That Rebuilt a River</div>
+</div>
+</div>
+<div class="eco-card-body">
+<div class="eco-removed">Wolves removed from Yellowstone</div>
+<p>Grey wolves were hunted to extinction in Yellowstone National Park by the 1920s. Without wolves, deer and elk grazed freely and multiplied without limit — stripping riverbanks of vegetation, causing soil erosion, and collapsing habitats for birds, beavers, and fish.</p>
+<div class="eco-chain">
+<span class="eco-node removed">🐺 Wolves</span>
+<span class="eco-chain-arrow">→</span>
+<span class="eco-node">🦌 Deer overpopulate</span>
+<span class="eco-chain-arrow">→</span>
+<span class="eco-node">🌿 Riverbanks stripped</span>
+<span class="eco-chain-arrow">→</span>
+<span class="eco-node">🏞️ Rivers change course</span>
+</div>
+<div class="eco-outcome">
+<strong>Recovery:</strong> When wolves were reintroduced in 1995, deer began avoiding riverbanks. Vegetation regrew, beavers returned, rivers stabilised — the entire ecosystem healed. Scientists call this a "trophic cascade."
+        </div>
+<span class="eco-restored">Wolves reintroduced · 1995</span>
+</div>
+</div>
+<!-- 2. Sharks -->
+<div class="eco-card">
+<div class="eco-card-header">
+<div class="eco-icon-wrap" style="background:rgba(14,158,176,0.12);">🦈</div>
+<div class="eco-card-meta">
+<div class="eco-location">Global Oceans · Ongoing</div>
+<div class="eco-card-title">Shark Decline and Ocean Imbalance</div>
+</div>
+</div>
+<div class="eco-card-body">
+<div class="eco-removed">Sharks overhunted worldwide</div>
+<p>Decades of overfishing and shark finning have dramatically reduced shark populations in many ocean regions. Sharks are apex predators — they regulate the populations of every creature below them in the food chain. Remove them, and the entire ocean food web destabilises.</p>
+<div class="eco-chain">
+<span class="eco-node removed">🦈 Sharks</span>
+<span class="eco-chain-arrow">→</span>
+<span class="eco-node">🐟 Mid-level fish explode</span>
+<span class="eco-chain-arrow">→</span>
+<span class="eco-node">🦑 Small prey vanish</span>
+<span class="eco-chain-arrow">→</span>
+<span class="eco-node">🎣 Fisheries collapse</span>
+</div>
+<div class="eco-outcome">
+<strong>Lesson:</strong> Where shark populations collapsed off the east coast of North America, ray populations multiplied and wiped out scallop fisheries that local communities had depended on for generations.
+        </div>
+</div>
+</div>
+<!-- 3. Sea Otters -->
+<div class="eco-card">
+<div class="eco-card-header">
+<div class="eco-icon-wrap" style="background:rgba(232,160,32,0.12);">🦦</div>
+<div class="eco-card-meta">
+<div class="eco-location">North Pacific Ocean · 1700s–present</div>
+<div class="eco-card-title">Sea Otters and the Kelp Forest</div>
+</div>
+</div>
+<div class="eco-card-body">
+<div class="eco-removed">Sea otters hunted for fur trade</div>
+<p>The 18th-century fur trade nearly wiped out sea otters across the North Pacific. Sea otters eat sea urchins. Without otters to control them, sea urchin populations exploded and consumed entire kelp forests — the underwater jungles that hundreds of species call home.</p>
+<div class="eco-chain">
+<span class="eco-node removed">🦦 Sea Otters</span>
+<span class="eco-chain-arrow">→</span>
+<span class="eco-node">🌊 Urchins multiply</span>
+<span class="eco-chain-arrow">→</span>
+<span class="eco-node">🌿 Kelp forests destroyed</span>
+<span class="eco-chain-arrow">→</span>
+<span class="eco-node">🐠 Marine life homeless</span>
+</div>
+<div class="eco-outcome">
+<strong>Recovery:</strong> Where sea otter populations have been protected and restored, kelp forests have regrown dramatically — bringing back fish, seabirds, and entire marine communities.
+        </div>
+<span class="eco-restored">Protected under law since 1911</span>
+</div>
+</div>
+<!-- 4. Frogs -->
+<div class="eco-card">
+<div class="eco-card-header">
+<div class="eco-icon-wrap" style="background:rgba(46,139,74,0.15);">🐸</div>
+<div class="eco-card-meta">
+<div class="eco-location">Worldwide · Ongoing Crisis</div>
+<div class="eco-card-title">Frog Decline and the Mosquito Surge</div>
+</div>
+</div>
+<div class="eco-card-body">
+<div class="eco-removed">Frogs declining due to pollution &amp; disease</div>
+<p>Frogs are vanishing faster than almost any other group of animals — threatened by habitat loss, water pollution, pesticides, and a deadly fungal disease. Their disappearance removes a critical check on mosquito populations and disrupts the food supply for birds, fish, and snakes.</p>
+<div class="eco-chain">
+<span class="eco-node removed">🐸 Frogs</span>
+<span class="eco-chain-arrow">→</span>
+<span class="eco-node">🦟 Mosquitoes surge</span>
+<span class="eco-chain-arrow">→</span>
+<span class="eco-node">🤒 Disease spreads</span>
+<span class="eco-chain-arrow">→</span>
+<span class="eco-node">🐍 Predators go hungry</span>
+</div>
+<div class="eco-outcome">
+<strong>Impact today:</strong> In regions where frog populations have collapsed, mosquito-borne diseases like malaria and dengue have increased. Frogs are one of nature's most effective and free mosquito-control systems.
+        </div>
+</div>
+</div>
+<!-- 5. DDT and Birds -->
+<div class="eco-card">
+<div class="eco-card-header">
+<div class="eco-icon-wrap" style="background:rgba(192,57,43,0.12);">🦅</div>
+<div class="eco-card-meta">
+<div class="eco-location">USA &amp; Europe · 1940s–1970s</div>
+<div class="eco-card-title">DDT Pesticide and the Silent Skies</div>
+</div>
+</div>
+<div class="eco-card-body">
+<div class="eco-removed">DDT pesticide widely used from 1940s</div>
+<p>DDT was celebrated as a miracle pesticide when introduced in the 1940s. But it accumulated through food chains — insects absorbed it, fish ate insects, birds ate fish. In birds of prey like eagles and peregrine falcons, DDT caused eggshells to become so thin they cracked under the weight of the parent bird.</p>
+<div class="eco-chain">
+<span class="eco-node">🧪 DDT in soil</span>
+<span class="eco-chain-arrow">→</span>
+<span class="eco-node">🐛 Insects absorb it</span>
+<span class="eco-chain-arrow">→</span>
+<span class="eco-node">🐟 Fish concentrate it</span>
+<span class="eco-chain-arrow">→</span>
+<span class="eco-node removed">🦅 Eagles crash</span>
+</div>
+<div class="eco-outcome">
+<strong>Recovery:</strong> After Rachel Carson's landmark book <em>Silent Spring</em> (1962) exposed the damage, DDT was banned in the USA in 1972. Bald eagle populations, once near extinction, rebounded dramatically. The bald eagle was removed from the endangered species list in 2007.
+        </div>
+<span class="eco-restored">DDT banned · USA 1972</span>
+</div>
+</div>
+</div>
+<!-- Shared Lesson Box -->
+<div class="ecology-lesson-box fade-up">
+<div class="elb-title">💡 The Common Lesson</div>
+<p>In every case, humans believed they could remove one part of nature without consequence — and in every case, the consequences were severe, costly, and often irreversible. Nature is not a collection of separate parts. It is a web where every thread supports every other. When we protect even the smallest or most "inconvenient" creature, we are protecting ourselves.</p>
+</div>
+</section>
+<!-- THREATS -->
+<section class="threats-section" id="threats">
+<div class="fade-up">
+<div class="s-label">The Crisis Today</div>
+<h2 class="s-title">Why Are Insects Disappearing?</h2>
+<p class="s-intro">A 2019 global review found that 40% of insect species are in decline and a third are endangered. Unlike the sparrow campaign, today's crisis has no single decision to reverse — it is the accumulated result of how we farm, build, and live.</p>
+</div>
+<div class="threats-grid fade-up">
+<div class="threat-card">
+<span class="threat-icon">🧪</span>
+<h4>Pesticide Overuse</h4>
+<p>Chemical pesticides kill target pests but also wipe out beneficial insects — bees, predatory beetles, and soil microorganisms that farmers depend on.</p>
+</div>
+<div class="threat-card">
+<span class="threat-icon">🌲</span>
+<h4>Deforestation</h4>
+<p>Forests are home to millions of insect species. When trees are cleared for agriculture or development, entire insect communities lose their habitat permanently.</p>
+</div>
+<div class="threat-card">
+<span class="threat-icon">🌡️</span>
+<h4>Climate Change</h4>
+<p>Rising temperatures disrupt the timing of insect life cycles, push species out of their natural ranges, and cause catastrophic failures in plant-pollinator relationships built over millions of years.</p>
+</div>
+<div class="threat-card">
+<span class="threat-icon">💧</span>
+<h4>Water Pollution</h4>
+<p>Agricultural runoff, industrial waste, and sewage contaminate rivers and wetlands where dragonflies, mayflies, and aquatic insects breed and develop.</p>
+</div>
+<div class="threat-card">
+<span class="threat-icon">🏙️</span>
+<h4>Urbanisation</h4>
+<p>Cities replace meadows and woodlands with concrete and tarmac. Artificial light at night disorients insects, disrupting navigation, reproduction, and feeding patterns.</p>
+</div>
+<div class="threat-card">
+<span class="threat-icon">🌾</span>
+<h4>Monoculture Farming</h4>
+<p>Large-scale single-crop agriculture eliminates the variety of plants that insects need for food and shelter, reducing biodiversity across entire landscapes.</p>
+</div>
+</div>
+</section>
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+<div class="fade-up">
+<div class="s-label">Insect Gallery</div>
+<h2 class="s-title">Nature's Remarkable Six</h2>
+<p class="s-intro">Six small creatures. Six irreplaceable roles. Together they hold the web of life together.</p>
+</div>
+<div class="gallery-grid fade-up">
+<div class="gallery-item">
+<span class="gallery-emoji">🦋</span>
+<span class="gallery-label">Butterfly</span>
+</div>
+<div class="gallery-item" style="background: linear-gradient(135deg, #D4A017 0%, #F0C040 100%);">
+<span class="gallery-emoji">🐝</span>
+<span class="gallery-label">Honey Bee</span>
+</div>
+<div class="gallery-item" style="background: linear-gradient(135deg, #B22222 0%, #CC4444 100%);">
+<span class="gallery-emoji">🐞</span>
+<span class="gallery-label">Ladybird</span>
+</div>
+<div class="gallery-item" style="background: linear-gradient(135deg, #7B5E3A 0%, #A07850 100%);">
+<span class="gallery-emoji">🪱</span>
+<span class="gallery-label">Earthworm</span>
+</div>
+<div class="gallery-item" style="background: linear-gradient(135deg, #374151 0%, #4B5563 100%);">
+<span class="gallery-emoji">🕷️</span>
+<span class="gallery-label">Spider</span>
+</div>
+<div class="gallery-item" style="background: linear-gradient(135deg, #065F6B 0%, #0E9EB0 100%);">
+<span class="gallery-emoji">🪰</span>
+<span class="gallery-label">Dragonfly</span>
+</div>
+</div>
+</section>
+<!-- ACTIONS -->
+<section class="actions-section" id="actions">
+<div class="fade-up">
+<div class="s-label">What You Can Do</div>
+<h2 class="s-title">Protect the Guardians</h2>
+<p class="s-intro">Every person — student, farmer, parent, teacher — can act. Small decisions multiplied by millions of people create real change.</p>
+</div>
+<div class="actions-grid fade-up">
+<div class="action-card">
+<span class="a-icon">🌸</span>
+<h4>Plant Native Flowers</h4>
+<p>Even a pot on a windowsill helps. Native flowering plants provide food and shelter for bees, butterflies, and other beneficial insects year-round.</p>
+</div>
+<div class="action-card">
+<span class="a-icon">🚫</span>
+<h4>Reduce Pesticide Use</h4>
+<p>Choose organic methods first — neem oil, companion planting, and biological controls. Use chemical pesticides only as a last resort, and never during flowering season.</p>
+</div>
+<div class="action-card">
+<span class="a-icon">💧</span>
+<h4>Protect Wetlands</h4>
+<p>Support local wetland conservation. Avoid dumping waste near water bodies. Healthy ponds and streams are nurseries for dragonflies, beetles, and hundreds of other aquatic species.</p>
+</div>
+<div class="action-card">
+<span class="a-icon">🌱</span>
+<h4>Promote Organic Farming</h4>
+<p>Support and buy from organic farmers when possible. Organic agriculture maintains healthy insect populations that provide free pollination and pest control services to all crops.</p>
+</div>
+<div class="action-card">
+<span class="a-icon">📚</span>
+<h4>Educate Children</h4>
+<p>Teach children that spiders, worms, and beetles are allies — not enemies. Early respect for small creatures builds the ecological awareness the next generation needs.</p>
+</div>
+<div class="action-card">
+<span class="a-icon">🌳</span>
+<h4>Plant Trees</h4>
+<p>Trees provide habitat for thousands of insect species. Community tree-planting along roadsides, school grounds, and farmland edges restores critical corridors for wildlife.</p>
+</div>
+</div>
+</section>
+<!-- PLEDGE -->
+<section class="pledge-section" id="pledge">
+<div class="fade-up">
+<div class="s-label" style="text-align:center;">Nature's Promise</div>
+<h2 class="s-title">A Pledge to the Small Lives</h2>
+<p class="s-intro">The lessons of history remind us that every species plays a role in nature. When ecological balance is disrupted, the consequences can reach far beyond what we expect.</p>
+<div class="pledge-box">
+<p>"I understand that every creature in nature has a role. I will not harm insects, birds, or small animals carelessly. I will protect the soil, the water, and the flowers they depend on — because in protecting them, I protect myself, my food, and my future."</p>
+<div class="pledge-signature">— A MySkillGame Nature Pledge 🌿</div>
+</div>
+</div>
+</section>
+<!-- FOOTER -->
+<footer>
+<div>
+<strong style="color:rgba(244,237,216,0.6);">MySkillGame</strong> — Free Educational Platform  | 
+    Developed by Surajit Roy &amp; Sampurna Roy
+  </div>
+<div>@ 2026 MySkillGame • Educational Games &amp; Awareness Projects</div>
+</footer>
+<script>
+  // Intersection observer — fade up
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+
+  // Story steps staggered
+  const storyObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const steps = e.target.querySelectorAll('.story-step');
+        steps.forEach((step, i) => {
+          setTimeout(() => step.classList.add('visible'), i * 180);
+        });
+        storyObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  const tl = document.querySelector('.story-timeline');
+  if (tl) storyObs.observe(tl);
+
+  // Android back button
+  history.pushState({ page: 'main' }, '', '');
+  window.addEventListener('popstate', (e) => {
+    if (e.state && e.state.page === 'main') {
+      history.pushState({ page: 'main' }, '', '');
+    }
+  });
+</script>
+<script src="security.js"></script>
+
+<footer class="footer">
+<div style="margin-bottom:18px;">
+<a href="about.html">About</a> |
+<a href="privacy.html">Privacy Policy</a> |
+<a href="terms.html">Terms &amp; Conditions</a> |
+<a href="contact.html">Contact</a> |
+<a href="disclaimer.html">Disclaimer</a>
+</div>
+<div class="footer-name">MYSKILLGAME</div>
+<div class="footer-copy">© 2026 MySkillGame • Developed by Surajit Roy</div>
+</footer>
+</body>
+</html>

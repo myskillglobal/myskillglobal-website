@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Surajit Roy" name="author"/>
+<meta content="© Surajit Roy" name="copyright"/>
+<meta content="index,follow" name="robots"/>
+<title>Light &amp; Memory — A History of Still Photography</title>
+<meta content="Practical parenting, communication and child development guidance from MySkillGame." name="description"/>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-EC8BPWZDWC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){
+    dataLayer.push(arguments);
+  }
+  gtag('js', new Date());
+  gtag('config', 'G-EC8BPWZDWC');
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&amp;family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&amp;family=Tenor+Sans&amp;display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --ink:        #141010;
+  --paper:      #f2ede5;
+  --warm-white: #faf7f2;
+  --rust:       #b84a1e;
+  --rust-light: #d4693a;
+  --silver:     #8a8078;
+  --pale:       #ddd6c8;
+  --charcoal:   #2a2420;
+  --gold:       #c9964a;
+  --sky:        #2d5a7b;
+  --sky-light:  #4a89b8;
+  --drone-dark: #0d1a26;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--warm-white);
+  color: var(--ink);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 19px;
+  line-height: 1.8;
+  cursor: crosshair;user-select:none;
+}
+
+/* ── CUSTOM CURSOR ── */
+.cursor-dot {
+  width: 6px; height: 6px;
+  background: var(--rust);
+  border-radius: 50%;
+  position: fixed; pointer-events: none; z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: transform 0.1s;
+}
+.cursor-ring {
+  width: 32px; height: 32px;
+  border: 1px solid rgba(184,74,30,0.4);
+  border-radius: 50%;
+  position: fixed; pointer-events: none; z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: transform 0.25s ease, width 0.25s, height 0.25s;
+}
+
+/* ── APERTURE LOADER ── */
+#loader {
+  position: fixed; inset: 0;
+  background: var(--ink);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 9000;
+  transition: opacity 0.9s ease 0.3s, visibility 0.9s ease 0.3s;
+}
+#loader.out { opacity: 0; visibility: hidden; }
+
+.aperture {
+  width: 80px; height: 80px;
+  position: relative;
+  animation: apertureSpin 1.2s linear infinite;
+}
+.aperture-blade {
+  position: absolute;
+  width: 50%; height: 50%;
+  top: 25%; left: 25%;
+  background: var(--paper);
+  transform-origin: 0% 100%;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.aperture-blade:nth-child(1) { transform: rotate(0deg) translateX(-50%); }
+.aperture-blade:nth-child(2) { transform: rotate(60deg) translateX(-50%); }
+.aperture-blade:nth-child(3) { transform: rotate(120deg) translateX(-50%); }
+.aperture-blade:nth-child(4) { transform: rotate(180deg) translateX(-50%); }
+.aperture-blade:nth-child(5) { transform: rotate(240deg) translateX(-50%); }
+.aperture-blade:nth-child(6) { transform: rotate(300deg) translateX(-50%); }
+
+@keyframes apertureSpin { to { transform: rotate(360deg); } }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 4vw;
+  height: 60px;
+  background: rgba(242,237,229,0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(20,16,16,0.1);
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem; font-weight: 600; letter-spacing: 0.05em;
+  color: var(--ink);
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.nav-logo::before {
+  content: '◎';
+  color: var(--rust); font-size: 1.1rem;
+}
+.nav-links {
+  display: flex; gap: 2.5rem; list-style: none;
+}
+.nav-links a {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem; letter-spacing: 0.18em;
+  color: var(--silver); text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--rust); }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  padding-top: 60px;
+  overflow: hidden;
+}
+
+.hero-left {
+  background: var(--ink);
+  display: flex; flex-direction: column;
+  justify-content: flex-end;
+  padding: 6vw 5vw 7vw;
+  position: relative; overflow: hidden;
+}
+
+/* camera obscura hole-of-light effect */
+.hero-left::before {
+  content: '';
+  position: absolute;
+  top: 15%; left: 50%;
+  width: 3px; height: 3px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px rgba(255,255,255,0.1),
+    0 0 60px 30px rgba(200,160,80,0.08),
+    0 0 180px 90px rgba(200,140,60,0.04);
+}
+/* inverted projected trapezoid */
+.hero-left::after {
+  content: '';
+  position: absolute;
+  top: calc(15% + 3px);
+  left: calc(50% - 60px);
+  width: 120px; height: 280px;
+  background: linear-gradient(to bottom, rgba(200,150,70,0.07), transparent);
+  clip-path: polygon(40% 0%, 60% 0%, 100% 100%, 0% 100%);
+}
+
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem; letter-spacing: 0.3em;
+  color: var(--gold); text-transform: uppercase;
+  margin-bottom: 2rem;
+  opacity: 0; animation: fadeLeft 1s ease 0.8s forwards;
+}
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 6vw, 6.5rem);
+  font-weight: 300; line-height: 1.0;
+  color: var(--paper);
+  opacity: 0; animation: fadeLeft 1s ease 1s forwards;
+}
+.hero-title strong {
+  display: block; font-weight: 700;
+  font-style: italic; color: var(--gold);
+}
+.hero-desc {
+  margin-top: 2rem;
+  font-size: 1rem; font-style: italic;
+  color: rgba(242,237,229,0.5);
+  max-width: 380px; line-height: 1.8;
+  opacity: 0; animation: fadeLeft 1s ease 1.2s forwards;
+}
+
+.hero-right {
+  background: var(--paper);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  padding: 4rem;
+}
+
+/* Camera silhouette SVG art */
+.camera-art {
+  width: min(340px, 90%);
+  opacity: 0; animation: fadeIn 1.2s ease 1.4s forwards;
+}
+
+.hero-right::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 30%, rgba(201,150,74,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(45,90,123,0.06) 0%, transparent 50%);
+}
+
+/* shutter-line texture */
+.hero-right::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px, transparent 3px,
+    rgba(20,16,16,0.015) 3px, rgba(20,16,16,0.015) 4px
+  );
+}
+
+@keyframes fadeLeft {
+  from { opacity: 0; transform: translateX(-25px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ── CHAPTER TEMPLATE ── */
+.chapter {
+  padding: 8rem 0;
+  position: relative; overflow: hidden;
+}
+
+.ch-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 6vw;
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 5rem;
+  align-items: start;
+}
+.ch-inner.reverse { grid-template-columns: 1.6fr 1fr; }
+.ch-inner.reverse .ch-meta { order: 2; }
+.ch-inner.reverse .ch-text { order: 1; }
+
+.ch-meta {
+  position: sticky; top: 100px;
+}
+.ch-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(5rem, 12vw, 10rem);
+  font-weight: 700; font-style: italic;
+  line-height: 1; color: var(--pale);
+  margin-bottom: 1rem;
+  display: block;
+}
+.ch-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem; letter-spacing: 0.28em;
+  color: var(--rust); text-transform: uppercase;
+  display: flex; align-items: center; gap: 0.8rem;
+  margin-bottom: 1.2rem;
+}
+.ch-tag::before {
+  content: ''; display: inline-block;
+  width: 24px; height: 1px; background: var(--rust);
+}
+.ch-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 600; line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 0.6rem;
+}
+.ch-title em { font-style: italic; color: var(--rust); }
+.ch-period {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem; letter-spacing: 0.15em;
+  color: var(--silver); margin-top: 0.8rem;
+}
+
+.ch-text p {
+  margin-bottom: 1.4rem;
+  color: var(--charcoal);
+  font-size: 1.05rem;
+  font-weight: 300;
+}
+.ch-text p:first-child::first-letter {
+  font-size: 3.5rem; font-weight: 700;
+  float: left; line-height: 0.8;
+  margin: 0.1em 0.12em 0 0;
+  color: var(--rust);
+  font-family: 'Cormorant Garamond', serif;
+}
+.ch-text strong { color: var(--ink); font-weight: 600; }
+.ch-text em { color: var(--rust-light); font-style: italic; }
+
+/* chapter bgs */
+.ch-paper { background: var(--warm-white); }
+.ch-dark  { background: var(--ink); }
+.ch-dark .ch-num { color: rgba(242,237,229,0.06); }
+.ch-dark .ch-tag { color: var(--gold); }
+.ch-dark .ch-tag::before { background: var(--gold); }
+.ch-dark .ch-title { color: var(--paper); }
+.ch-dark .ch-title em { color: var(--gold); }
+.ch-dark .ch-period { color: rgba(242,237,229,0.35); }
+.ch-dark .ch-text p { color: rgba(242,237,229,0.65); }
+.ch-dark .ch-text strong { color: var(--paper); }
+.ch-dark .ch-text em { color: var(--gold); }
+.ch-dark .ch-text p:first-child::first-letter { color: var(--gold); }
+
+.ch-tint  { background: #ede8de; }
+
+/* ── FACT CARDS (inline in chapters) ── */
+.fact-card {
+  border-left: 3px solid var(--rust);
+  padding: 1.2rem 1.5rem;
+  background: rgba(184,74,30,0.05);
+  margin: 2rem 0;
+}
+.ch-dark .fact-card {
+  border-color: var(--gold);
+  background: rgba(201,150,74,0.07);
+}
+.fact-card p {
+  margin: 0 !important;
+  font-size: 0.95rem !important;
+  font-style: italic;
+}
+
+/* ── TECH GRID ── */
+.tech-section {
+  background: var(--paper);
+  padding: 8rem 6vw;
+}
+.tech-section-head {
+  text-align: center;
+  max-width: 600px; margin: 0 auto 5rem;
+}
+.tech-section-head .ch-tag { justify-content: center; }
+.tech-section-head .ch-tag::before { display: none; }
+.tech-section-head h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  font-weight: 300; line-height: 1.15;
+  color: var(--ink);
+}
+.tech-section-head h2 em { font-style: italic; color: var(--rust); font-weight: 600; }
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 0;
+  max-width: 1200px; margin: 0 auto;
+  border: 1px solid var(--pale);
+}
+.tech-cell {
+  padding: 2.5rem 2rem;
+  border-right: 1px solid var(--pale);
+  border-bottom: 1px solid var(--pale);
+  position: relative;
+  transition: background 0.3s;
+}
+.tech-cell:hover { background: rgba(184,74,30,0.04); }
+
+.tech-cell::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--rust);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.35s ease;
+}
+.tech-cell:hover::after { transform: scaleX(1); }
+
+.tc-icon {
+  font-size: 1.8rem; display: block;
+  margin-bottom: 1rem;
+}
+.tc-era {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem; letter-spacing: 0.2em;
+  color: var(--rust); text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.tc-name {
+  font-family: 'Tenor Sans', sans-serif;
+  font-size: 1.05rem; color: var(--ink);
+  margin-bottom: 0.8rem;
+}
+.tc-desc {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.92rem; color: var(--silver);
+  line-height: 1.7; font-style: italic;
+}
+
+/* ── DRONE SECTION ── */
+.drone-section {
+  background: var(--drone-dark);
+  padding: 9rem 6vw;
+  position: relative; overflow: hidden;
+}
+.drone-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 60% 40%, rgba(74,137,184,0.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 20% 70%, rgba(45,90,123,0.1) 0%, transparent 50%),
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0px, transparent 40px,
+      rgba(74,137,184,0.015) 40px, rgba(74,137,184,0.015) 41px
+    );
+}
+.drone-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 5rem; align-items: center;
+  position: relative; z-index: 1;
+}
+.drone-art {
+  display: flex; justify-content: center; align-items: center;
+}
+.drone-svg-wrap {
+  width: 280px; height: 280px;
+  position: relative;
+}
+/* Drone body SVG art in CSS */
+.drone-svg-wrap::before {
+  content: '✈';
+  font-size: 7rem;
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%) rotate(-45deg);
+  color: rgba(74,137,184,0.25);
+}
+
+.drone-text .ch-tag { color: var(--sky-light); }
+.drone-text .ch-tag::before { background: var(--sky-light); }
+.drone-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 300; line-height: 1.1;
+  color: var(--paper); margin-bottom: 1.5rem;
+}
+.drone-title em { font-style: italic; color: var(--sky-light); font-weight: 600; }
+.drone-body {
+  font-size: 1rem; color: rgba(242,237,229,0.6);
+  line-height: 1.85; font-style: italic;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+}
+.drone-body p { margin-bottom: 1.3rem; }
+.drone-body strong { color: var(--paper); font-weight: 600; font-style: normal; }
+
+.altitude-stats {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1px; margin-top: 2.5rem;
+  background: rgba(74,137,184,0.15);
+}
+.alt-stat {
+  background: var(--drone-dark);
+  padding: 1.2rem;
+  text-align: center;
+}
+.alt-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 1.6rem; color: var(--sky-light);
+  display: block; margin-bottom: 0.3rem;
+}
+.alt-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.82rem; color: rgba(242,237,229,0.4);
+  font-style: italic;
+}
+
+/* ── TIMELINE STRIP ── */
+.timeline-strip {
+  background: var(--ink);
+  padding: 7rem 6vw;
+  overflow: hidden;
+}
+.ts-head {
+  text-align: center; margin-bottom: 5rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 300; color: var(--paper);
+}
+.ts-head em { font-style: italic; color: var(--gold); font-weight: 600; }
+
+.ts-scroll {
+  display: flex; gap: 0;
+  max-width: 1100px; margin: 0 auto;
+  position: relative;
+}
+.ts-scroll::before {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; top: 50%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold) 10%, var(--gold) 90%, transparent);
+  transform: translateY(-50%);
+}
+
+.ts-item {
+  flex: 1; min-width: 130px;
+  display: flex; flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  position: relative;
+}
+
+.ts-item:nth-child(odd) .ts-content { order: -1; }
+.ts-item:nth-child(odd) .ts-dot { order: 0; margin-top: 0; }
+.ts-item:nth-child(odd) .ts-meta { order: 1; }
+
+.ts-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid var(--ink);
+  box-shadow: 0 0 0 3px rgba(201,150,74,0.3);
+  flex-shrink: 0; z-index: 1;
+}
+
+.ts-content {
+  text-align: center; padding: 0 0.5rem;
+}
+.ts-year {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem; color: var(--gold);
+  letter-spacing: 0.1em; margin-bottom: 0.3rem;
+}
+.ts-event {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.85rem; color: rgba(242,237,229,0.7);
+  line-height: 1.4; font-style: italic;
+}
+
+.ts-meta { height: 60px; }
+
+/* ── MOBILE SECTION ── */
+.mobile-section {
+  background: #f7f4ee;
+  padding: 8rem 6vw;
+}
+.ms-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 1.4fr 1fr;
+  gap: 5rem; align-items: center;
+}
+.ms-text .ch-tag { color: var(--rust); }
+.ms-text .ch-tag::before { background: var(--rust); }
+.ms-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4.5vw, 3.8rem);
+  font-weight: 300; line-height: 1.1;
+  color: var(--ink); margin-bottom: 1.5rem;
+}
+.ms-title em { font-style: italic; color: var(--rust); font-weight: 600; }
+.ms-body {
+  font-size: 1.05rem; color: var(--charcoal);
+  line-height: 1.85; font-weight: 300;
+}
+.ms-body p { margin-bottom: 1.3rem; }
+.ms-body strong { color: var(--ink); font-weight: 600; }
+
+.phone-mockup {
+  display: flex; justify-content: center;
+}
+.phone-frame {
+  width: 160px; height: 300px;
+  border: 3px solid var(--ink);
+  border-radius: 24px;
+  position: relative;
+  background: var(--ink);
+  box-shadow: 0 30px 60px rgba(20,16,16,0.2);
+}
+.phone-screen {
+  position: absolute; inset: 12px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 0.5rem;
+}
+.phone-notch {
+  position: absolute; top: 6px; left: 50%;
+  transform: translateX(-50%);
+  width: 40px; height: 5px;
+  background: var(--ink); border-radius: 10px;
+}
+.phone-lens {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.05);
+  font-size: 1.4rem;
+}
+.phone-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.45rem; color: rgba(255,255,255,0.3);
+  letter-spacing: 0.15em; text-transform: uppercase;
+}
+
+/* ── CLOSING QUOTE ── */
+.closing {
+  background: var(--paper);
+  padding: 8rem 6vw;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+}
+.closing-inner { max-width: 680px; }
+.closing-inner blockquote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.5rem, 3.5vw, 2.4rem);
+  font-weight: 300; font-style: italic;
+  line-height: 1.5; color: var(--ink);
+  position: relative; padding: 0 2rem;
+}
+.closing-inner blockquote::before {
+  content: '\201C';
+  position: absolute; left: -0.5rem; top: -1.5rem;
+  font-size: 7rem; line-height: 1;
+  color: var(--pale); font-style: normal;
+}
+.closing-inner cite {
+  display: block; margin-top: 1.5rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem; letter-spacing: 0.22em;
+  color: var(--rust); font-style: normal;
+  text-transform: uppercase;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink);
+  padding: 3rem 6vw;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem;
+  border-top: 1px solid rgba(242,237,229,0.06);
+}
+.ft-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-style: italic;
+  color: var(--gold);
+}
+.ft-note {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem; letter-spacing: 0.15em;
+  color: rgba(242,237,229,0.2);
+  text-transform: uppercase;
+}
+.site-footer{
+    text-align:center;
+    padding:16px 20px;
+    background:#0a0a0a;
+    color:#E8C56D;
+    font-size:12px;
+    letter-spacing:1px;
+    border-top:1px solid rgba(255,255,255,0.08);
+}
+.copyright{
+    margin-top:25px;
+    padding-top:15px;
+    border-top:1px solid rgba(255,255,255,.08);
+    font-size:12px;
+    color:#E8C56D;
+    text-align:center;
+}
+/* ── REVEAL ── */
+.reveal {
+  opacity: 0; transform: translateY(36px);
+  transition: opacity 0.85s ease, transform 0.85s ease;
+}
+.reveal.v { opacity: 1; transform: translateY(0); }
+.reveal-left {
+  opacity: 0; transform: translateX(-36px);
+  transition: opacity 0.85s ease, transform 0.85s ease;
+}
+.reveal-left.v { opacity: 1; transform: translateX(0); }
+.reveal-right {
+  opacity: 0; transform: translateX(36px);
+  transition: opacity 0.85s ease, transform 0.85s ease;
+}
+.reveal-right.v { opacity: 1; transform: translateX(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  #hero { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .ch-inner, .ch-inner.reverse { grid-template-columns: 1fr; gap: 2rem; }
+  .ch-inner.reverse .ch-meta { order: 0; }
+  .ch-inner.reverse .ch-text { order: 1; }
+  .ch-meta { position: static; }
+  .drone-inner, .ms-inner { grid-template-columns: 1fr; }
+  .drone-art { display: none; }
+  .ts-scroll { flex-direction: column; align-items: flex-start; gap: 2rem; }
+  .ts-scroll::before { left: 5px; top: 0; bottom: 0; right: auto; width: 1px; height: auto; transform: none; }
+  .ts-item { flex-direction: row; min-width: auto; align-items: flex-start; }
+  .ts-item:nth-child(odd) .ts-content { order: 1; }
+  .nav-links { display: none; }
+}
+</style>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1034022057999423"></script><link href="https://myskillgame.netlify.app/11-7-26 website/photography_history.html" rel="canonical"/></head>
+<body>
+<div class="cursor-dot" id="dot"></div>
+<div class="cursor-ring" id="ring"></div>
+<!-- Loader -->
+<div id="loader">
+<div class="aperture">
+<div class="aperture-blade"></div>
+<div class="aperture-blade"></div>
+<div class="aperture-blade"></div>
+<div class="aperture-blade"></div>
+<div class="aperture-blade"></div>
+<div class="aperture-blade"></div>
+</div>
+</div>
+<!-- Nav -->
+<nav>
+<div class="nav-logo">Light &amp; Memory</div>
+<ul class="nav-links">
+<li><a href="#obscura">Camera Obscura</a></li>
+<li><a href="#analogue">Analogue</a></li>
+<li><a href="#digital">Digital</a></li>
+<li><a href="#mobile">Mobile</a></li>
+<li><a href="#drone">Drone</a></li>
+</ul>
+</nav>
+<!-- HERO -->
+<section id="hero">
+<div class="hero-left">
+<p class="hero-eyebrow">A Narrative History of Still Photography</p>
+<h1 class="hero-title">
+      Light<br/>
+      &amp; <strong>Memory</strong>
+</h1>
+<p class="hero-desc">From a pinhole of light on a cave wall to a camera soaring hundreds of feet above the earth — the astonishing journey of how humanity learned to freeze a moment forever.</p>
+</div>
+<div class="hero-right">
+<!-- Camera Obscura SVG -->
+<svg class="camera-art" fill="none" viewbox="0 0 340 300" xmlns="http://www.w3.org/2000/svg">
+<!-- darkroom box -->
+<rect fill="#2a2420" height="140" rx="4" stroke="#c9964a" stroke-width="1.5" width="200" x="40" y="80"></rect>
+<!-- lens circle -->
+<circle cx="40" cy="150" fill="#1a1410" r="18" stroke="#c9964a" stroke-width="1.5"></circle>
+<circle cx="40" cy="150" fill="#0d0b07" r="10" stroke="#8a8078" stroke-width="1"></circle>
+<circle cx="40" cy="150" fill="#c9964a" opacity="0.6" r="4"></circle>
+<!-- light rays -->
+<line opacity="0.5" stroke="#c9964a" stroke-dasharray="3 3" stroke-width="0.8" x1="22" x2="0" y1="140" y2="100"></line>
+<line opacity="0.5" stroke="#c9964a" stroke-dasharray="3 3" stroke-width="0.8" x1="22" x2="0" y1="150" y2="150"></line>
+<line opacity="0.5" stroke="#c9964a" stroke-dasharray="3 3" stroke-width="0.8" x1="22" x2="0" y1="160" y2="200"></line>
+<!-- projected image inside box (inverted) -->
+<line opacity="0.2" stroke="#c9964a" stroke-dasharray="2 4" stroke-width="0.5" x1="58" x2="220" y1="140" y2="180"></line>
+<line opacity="0.2" stroke="#c9964a" stroke-dasharray="2 4" stroke-width="0.5" x1="58" x2="220" y1="160" y2="120"></line>
+<!-- screen side (ground glass) -->
+<rect fill="#8a8078" height="136" opacity="0.4" rx="2" width="6" x="236" y="82"></rect>
+<!-- tripod legs -->
+<line stroke="#2a2420" stroke-linecap="round" stroke-width="3" x1="80" x2="40" y1="220" y2="300"></line>
+<line stroke="#2a2420" stroke-linecap="round" stroke-width="3" x1="160" x2="160" y1="220" y2="300"></line>
+<line stroke="#2a2420" stroke-linecap="round" stroke-width="3" x1="200" x2="240" y1="220" y2="300"></line>
+<!-- crossbar -->
+<line stroke="#2a2420" stroke-width="2" x1="50" x2="230" y1="268" y2="268"></line>
+<!-- label -->
+<text fill="#c9964a" font-family="'DM Mono', monospace" font-size="9" letter-spacing="3" opacity="0.4" x="100" y="160">CAMERA OBSCURA</text>
+<!-- top label -->
+<text fill="#8a8078" font-family="'DM Mono', monospace" font-size="8" letter-spacing="2" text-anchor="middle" x="170" y="50">f /1.0 · ISO ∞ · ∞s</text>
+</svg>
+</div>
+</section>
+<!-- CHAPTER 1: Camera Obscura & Origins -->
+<section class="chapter ch-paper" id="obscura">
+<div class="ch-inner reveal">
+<div class="ch-meta">
+<span class="ch-num">01</span>
+<div class="ch-tag">The Earliest Optical Wonder</div>
+<h2 class="ch-title">The <em>Camera Obscura</em> &amp; the Birth of an Idea</h2>
+<p class="ch-period">Antiquity — 1820s</p>
+</div>
+<div class="ch-text">
+<p>Before there was photography, there was the <strong>camera obscura</strong> — Latin for "dark room." The phenomenon had been observed by philosophers for millennia: when a small hole is made in one wall of a completely darkened room or box, light passing through the hole projects an inverted, full-colour image of the outside world onto the opposite wall. The Arab scholar <strong>Ibn al-Haytham</strong> described it in detail in his <em>Book of Optics</em> around 1021 CE, and Renaissance artists like <strong>Leonardo da Vinci</strong> used portable camera obscura boxes as drawing aids.</p>
+<p>The camera obscura was essentially a perfect camera — it had a lens, an aperture, and a projection surface. What it lacked was a way to <em>fix</em> the image permanently. Artists would trace what they saw projected on the ground glass. The image existed only as long as the light was there. For centuries, the burning question was: <strong>how do you make light draw its own portrait and keep it?</strong></p>
+<div class="fact-card">
+<p>The term "camera" itself derives from "camera obscura." Every camera ever built — from a daguerreotype apparatus to a smartphone — is a direct descendant of this simple darkened box with a hole.</p>
+</div>
+<p>By the early 19th century, the chemistry of light-sensitive materials was beginning to be understood. <strong>Thomas Wedgwood</strong> managed to capture silhouettes on leather coated with silver nitrate around 1800 — but he could not stop the image from darkening further in light. The race to fix the image was on, and it would be won not by one man, but by several, nearly simultaneously, across England and France.</p>
+</div>
+</div>
+</section>
+<!-- CHAPTER 2: Invention of Photography -->
+<section class="chapter ch-tint">
+<div class="ch-inner reverse reveal">
+<div class="ch-meta">
+<span class="ch-num">02</span>
+<div class="ch-tag">The Great Invention</div>
+<h2 class="ch-title">Photography <em>Invented</em></h2>
+<p class="ch-period">1826 – 1839</p>
+</div>
+<div class="ch-text">
+<p>In 1826 or 1827, a French inventor named <strong>Joseph Nicéphore Niépce</strong> coated a pewter plate with bitumen of Judea and placed it inside a camera obscura aimed out of the window of his estate in Burgundy. He left it for approximately <em>eight hours</em>. The result — <strong>"View from the Window at Le Gras"</strong> — is the oldest surviving photograph. It is barely decipherable today, a ghostly blur of rooftops and courtyard, but it is the first time light itself wrote a lasting picture.</p>
+<p>Niépce partnered with <strong>Louis Daguerre</strong>, a theatrical painter who had been experimenting with similar ideas. After Niépce's death in 1833, Daguerre continued alone. In 1839, he announced the <strong>Daguerreotype</strong> — a polished silver plate, sensitized with iodine vapour, exposed in a camera, and developed with mercury fumes. The result was a breathtakingly sharp, unique, non-reproducible image. France's government purchased the patent and announced the invention as "a gift to the world." Crowds besieged optical shops across Paris and London for cameras and plates.</p>
+<p>Almost simultaneously, <strong>William Henry Fox Talbot</strong> in England had developed the <strong>Calotype</strong> — a paper negative from which multiple positive prints could be made. Where the Daguerreotype was sharper and more beautiful, the Calotype held the future: the principle of <em>negative and positive</em> became the foundation of all photography for the next 150 years.</p>
+<div class="fact-card">
+<p>The word "photography" was coined by the astronomer Sir John Herschel in 1839, from the Greek words for "light" (φῶς, phōs) and "writing" (γραφή, graphé) — light-writing.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- CHAPTER 3: Analogue Photography -->
+<section class="chapter ch-dark" id="analogue">
+<div class="ch-inner reveal">
+<div class="ch-meta">
+<span class="ch-num">03</span>
+<div class="ch-tag">Silver &amp; Chemistry</div>
+<h2 class="ch-title">The Long <em>Analogue</em> Century</h2>
+<p class="ch-period">1840s – 1990s</p>
+</div>
+<div class="ch-text">
+<p>The history of analogue photography is a history of <strong>democratisation</strong> — of a miracle becoming, step by step, available to everyone. In the 1850s, the <strong>wet collodion process</strong> replaced the Daguerreotype and Calotype, producing glass negatives of extraordinary sharpness. Professional portrait studios opened in every city. For the first time in human history, ordinary people could have their faces recorded for posterity.</p>
+<p>In 1888, <strong>George Eastman</strong> changed everything with a single advertisement: <em>"You press the button, we do the rest."</em> The <strong>Kodak camera</strong> came loaded with a 100-exposure roll of flexible film. When finished, the owner mailed the entire camera to Eastman's factory, which developed the film, made prints, and returned the camera reloaded. Photography had left the professional studio and entered everyday life.</p>
+<p>The 20th century saw an explosion of film technologies: <strong>35mm film</strong>, pioneered for cinema and adopted by Oskar Barnack's <strong>Leica camera</strong> (1925) for still photography, became the universal standard. <strong>Colour film</strong> — Autochrome from 1907, Kodachrome from 1935, Ektachrome, Fujichrome — transformed how we saw and remembered the world. <strong>Medium format</strong> and <strong>large format</strong> cameras served professionals and fine art photographers who demanded supreme quality. The <strong>SLR (Single Lens Reflex)</strong> camera — with its mirror that let the photographer see exactly what the lens saw — became the dominant tool from the 1960s onward.</p>
+<div class="fact-card">
+<p>At its peak, Kodak employed over 145,000 people and produced 90% of the film sold in the United States. The smell of fixer in a darkroom was the smell of an entire civilisation's memory being made.</p>
+</div>
+<p>Analogue photography produced the great images that define our visual history: <strong>Dorothea Lange's "Migrant Mother,"</strong> <strong>Robert Capa's D-Day photographs,</strong> <strong>Yousuf Karsh's portraits,</strong> <strong>Ansel Adams' luminous landscapes.</strong> Every frame was precious — finite rolls, costly processing — and that constraint produced a discipline and intentionality that many photographers still celebrate today.</p>
+</div>
+</div>
+</section>
+<!-- TECH GRID -->
+<section class="tech-section" id="cameras">
+<div class="tech-section-head reveal">
+<div class="ch-tag" style="justify-content:center;">The Camera Lineage</div>
+<h2>From <em>Plate to Pixel</em> — Key Camera Technologies</h2>
+</div>
+<div class="tech-grid reveal">
+<div class="tech-cell">
+<span class="tc-icon">🕳️</span>
+<div class="tc-era">Antiquity – 1800s</div>
+<div class="tc-name">Camera Obscura / Pinhole</div>
+<div class="tc-desc">A hole, a dark room, and a projected image. No lens required. The pinhole camera remains the purest optical instrument — still used by artists today for its otherworldly, infinitely sharp depth of field.</div>
+</div>
+<div class="tech-cell">
+<span class="tc-icon">🪞</span>
+<div class="tc-era">1839 – 1860s</div>
+<div class="tc-name">Daguerreotype Camera</div>
+<div class="tc-desc">Massive wooden box cameras with brass lenses and polished silver plates. Each image unique and impossibly detailed. Early portraits required subjects to sit perfectly still for 60–90 seconds in bright sunlight — head braces helped hold them steady.</div>
+</div>
+<div class="tech-cell">
+<span class="tc-icon">📷</span>
+<div class="tc-era">1888 – 1930s</div>
+<div class="tc-name">Roll Film Cameras (Kodak)</div>
+<div class="tc-desc">George Eastman's roll film and box cameras gave photography to the masses. The Brownie camera, launched in 1900 for $1, sold millions and created the habit of amateur snapshot photography that persists to this day.</div>
+</div>
+<div class="tech-cell">
+<span class="tc-icon">🎞️</span>
+<div class="tc-era">1925 – 1990s</div>
+<div class="tc-name">35mm SLR Cameras</div>
+<div class="tc-desc">Leica, Nikon, Canon, Pentax, Minolta — the 35mm SLR was the camera of photojournalism, fashion, portraiture, and fine art for six decades. Through-the-lens viewing, interchangeable lenses, and precise metering made it the professional standard worldwide.</div>
+</div>
+<div class="tech-cell">
+<span class="tc-icon">🔲</span>
+<div class="tc-era">1948 – 1990s</div>
+<div class="tc-name">Polaroid Instant Film</div>
+<div class="tc-desc">Edwin Land's instant photography gave the world a photograph in 60 seconds. Polaroid cameras became cultural objects — status symbols, artistic tools, and party favours. Andy Warhol, David Hockney, and Helmut Newton all worked extensively with Polaroid.</div>
+</div>
+<div class="tech-cell">
+<span class="tc-icon">💿</span>
+<div class="tc-era">1975 – 2000s</div>
+<div class="tc-name">Early Digital Cameras</div>
+<div class="tc-desc">Steven Sasson built the first digital camera at Kodak in 1975 — it weighed 3.6kg and took 23 seconds to record a 0.01 megapixel image to cassette tape. Consumer digital cameras arrived in the early 1990s. By 2003, digital had overtaken film in annual camera sales.</div>
+</div>
+</div>
+</section>
+<!-- CHAPTER 4: Digital Photography -->
+<section class="chapter ch-paper" id="digital">
+<div class="ch-inner reveal">
+<div class="ch-meta">
+<span class="ch-num">04</span>
+<div class="ch-tag">Pixels &amp; Sensors</div>
+<h2 class="ch-title">The <em>Digital</em> Revolution</h2>
+<p class="ch-period">1990s – Present</p>
+</div>
+<div class="ch-text">
+<p>The digital camera did not simply replace film — it dismantled and rebuilt the entire ecosystem of photography. At the heart of every digital camera is a <strong>semiconductor image sensor</strong>, either a <em>CCD (Charge-Coupled Device)</em> or a <em>CMOS (Complementary Metal-Oxide Semiconductor)</em>, which converts photons of light into electrical signals and thence into numerical data. What had once been a chemical reaction in a silver halide crystal became a mathematical operation performed billions of times per second.</p>
+<p>The early digital cameras of the 1990s were expensive, slow, and of limited resolution — but they offered something transformative: <strong>immediate feedback</strong>. Photographers could see their images instantly, reshoot if needed, and store thousands of frames on a single memory card. The constraint of finite, costly film was gone. Photography became more experimental, more prolific, more democratic.</p>
+<p>By the mid-2000s, <strong>DSLRs (Digital Single Lens Reflex cameras)</strong> had reached resolutions and image quality that rivalled professional film photography. The Canon 5D, the Nikon D3, the Sony Alpha series — these cameras shot the world's news, fashion spreads, wedding albums, and wildlife documentaries. Post-processing software like <strong>Adobe Photoshop and Lightroom</strong> gave photographers a digital darkroom of infinite power, replacing the chemical enlarger with a computer screen.</p>
+<div class="fact-card">
+<p>In 2012, Kodak — the company that had invented the digital camera sensor and then famously ignored its potential — filed for bankruptcy. The company that had defined analogue photography for 132 years was undone by the technology it had created.</p>
+</div>
+<p>The latest generation of <strong>mirrorless cameras</strong> (Sony, Fujifilm, Canon, Nikon, Leica) have removed the mirror box entirely, allowing thinner bodies, superior autofocus through on-sensor phase detection, and electronic viewfinders that show exactly what the sensor sees, including exposure preview. Modern sensors capture 45, 60, even 100 megapixels — more detail than any lens can resolve, more than the human eye can perceive. The quest for resolution that began with Niépce's pinhole is now, in a practical sense, complete.</p>
+</div>
+</div>
+</section>
+<!-- MOBILE SECTION -->
+<section class="mobile-section" id="mobile">
+<div class="ms-inner">
+<div class="ms-text reveal-left">
+<div class="ch-tag">The Camera in Every Pocket</div>
+<h2 class="ms-title">Mobile <em>Photography</em></h2>
+<div class="ms-body">
+<p>The most significant democratisation of photography since Kodak's Brownie came not from a camera manufacturer, but from a telephone company. <strong>Apple's iPhone (2007)</strong> did not invent the camera phone — Nokia, Sharp, and Sony Ericsson had been making them since 2000 — but it reimagined what a camera phone could be: not a grudging accessory, but a genuine photographic tool married to an internet-connected computer.</p>
+<p>The revolution accelerated rapidly. Today's flagship smartphones — the iPhone 16 Pro, Samsung Galaxy S25 Ultra, Google Pixel 9 Pro — incorporate <strong>multiple lenses</strong> (ultra-wide, standard, telephoto), <strong>LiDAR depth sensors</strong>, and <strong>computational photography systems</strong> so sophisticated that they outperform dedicated cameras in many real-world conditions. A smartphone camera can shoot in near-darkness using night mode algorithms that stack and align multiple frames. It can produce portrait-mode bokeh without a physically large aperture, simulate telephoto reach with super-resolution cropping, and produce 8K video simultaneously with high-resolution stills.</p>
+<p>But the deeper transformation is social. <strong>Instagram, WhatsApp, Snapchat, and TikTok</strong> made photography not just a means of recording, but a primary language of human communication. More photographs are taken every day in the modern world than were taken in the entire first century of photography. The image is no longer precious — it is the medium of thought itself.</p>
+<p>Computational photography — the use of <strong>AI and machine learning</strong> to process images — has blurred the boundary between photography and painting. Semantic segmentation, multi-frame HDR, AI-powered upscaling, real-time sky replacement: the smartphone camera does not merely capture light. It <em>interprets</em> it.</p>
+</div>
+</div>
+<div class="phone-mockup reveal-right">
+<div class="phone-frame">
+<div class="phone-notch"></div>
+<div class="phone-screen">
+<div class="phone-lens">📷</div>
+<div class="phone-label">48 MP · f/1.8</div>
+<div class="phone-label" style="margin-top:0.3rem; opacity:0.5;">COMPUTATIONAL</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- DRONE SECTION -->
+<section class="drone-section" id="drone">
+<div class="drone-inner">
+<div class="drone-art reveal-left">
+<svg fill="none" viewbox="0 0 320 280" width="320" xmlns="http://www.w3.org/2000/svg">
+<!-- drone body -->
+<rect fill="#1a3a5c" height="40" rx="8" stroke="#4a89b8" stroke-width="1.5" width="60" x="130" y="120"></rect>
+<!-- camera gimbal -->
+<circle cx="160" cy="175" fill="#0d1a26" r="12" stroke="#4a89b8" stroke-width="1.5"></circle>
+<circle cx="160" cy="175" fill="#2d5a7b" r="5"></circle>
+<!-- arms -->
+<line stroke="#4a89b8" stroke-linecap="round" stroke-width="3" x1="130" x2="70" y1="128" y2="100"></line>
+<line stroke="#4a89b8" stroke-linecap="round" stroke-width="3" x1="190" x2="250" y1="128" y2="100"></line>
+<line stroke="#4a89b8" stroke-linecap="round" stroke-width="3" x1="130" x2="70" y1="152" y2="180"></line>
+<line stroke="#4a89b8" stroke-linecap="round" stroke-width="3" x1="190" x2="250" y1="152" y2="180"></line>
+<!-- propellers -->
+<ellipse cx="65" cy="96" fill="none" opacity="0.6" rx="30" ry="7" stroke="#4a89b8" stroke-width="1"></ellipse>
+<ellipse cx="255" cy="96" fill="none" opacity="0.6" rx="30" ry="7" stroke="#4a89b8" stroke-width="1"></ellipse>
+<ellipse cx="65" cy="184" fill="none" opacity="0.6" rx="30" ry="7" stroke="#4a89b8" stroke-width="1"></ellipse>
+<ellipse cx="255" cy="184" fill="none" opacity="0.6" rx="30" ry="7" stroke="#4a89b8" stroke-width="1"></ellipse>
+<!-- prop hubs -->
+<circle cx="65" cy="96" fill="#4a89b8" r="4"></circle>
+<circle cx="255" cy="96" fill="#4a89b8" r="4"></circle>
+<circle cx="65" cy="184" fill="#4a89b8" r="4"></circle>
+<circle cx="255" cy="184" fill="#4a89b8" r="4"></circle>
+<!-- downward camera beam -->
+<line opacity="0.4" stroke="#4a89b8" stroke-dasharray="4 4" stroke-width="0.8" x1="160" x2="160" y1="187" y2="250"></line>
+<line opacity="0.2" stroke="#4a89b8" stroke-width="0.5" x1="160" x2="130" y1="250" y2="270"></line>
+<line opacity="0.2" stroke="#4a89b8" stroke-width="0.5" x1="160" x2="190" y1="250" y2="270"></line>
+<!-- LED blink -->
+<circle cx="160" cy="122" fill="#00c8e0" opacity="0.8" r="3">
+<animate attributename="opacity" dur="1.5s" repeatcount="indefinite" values="0.8;0.1;0.8"></animate>
+</circle>
+<!-- altitude text -->
+<text fill="#4a89b8" font-family="'DM Mono', monospace" font-size="7" letter-spacing="1" opacity="0.5" x="200" y="140">ALT: 120m</text>
+<text fill="#4a89b8" font-family="'DM Mono', monospace" font-size="7" letter-spacing="1" opacity="0.5" x="200" y="152">GPS: ✓</text>
+</svg>
+</div>
+<div class="drone-text reveal-right">
+<div class="ch-tag">Eye in the Sky</div>
+<h2 class="drone-title">Drone &amp; <em>Aerial</em> Photography</h2>
+<div class="drone-body">
+<p>Humanity's desire to photograph the earth from above predates the aeroplane. <strong>Gaspard-Félix Tournachon</strong> — "Nadar" — photographed Paris from a hot air balloon in 1858, creating the first known aerial photograph. Pigeons were later fitted with tiny cameras. Arthur Batut photographed the French countryside from kites in 1889.</p>
+<p>The modern era of aerial photography arrived with the <strong>consumer drone</strong>. DJI's Phantom series, launched in 2013, put a stabilised camera on a GPS-locked quadrotor that almost anyone could fly. Suddenly, the sweeping aerial shots that had previously required a <strong>helicopter, a cinema crew, and a six-figure budget</strong> were available for a few hundred dollars.</p>
+<p>Today's professional drones like the <strong>DJI Inspire 3</strong> and <strong>Autel EVO II Pro</strong> carry interchangeable lens cameras with <em>large sensors, RAW capture, and 8K video capability</em>, mounted on three-axis gimbals that eliminate virtually all vibration. AI-powered obstacle avoidance and GPS return-to-home make them astonishingly safe. Thermal imaging drones survey crops and detect heat loss from buildings. <strong>FPV (First Person View) drones</strong>, flying at 160 km/h through forests and stadiums, have created an entirely new visual language in sports and advertising.</p>
+<p>Drone photography has done more than provide new angles — it has given landscape, architectural, and documentary photographers a <strong>completely new perspective on the world</strong>. From 120 metres, coastlines reveal their geometry, cities expose their logic, and the patterns of human existence become visible in ways that were simply impossible to see from the ground.</p>
+</div>
+<div class="altitude-stats">
+<div class="alt-stat">
+<span class="alt-num">120m</span>
+<span class="alt-label">Legal max altitude (most countries)</span>
+</div>
+<div class="alt-stat">
+<span class="alt-num">48MP</span>
+<span class="alt-label">Typical flagship drone sensor</span>
+</div>
+<div class="alt-stat">
+<span class="alt-num">1858</span>
+<span class="alt-label">First known aerial photograph (Nadar, Paris)</span>
+</div>
+<div class="alt-stat">
+<span class="alt-num">2013</span>
+<span class="alt-label">Consumer drone photography begins (DJI Phantom)</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- TIMELINE STRIP -->
+<section class="timeline-strip" id="timeline">
+<h2 class="ts-head reveal">Moments in <em>Light</em></h2>
+<div class="ts-scroll reveal">
+<div class="ts-item">
+<div class="ts-content">
+<div class="ts-year">~1021</div>
+<div class="ts-event">Ibn al-Haytham describes the camera obscura scientifically</div>
+</div>
+<div class="ts-dot"></div>
+<div class="ts-meta"></div>
+</div>
+<div class="ts-item">
+<div class="ts-content">
+<div class="ts-year">1826</div>
+<div class="ts-event">Niépce makes the first permanent photograph</div>
+</div>
+<div class="ts-dot"></div>
+<div class="ts-meta"></div>
+</div>
+<div class="ts-item">
+<div class="ts-content">
+<div class="ts-year">1839</div>
+<div class="ts-event">Daguerreotype &amp; Calotype announced; photography goes public</div>
+</div>
+<div class="ts-dot"></div>
+<div class="ts-meta"></div>
+</div>
+<div class="ts-item">
+<div class="ts-content">
+<div class="ts-year">1858</div>
+<div class="ts-event">Nadar photographs Paris from a balloon — first aerial photo</div>
+</div>
+<div class="ts-dot"></div>
+<div class="ts-meta"></div>
+</div>
+<div class="ts-item">
+<div class="ts-content">
+<div class="ts-year">1888</div>
+<div class="ts-event">Kodak box camera: "You press the button, we do the rest"</div>
+</div>
+<div class="ts-dot"></div>
+<div class="ts-meta"></div>
+</div>
+<div class="ts-item">
+<div class="ts-content">
+<div class="ts-year">1935</div>
+<div class="ts-event">Kodachrome colour film transforms photography</div>
+</div>
+<div class="ts-dot"></div>
+<div class="ts-meta"></div>
+</div>
+<div class="ts-item">
+<div class="ts-content">
+<div class="ts-year">1975</div>
+<div class="ts-event">Kodak engineer invents the digital camera sensor</div>
+</div>
+<div class="ts-dot"></div>
+<div class="ts-meta"></div>
+</div>
+<div class="ts-item">
+<div class="ts-content">
+<div class="ts-year">2007</div>
+<div class="ts-event">iPhone launches; smartphone photography begins its rise</div>
+</div>
+<div class="ts-dot"></div>
+<div class="ts-meta"></div>
+</div>
+<div class="ts-item">
+<div class="ts-content">
+<div class="ts-year">2013</div>
+<div class="ts-event">DJI Phantom — drone photography reaches the consumer market</div>
+</div>
+<div class="ts-dot"></div>
+<div class="ts-meta"></div>
+</div>
+<div class="ts-item">
+<div class="ts-content">
+<div class="ts-year">Today</div>
+<div class="ts-event">AI, computational imaging, and drones redefine what a photograph is</div>
+</div>
+<div class="ts-dot"></div>
+<div class="ts-meta"></div>
+</div>
+</div>
+</section>
+<!-- CLOSING QUOTE -->
+<div class="closing">
+<div class="closing-inner reveal">
+<blockquote>
+      "Photography takes an instant out of time, altering life by holding it still."
+      <cite>— Dorothea Lange</cite>
+</blockquote>
+</div>
+</div>
+<!-- FOOTER -->
+<footer>
+<div class="ft-brand">Light &amp; Memory</div>
+<div class="ft-note">
+    Camera Obscura to Drone · A History of Still Photography
+  </div>
+<div class="copyright">
+    © 2026 MySkillGame by Surajit Roy. All Rights Reserved.
+  </div>
+</footer>
+<script>
+  // Loader
+  window.addEventListener('load', () => {
+    setTimeout(() => document.getElementById('loader').classList.add('out'), 900);
+  });
+
+  // Custom cursor
+  const dot  = document.getElementById('dot');
+  const ring = document.getElementById('ring');
+  document.addEventListener('mousemove', e => {
+    dot.style.left  = e.clientX + 'px';
+    dot.style.top   = e.clientY + 'px';
+    ring.style.left = e.clientX + 'px';
+    ring.style.top  = e.clientY + 'px';
+  });
+
+  // Scroll reveal
+  const revEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('v'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  revEls.forEach(el => obs.observe(el));
+</script>
+<script src="security.js"></script>
+
+<footer class="footer">
+<div style="margin-bottom:18px;">
+<a href="about.html">About</a> |
+<a href="privacy.html">Privacy Policy</a> |
+<a href="terms.html">Terms &amp; Conditions</a> |
+<a href="contact.html">Contact</a> |
+<a href="disclaimer.html">Disclaimer</a>
+</div>
+<div class="footer-name">MYSKILLGAME</div>
+<div class="footer-copy">© 2026 MySkillGame • Developed by Surajit Roy</div>
+</footer>
+</body>
+</html>

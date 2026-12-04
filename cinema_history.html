@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Surajit Roy" name="author"/>
+<meta content="© Surajit Roy" name="copyright"/>
+<meta content="index,follow" name="robots"/>
+<title>The Celluloid Century — A History of Cinema</title>
+<meta content="Practical parenting, communication and child development guidance from MySkillGame." name="description"/>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){
+    dataLayer.push(arguments);
+  }
+  gtag('js', new Date());
+  gtag('config', 'G-EC8BPWZDWC');
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&amp;family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --cream: #f5ede0;
+    --sepia: #c8a97a;
+    --dark: #1a1208;
+    --mid: #3d2c10;
+    --accent: #e8341a;
+    --silver: #b0a898;
+    --light-sepia: #e8d9c0;
+    --digital-blue: #1a3a5c;
+    --digital-cyan: #00c8e0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.75;
+    overflow-x: hidden;user-select:none;
+  }
+
+  /* ── FILM STRIP LOADER ── */
+  #loader {
+    position: fixed; inset: 0;
+    background: #000;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 999;
+    transition: opacity 0.8s ease 0.2s;
+  }
+  #loader.hidden { opacity: 0; pointer-events: none; }
+  .sprocket-strip {
+    display: flex; gap: 6px; align-items: center;
+  }
+  .sprocket-strip span {
+    display: block;
+    width: 18px; height: 26px;
+    background: #fff;
+    border-radius: 2px;
+    animation: filmFlicker 0.15s infinite alternate;
+  }
+  .sprocket-strip span:nth-child(odd) { animation-delay: 0.07s; }
+  @keyframes filmFlicker {
+    from { opacity: 0.1; }
+    to   { opacity: 1; }
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    overflow: hidden;
+    padding: 0 5vw 8vh;
+    border-bottom: 3px solid var(--sepia);
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 60%, rgba(200,169,122,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 70% 20%, rgba(232,52,26,0.06) 0%, transparent 50%),
+      repeating-linear-gradient(
+        90deg,
+        transparent 0px, transparent 58px,
+        rgba(200,169,122,0.04) 58px, rgba(200,169,122,0.04) 60px
+      ),
+      #0d0b07;
+  }
+
+  /* animated grain */
+  .hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.35;
+    animation: grainMove 0.5s steps(2) infinite;
+  }
+  @keyframes grainMove {
+    0%   { transform: translate(0,0); }
+    25%  { transform: translate(-2px, 1px); }
+    50%  { transform: translate(1px,-2px); }
+    75%  { transform: translate(2px, 1px); }
+    100% { transform: translate(-1px,2px); }
+  }
+
+  .film-sprockets {
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 52px;
+    display: flex; flex-direction: column; justify-content: space-around; align-items: center;
+    padding: 20px 0;
+    border-right: 2px solid rgba(200,169,122,0.2);
+  }
+  .film-sprockets::before {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; top: 0; bottom: 0;
+    background: rgba(0,0,0,0.4);
+  }
+  .sprocket-hole {
+    width: 22px; height: 16px;
+    border: 2px solid rgba(200,169,122,0.35);
+    border-radius: 3px;
+    position: relative; z-index: 1;
+  }
+
+  .film-sprockets-right {
+    position: absolute; right: 0; top: 0; bottom: 0;
+    width: 52px;
+    display: flex; flex-direction: column; justify-content: space-around; align-items: center;
+    padding: 20px 0;
+    border-left: 2px solid rgba(200,169,122,0.2);
+  }
+  .film-sprockets-right::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,0.4);
+  }
+
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--sepia);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    position: relative; z-index: 2;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.6s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 9vw, 9rem);
+    font-weight: 900;
+    line-height: 0.9;
+    color: var(--cream);
+    position: relative; z-index: 2;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.9s forwards;
+  }
+  .hero-title em {
+    display: block;
+    font-style: italic;
+    color: var(--sepia);
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--silver);
+    max-width: 480px;
+    margin-top: 1.5rem;
+    position: relative; z-index: 2;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.2s forwards;
+  }
+
+  .hero-year-band {
+    position: absolute;
+    right: 70px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, var(--accent) 30%, var(--accent) 70%, transparent);
+    opacity: 0.4;
+  }
+
+  .scroll-cue {
+    position: absolute; bottom: 2.5rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    font-family: 'Space Mono', monospace; font-size: 0.6rem;
+    letter-spacing: 0.25em; color: var(--sepia);
+    text-transform: uppercase; z-index: 2;
+    animation: fadePulse 2s ease-in-out infinite;
+  }
+  .scroll-cue::after {
+    content: '';
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--sepia), transparent);
+  }
+  @keyframes fadePulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0;
+    background: rgba(10,8,4,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,169,122,0.2);
+    z-index: 100;
+    padding: 0 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .nav-brand {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.2em;
+    color: var(--sepia); text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem; letter-spacing: 0.15em;
+    color: var(--silver); text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.25s;
+  }
+  .nav-links a:hover { color: var(--sepia); }
+
+  /* ── SECTIONS ── */
+  .era {
+    padding: 7rem 5vw;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .era-number {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(6rem, 18vw, 18rem);
+    font-weight: 900;
+    font-style: italic;
+    position: absolute;
+    right: -2vw; top: 2rem;
+    color: rgba(200,169,122,0.05);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .era-inner {
+    max-width: 820px;
+    position: relative; z-index: 1;
+  }
+
+  .era-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.3em;
+    color: var(--accent);
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 1.2rem;
+  }
+  .era-tag::before {
+    content: '';
+    display: inline-block;
+    width: 30px; height: 1px;
+    background: var(--accent);
+  }
+
+  .era-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+  .era-heading em { color: var(--sepia); font-style: italic; }
+
+  .era-subheading {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--silver);
+    margin-bottom: 2rem;
+    border-left: 3px solid var(--accent);
+    padding-left: 1rem;
+  }
+
+  .era-body {
+    color: var(--light-sepia);
+    font-size: 1.05rem;
+    line-height: 1.85;
+    font-weight: 300;
+  }
+  .era-body p { margin-bottom: 1.3rem; }
+  .era-body strong { color: var(--cream); font-weight: 600; }
+
+  /* alternating bg */
+  .era:nth-child(odd) { background: #0d0b07; }
+  .era:nth-child(even) { background: #120e06; }
+
+  /* ── DEVICE CARD GRID ── */
+  .device-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin: 3rem 0;
+  }
+
+  .device-card {
+    border: 1px solid rgba(200,169,122,0.2);
+    padding: 1.5rem;
+    position: relative;
+    background: rgba(200,169,122,0.03);
+    transition: border-color 0.3s, background 0.3s;
+    cursor: default;
+  }
+  .device-card::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 2rem;
+    width: 3rem; height: 2px;
+    background: var(--accent);
+    transition: width 0.3s;
+  }
+  .device-card:hover { border-color: rgba(200,169,122,0.5); background: rgba(200,169,122,0.07); }
+  .device-card:hover::before { width: 5rem; }
+
+  .device-icon {
+    font-size: 2rem; margin-bottom: 0.8rem;
+    display: block;
+  }
+  .device-name {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem; letter-spacing: 0.15em;
+    color: var(--sepia);
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+  .device-year {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem; color: var(--accent);
+    margin-bottom: 0.8rem;
+  }
+  .device-desc {
+    font-size: 0.9rem; color: var(--silver);
+    line-height: 1.65;
+    font-family: 'Crimson Pro', serif;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    padding: 7rem 5vw;
+    background: #0a0804;
+    position: relative;
+  }
+  .timeline-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900; font-style: italic;
+    color: var(--cream);
+    text-align: center;
+    margin-bottom: 5rem;
+  }
+  .timeline-title span { color: var(--sepia); }
+
+  .tl-track {
+    position: relative;
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  .tl-track::before {
+    content: '';
+    position: absolute;
+    left: 50%; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--sepia) 10%, var(--sepia) 90%, transparent);
+    transform: translateX(-50%);
+  }
+
+  .tl-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+    margin-bottom: 3.5rem;
+    position: relative;
+  }
+  .tl-item:nth-child(even) {
+    flex-direction: row-reverse;
+  }
+
+  .tl-year {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 900; font-style: italic;
+    color: var(--sepia);
+    width: calc(50% - 2rem);
+    text-align: right;
+    padding-right: 3rem;
+    flex-shrink: 0;
+  }
+  .tl-item:nth-child(even) .tl-year {
+    text-align: left;
+    padding-right: 0; padding-left: 3rem;
+  }
+
+  .tl-dot {
+    position: absolute;
+    left: 50%; top: 0.4rem;
+    transform: translateX(-50%);
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--dark);
+    box-shadow: 0 0 0 4px rgba(232,52,26,0.2);
+    flex-shrink: 0;
+  }
+
+  .tl-content {
+    width: calc(50% - 2rem);
+    padding-left: 3rem;
+    flex-shrink: 0;
+  }
+  .tl-item:nth-child(even) .tl-content {
+    padding-left: 0; padding-right: 3rem;
+    text-align: right;
+  }
+  .tl-content h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--cream); margin-bottom: 0.4rem;
+  }
+  .tl-content p {
+    font-size: 0.9rem; color: var(--silver);
+    line-height: 1.6;
+    font-family: 'Crimson Pro', serif;
+  }
+
+  /* ── DIGITAL ERA SPECIAL ── */
+  .digital-section {
+    padding: 7rem 5vw;
+    background: linear-gradient(135deg, #080c14 0%, #0d1520 50%, #080c14 100%);
+    border-top: 1px solid rgba(0,200,224,0.15);
+    border-bottom: 1px solid rgba(0,200,224,0.15);
+    position: relative; overflow: hidden;
+  }
+  .digital-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 80% 50%, rgba(0,200,224,0.05) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 50%, rgba(26,58,92,0.15) 0%, transparent 60%);
+  }
+  .digital-section .era-tag { color: var(--digital-cyan); }
+  .digital-section .era-tag::before { background: var(--digital-cyan); }
+  .digital-section .era-subheading { border-color: var(--digital-cyan); }
+  .digital-section .era-number { color: rgba(0,200,224,0.04); }
+
+  .digital-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin: 3rem 0;
+    max-width: 700px;
+  }
+  .digital-stat {
+    background: rgba(0,200,224,0.04);
+    border: 1px solid rgba(0,200,224,0.12);
+    padding: 1.5rem;
+    text-align: center;
+  }
+  .digital-stat .num {
+    font-family: 'Space Mono', monospace;
+    font-size: 2rem; font-weight: 700;
+    color: var(--digital-cyan);
+    display: block; margin-bottom: 0.3rem;
+  }
+  .digital-stat .label {
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.9rem; color: var(--silver);
+    font-style: italic;
+  }
+
+  /* ── QUOTE BLOCK ── */
+  .pullquote {
+    padding: 5rem 5vw;
+    background: #0d0b07;
+    display: flex; justify-content: center;
+    border-top: 1px solid rgba(200,169,122,0.1);
+    border-bottom: 1px solid rgba(200,169,122,0.1);
+  }
+  .pullquote blockquote {
+    max-width: 700px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--cream);
+    text-align: center;
+    line-height: 1.5;
+    position: relative;
+    padding: 0 2rem;
+  }
+  .pullquote blockquote::before {
+    content: '\201C';
+    position: absolute; left: -1rem; top: -1.5rem;
+    font-size: 6rem;
+    color: rgba(200,169,122,0.15);
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+  .pullquote cite {
+    display: block; margin-top: 1rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.2em;
+    color: var(--sepia);
+    font-style: normal;
+    text-transform: uppercase;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060503;
+    border-top: 1px solid rgba(200,169,122,0.15);
+    padding: 4rem 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-style: italic;
+    color: var(--sepia);
+  }
+  .footer-note {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem; letter-spacing: 0.15em;
+    color: rgba(200,169,122,0.35);
+    text-transform: uppercase;
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 680px) {
+    .tl-track::before { left: 20px; }
+    .tl-item, .tl-item:nth-child(even) { flex-direction: column; gap: 0.5rem; }
+    .tl-year, .tl-item:nth-child(even) .tl-year { width: auto; text-align: left; padding: 0 0 0 3rem; font-size: 1.2rem; }
+    .tl-content, .tl-item:nth-child(even) .tl-content { width: auto; padding: 0 0 0 3rem; text-align: left; }
+    .tl-dot { left: 20px; }
+    .digital-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1034022057999423"></script><link href="https://myskillgame.netlify.app/11-7-26 website/cinema_history.html" rel="canonical"/></head>
+<body>
+<!-- Loader -->
+<div id="loader">
+<div class="sprocket-strip">
+<span></span><span></span><span></span><span></span><span></span>
+<span></span><span></span><span></span><span></span><span></span>
+</div>
+</div>
+<!-- Navigation -->
+<nav>
+<div class="nav-brand">The Celluloid Century</div>
+<ul class="nav-links">
+<li><a href="#silent">Silent Era</a></li>
+<li><a href="#bioscope">Bioscope</a></li>
+<li><a href="#formats">Formats</a></li>
+<li><a href="#digital">Digital</a></li>
+<li><a href="#timeline">Timeline</a></li>
+</ul>
+</nav>
+<!-- Hero -->
+<section id="hero">
+<div class="hero-bg"></div>
+<div class="film-sprockets">
+<div class="sprocket-hole"></div><div class="sprocket-hole"></div>
+<div class="sprocket-hole"></div><div class="sprocket-hole"></div>
+<div class="sprocket-hole"></div><div class="sprocket-hole"></div>
+<div class="sprocket-hole"></div><div class="sprocket-hole"></div>
+<div class="sprocket-hole"></div><div class="sprocket-hole"></div>
+<div class="sprocket-hole"></div><div class="sprocket-hole"></div>
+</div>
+<div class="film-sprockets-right">
+<div class="sprocket-hole"></div><div class="sprocket-hole"></div>
+<div class="sprocket-hole"></div><div class="sprocket-hole"></div>
+<div class="sprocket-hole"></div><div class="sprocket-hole"></div>
+<div class="sprocket-hole"></div><div class="sprocket-hole"></div>
+<div class="sprocket-hole"></div><div class="sprocket-hole"></div>
+<div class="sprocket-hole"></div><div class="sprocket-hole"></div>
+</div>
+<div class="hero-year-band"></div>
+<p class="hero-eyebrow">A Narrative History of Moving Images</p>
+<h1 class="hero-title">The<br/><em>Celluloid</em><br/>Century</h1>
+<p class="hero-sub">From flickering shadows on a white wall to pixels streaming across the world — the extraordinary journey of cinema and its machines.</p>
+<div class="scroll-cue">Scroll</div>
+</section>
+<!-- Section 1: Silent Era -->
+<section class="era" id="silent">
+<div class="era-number">01</div>
+<div class="era-inner reveal">
+<div class="era-tag">1880s–1920s</div>
+<h2 class="era-heading">The <em>Silent</em> Picture Era</h2>
+<p class="era-subheading">When images learned to move, but the world had not yet found its voice.</p>
+<div class="era-body">
+<p>The story of cinema begins not with a script or a star, but with a <strong>scientific obsession</strong> — the desire to capture motion itself. Philosophers and scientists had long known that the human eye retains an image for a fraction of a second after it disappears, a phenomenon called <strong>persistence of vision</strong>. It was this quirk of human perception that made movies possible.</p>
+<p>In the 1870s and 1880s, pioneers like <strong>Eadweard Muybridge</strong> photographed horses galloping in rapid sequence, proving that all four hooves leave the ground simultaneously — and that sequential images could depict motion. His work inspired <strong>Thomas Edison</strong> and his assistant William Dickson to develop the <strong>Kinetoscope</strong> (1891), a peep-show machine that let one person at a time watch a looping strip of film.</p>
+<p>Then came the revolution. On December 28, 1895, <strong>Auguste and Louis Lumière</strong> projected moving pictures onto a large screen for a paying audience in Paris. Their short films — workers leaving a factory, a train arriving at a station — astonished viewers who had never seen anything like it. The modern cinema was born.</p>
+<p>Silent films were never truly silent. They were accompanied by <strong>live piano players, orchestras, or mechanical organs</strong> in the theatre. Actors communicated through exaggerated gestures, expressive faces, and intertitles — text cards cut into the film. Directors like <strong>D.W. Griffith, Charlie Chaplin, Buster Keaton, and F.W. Murnau</strong> turned this limitation into a profound visual art form. The silent era lasted roughly from 1895 to 1930, when the arrival of synchronized sound forever changed the medium.</p>
+</div>
+</div>
+</section>
+<!-- Pullquote -->
+<div class="pullquote">
+<blockquote class="reveal">
+    "All you need to make a movie is a girl and a gun."
+    <cite>— Jean-Luc Godard</cite>
+</blockquote>
+</div>
+<!-- Section 2: Bioscope -->
+<section class="era" id="bioscope">
+<div class="era-number">02</div>
+<div class="era-inner reveal">
+<div class="era-tag">The Travelling Showman's Machine</div>
+<h2 class="era-heading">The <em>Bioscope</em></h2>
+<p class="era-subheading">A magic lantern for the masses — cinema before the cinema hall.</p>
+<div class="era-body">
+<p>Before grand theatres were built, cinema traveled. The <strong>Bioscope</strong> — a portable film projector developed in the late 1890s — was the vehicle through which millions of ordinary people in Asia, Africa, and the colonial world first encountered the moving image. The name, derived from the Greek words for "life" and "see," perfectly captured the wonder it inspired.</p>
+<p>Travelling showmen would arrive in town squares, marketplaces, and fairgrounds with their Bioscope set up on a cart. A white sheet or a freshly painted wall served as the screen. For a small fee, villagers and city folk alike crowded in to watch short films: <strong>actualities</strong> (real events), trick films, comedy sketches, or exotic footage from far-away lands. In India, the Bioscope became enormously popular, and the word persisted in Bengali and other languages long after the technology moved on — even today, "bioscope" is a fond, nostalgic term for cinema in this part of the world.</p>
+<p>The Bioscope democratized the spectacle of film before permanent cinemas could be established. It was <strong>cinema as festival, as carnival, as communal magic</strong> — projected under open skies, powered sometimes by kerosene lamps or early electric generators, drawing gasps of disbelief and delight from audiences who had never imagined such things were possible.</p>
+<p>The era of the travelling Bioscope gradually ended as <strong>permanent cinema halls</strong> were constructed through the 1910s and 1920s. But its legacy endures in the vocabulary of cinema-going, and in the deep emotional memory of the communities it served.</p>
+</div>
+</div>
+</section>
+<!-- Section 3: Film Cameras & Formats -->
+<section class="era" id="formats">
+<div class="era-number">03</div>
+<div class="era-inner reveal">
+<div class="era-tag">The Tools of the Trade</div>
+<h2 class="era-heading">Film, <em>Video</em> &amp; the Camera Revolution</h2>
+<p class="era-subheading">From celluloid reels to magnetic tape — how filmmakers recorded the world.</p>
+<div class="era-body">
+<p>For the first half of cinema's history, <strong>celluloid film</strong> was the only recording medium available. Film stocks evolved dramatically — from slow, grainy orthochromatic emulsions that rendered the sky white, to fast panchromatic stocks that could capture the full tonal range of the human face. The industry standardized on <strong>35mm film</strong>, a format established by Edison in the 1890s and still in use today for prestige productions.</p>
+<p>By the 1960s and 1970s, <strong>16mm and Super-8 formats</strong> had democratized filmmaking for documentarians, independent filmmakers, and home movie enthusiasts. Then came the video revolution, and with it an entirely new set of technologies that would eventually challenge and then replace film.</p>
+</div>
+</div>
+<!-- Device Cards -->
+<div class="device-grid reveal" style="max-width:1100px; margin-top: 3rem;">
+<div class="device-card">
+<span class="device-icon">🎬</span>
+<div class="device-name">M1000 Film Camera</div>
+<div class="device-year">c. 1960s–70s</div>
+<div class="device-desc">Professional-grade film cameras like the Mitchells and Arriflex M-series became workhorses of the studio era. The designation "M1000" refers to large-format, high-capacity magazine film cameras capable of shooting up to 1,000-foot rolls for long continuous takes. Their precision optics and rock-steady registration defined the cinematic image for decades.</div>
+</div>
+<div class="device-card">
+<span class="device-icon">🎥</span>
+<div class="device-name">M7 / Bolex &amp; Super-8</div>
+<div class="device-year">1960s–1980s</div>
+<div class="device-desc">Compact, hand-holdable film cameras like the Bolex H16 and various M7-class bodies put filmmaking into the hands of independents and documentarians. Super-8 cartridges made home movies simple enough for anyone. Nouvelle Vague directors like Godard and Truffaut built their aesthetic partly around the freedom these lighter cameras afforded.</div>
+</div>
+<div class="device-card">
+<span class="device-icon">📹</span>
+<div class="device-name">Early Video Cameras</div>
+<div class="device-year">1970s–1980s</div>
+<div class="device-desc">The first practical video cameras for broadcast — massive, studio-bound tubes — gave way to portable "ENG" (Electronic News Gathering) cameras in the 1970s. Suddenly, news could be shot and broadcast on the same day. The distinctive, slightly washed-out look of 1970s video became its own aesthetic signature.</div>
+</div>
+<div class="device-card">
+<span class="device-icon">📼</span>
+<div class="device-name">Sony Betamax &amp; Hi-Band</div>
+<div class="device-year">1975–1990s</div>
+<div class="device-desc">Sony's Betamax (1975) launched the home video age. Though it lost the consumer format war to VHS, Betacam — Sony's professional derivative — became the broadcast industry standard for two decades. <strong>Hi-Band Betacam (Beta SP)</strong> offered superior resolution and became the dominant format for TV production worldwide through the 1980s and 90s, prized for its image quality and reliability.</div>
+</div>
+<div class="device-card">
+<span class="device-icon">🖥️</span>
+<div class="device-name">Sony Digital 8 &amp; MiniDV</div>
+<div class="device-year">1990s–2000s</div>
+<div class="device-desc">Sony's Digital 8 format bridged the gap between analogue Hi8 and fully digital capture. MiniDV cassettes, arriving in 1995, brought near-broadcast-quality digital video to consumers and independent filmmakers. The Dogme 95 movement embraced digital video aesthetics as an artistic choice, and films like <em>The Blair Witch Project</em> (1999) proved that small digital cameras could reach mass audiences.</div>
+</div>
+<div class="device-card">
+<span class="device-icon">💾</span>
+<div class="device-name">Professional Digital Cameras</div>
+<div class="device-year">2000s–Present</div>
+<div class="device-desc">The 2000s saw the rapid shift to fully digital acquisition in both broadcast and cinema. Cameras from Sony, Panasonic, and later RED and ARRI replaced tape with solid-state memory cards. The Canon 5D Mark II (2008) demonstrated that a DSLR could shoot cinematic video, igniting an indie filmmaking revolution that continues to this day.</div>
+</div>
+</div>
+</section>
+<!-- Section 4: Digital Era -->
+<section class="era digital-section" id="digital">
+<div class="era-number">04</div>
+<div class="era-inner reveal">
+<div class="era-tag">2000s–Present</div>
+<h2 class="era-heading">The <em>Digital</em> Revolution</h2>
+<p class="era-subheading">When cinema became data — and data became everything.</p>
+<div class="era-body">
+<p>The shift to digital was not merely technological — it was <strong>philosophical</strong>. Film had always been an analogue medium: light struck silver halide crystals and burned a physical impression into the emulsion. Digital cinema replaced this chemical process with mathematics. Every frame became a grid of pixels, every colour a number, every image a file.</p>
+<p>The implications were staggering. <strong>Post-production transformed</strong> beyond recognition — non-linear editing systems like Avid and Final Cut Pro replaced the physical cutting of film. Digital intermediate processes allowed filmmakers to adjust colour and contrast with infinite precision. <strong>Computer-Generated Imagery (CGI)</strong>, pioneered in films like <em>Terminator 2</em> (1991) and perfected in <em>The Matrix</em> (1999), allowed filmmakers to depict anything imaginable.</p>
+<p>Distribution changed just as profoundly. Digital cinema packages (DCPs) replaced 35mm prints for theatrical exhibition. Then streaming services — Netflix, Amazon Prime, Disney+ — dismantled the traditional theatrical window altogether. Today, <strong>a filmmaker with a smartphone and a laptop can produce work that reaches millions of viewers worldwide</strong>, without a studio, a distributor, or a single reel of film.</p>
+<p>Yet even as digital dominates, a <strong>renewed appreciation for film</strong> has emerged. Directors like Christopher Nolan, Quentin Tarantino, and Paul Thomas Anderson insist on shooting 35mm or 70mm film, arguing that no digital sensor yet matches the organic quality, dynamic range, and emotional resonance of celluloid. Film and digital now coexist — two parallel languages for telling the same stories.</p>
+</div>
+<div class="digital-grid reveal">
+<div class="digital-stat">
+<span class="num">8K</span>
+<span class="label">Resolution of top digital cinema cameras</span>
+</div>
+<div class="digital-stat">
+<span class="num">4T+</span>
+<span class="label">Hours of video uploaded to YouTube daily</span>
+</div>
+<div class="digital-stat">
+<span class="num">1895</span>
+<span class="label">Year of the first public film screening</span>
+</div>
+<div class="digital-stat">
+<span class="num">130+</span>
+<span class="label">Years of continuous cinematic evolution</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Timeline -->
+<section class="timeline" id="timeline">
+<h2 class="timeline-title reveal">A <span>Century</span> in Frame</h2>
+<div class="tl-track">
+<div class="tl-item reveal">
+<div class="tl-year">1877</div>
+<div class="tl-dot"></div>
+<div class="tl-content">
+<h4>Muybridge's Galloping Horse</h4>
+<p>Eadweard Muybridge photographs a galloping horse in sequence, proving motion can be captured frame by frame — the conceptual seed of cinema.</p>
+</div>
+</div>
+<div class="tl-item reveal">
+<div class="tl-year">1891</div>
+<div class="tl-dot"></div>
+<div class="tl-content">
+<h4>Edison's Kinetoscope</h4>
+<p>Thomas Edison's peep-show film device allows individual viewing of short looping films. Cinema as private spectacle.</p>
+</div>
+</div>
+<div class="tl-item reveal">
+<div class="tl-year">1895</div>
+<div class="tl-dot"></div>
+<div class="tl-content">
+<h4>Lumière Brothers' First Public Screening</h4>
+<p>Paris, December 28th. The first paid public film screening. Cinema as shared, communal experience — the birth of a mass medium.</p>
+</div>
+</div>
+<div class="tl-item reveal">
+<div class="tl-year">Late 1890s</div>
+<div class="tl-dot"></div>
+<div class="tl-content">
+<h4>The Bioscope Arrives in Asia</h4>
+<p>Travelling showmen bring the Bioscope across India and Southeast Asia. Cinema becomes a fairground wonder, a folk spectacle under open skies.</p>
+</div>
+</div>
+<div class="tl-item reveal">
+<div class="tl-year">1927</div>
+<div class="tl-dot"></div>
+<div class="tl-content">
+<h4>The Jazz Singer — Sound Arrives</h4>
+<p>The first feature-length "talkie" ends the silent era almost overnight. Studios scramble to wire theatres for sound. Hundreds of silent stars find their careers suddenly over.</p>
+</div>
+</div>
+<div class="tl-item reveal">
+<div class="tl-year">1935</div>
+<div class="tl-dot"></div>
+<div class="tl-content">
+<h4>Technicolor Comes of Age</h4>
+<p><em>Becky Sharp</em> is the first feature shot in three-strip Technicolor. Within years, colour becomes the expectation. Black-and-white becomes a stylistic choice rather than a necessity.</p>
+</div>
+</div>
+<div class="tl-item reveal">
+<div class="tl-year">1960s</div>
+<div class="tl-dot"></div>
+<div class="tl-content">
+<h4>M1000 &amp; Professional Film Cameras</h4>
+<p>High-capacity magazine film cameras enable long, uninterrupted takes. The "New Hollywood" generation exploits the expressive freedom of these tools.</p>
+</div>
+</div>
+<div class="tl-item reveal">
+<div class="tl-year">1975</div>
+<div class="tl-dot"></div>
+<div class="tl-content">
+<h4>Sony Betamax &amp; the Video Age</h4>
+<p>Consumer video recording arrives. People can now watch movies at home, on their own schedule — the studios are terrified, then adapt.</p>
+</div>
+</div>
+<div class="tl-item reveal">
+<div class="tl-year">1980s</div>
+<div class="tl-dot"></div>
+<div class="tl-content">
+<h4>Hi-Band Betacam Dominates Broadcast</h4>
+<p>Beta SP becomes the global standard for professional television production. News, documentaries, and dramas are all shot and edited on tape.</p>
+</div>
+</div>
+<div class="tl-item reveal">
+<div class="tl-year">1995</div>
+<div class="tl-dot"></div>
+<div class="tl-content">
+<h4>MiniDV &amp; Toy Story</h4>
+<p>MiniDV democratizes digital video. Simultaneously, Pixar's <em>Toy Story</em> proves that fully computer-generated feature films are possible — and commercially viable.</p>
+</div>
+</div>
+<div class="tl-item reveal">
+<div class="tl-year">2000s</div>
+<div class="tl-dot"></div>
+<div class="tl-content">
+<h4>Digital Cameras Replace Film in Production</h4>
+<p>RED, ARRI Alexa, and Sony F-series cameras shoot feature films with no film stock at all. The transition from analogue to digital is effectively complete in most production contexts.</p>
+</div>
+</div>
+<div class="tl-item reveal">
+<div class="tl-year">Today</div>
+<div class="tl-dot"></div>
+<div class="tl-content">
+<h4>Streaming, AI &amp; the Eternal Frame</h4>
+<p>Cinema lives on every screen. Streaming reshapes distribution; AI tools assist (and threaten) creators; and yet the fundamental magic — a story told in moving pictures — remains exactly what it was in 1895.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Closing Quote -->
+<div class="pullquote">
+<blockquote class="reveal">
+    "Cinema is a mirror by which we often see ourselves."
+    <cite>— Martin Scorsese</cite>
+</blockquote>
+</div>
+<!-- Footer -->
+<footer>
+<div class="footer-brand">The Celluloid Century</div>
+<div class="footer-note">From Bioscope to Bytes  ·  A Narrative History of Cinema</div>
+</footer>
+<footer class="site-footer">
+   © 2026 MySkillGame • Educational Games &amp; Awareness Projects
+</footer>
+<script>
+  // Loader
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('loader').classList.add('hidden');
+    }, 800);
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  revealEls.forEach(el => observer.observe(el));
+</script><script src="security.js"></script>
+
+<footer class="footer">
+<div style="margin-bottom:18px;">
+<a href="about.html">About</a> |
+<a href="privacy.html">Privacy Policy</a> |
+<a href="terms.html">Terms &amp; Conditions</a> |
+<a href="contact.html">Contact</a> |
+<a href="disclaimer.html">Disclaimer</a>
+</div>
+<div class="footer-name">MYSKILLGAME</div>
+<div class="footer-copy">© 2026 MySkillGame • Developed by Surajit Roy</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Surajit Roy" name="author"/>
+<meta content="© Surajit Roy" name="copyright"/>
+<meta content="index,follow" name="robots"/>
+<title>Body Speaks — Part 2 | MySkillGame</title>
+<meta content="Stress signals, heart warnings, virus vs bacteria, mobile addiction effects, and movement as medicine — free health awareness by MySkillGame." name="description"/>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-EC8BPWZDWC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EC8BPWZDWC');
+</script>
+<!-- Android back button support -->
+<script>
+  history.pushState({page:1}, '', '');
+  window.addEventListener('popstate', function(e){
+    if(document.getElementById('modal') && document.getElementById('modal').style.display !== 'none'){
+      closeModal(); history.pushState({page:1}, '', '');
+    }
+  });
+</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&amp;family=Lato:wght@300;400;700&amp;family=Cinzel:wght@400;600;900&amp;display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-pale: #F5E6B8;
+  --deep: #0A0F1E;
+  --deep2: #111827;
+  --navy: #1A2340;
+  --navy2: #1E2D50;
+  --white: #F9F6EF;
+  --text: #E8E0D0;
+  --muted: #9A9080;
+  --accent: #4A9ECC;
+  --green: #4CAF82;
+  --coral: #f87171;
+  --amber: #fbbf24;
+  --teal: #22d3ee;
+  --purple: #a78bfa;
+  --radius: 4px;
+  --border: rgba(201,168,76,0.15);
+  --border-hi: rgba(201,168,76,0.3);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--deep); }
+::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.3); border-radius: 99px; }
+
+body {
+  font-family: 'Lato', sans-serif;
+  font-weight: 300;
+  background: var(--deep);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;user-select:none;
+}
+
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none; opacity: 0.4;
+}
+.layer { position: relative; z-index: 1; }
+
+/* LOADER */
+#loader {
+  position: fixed; inset: 0; z-index: 9999;
+  background: var(--deep);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 18px;
+  transition: opacity 0.5s, visibility 0.5s;
+}
+#loader.hidden { opacity: 0; visibility: hidden; }
+.loader-icon { font-size: 3rem; animation: pulse 1s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.12);opacity:0.7} }
+.loader-text { font-family:'Cinzel',serif; font-size:1.1rem; letter-spacing:4px; color:var(--gold); }
+.loader-sub { font-size:10px; color:var(--muted); letter-spacing:0.2em; text-transform:uppercase; font-family:'Cinzel',serif; }
+.loader-bar { width:180px; height:1px; background:rgba(201,168,76,0.2); border-radius:99px; overflow:hidden; }
+.loader-bar-fill { height:100%; width:0%; background:linear-gradient(90deg,var(--gold),var(--gold-light)); animation:loadFill 1.2s ease forwards; }
+@keyframes loadFill { to { width:100%; } }
+
+/* NAV */
+.nav {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:16px 32px;
+  background:rgba(10,15,30,0.93);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo { font-family:'Cinzel',serif; font-size:0.8rem; letter-spacing:3px; color:var(--gold); }
+.nav-part { font-family:'Cinzel',serif; font-size:0.62rem; letter-spacing:2px; color:var(--muted); }
+
+/* HERO */
+.hero {
+  position:relative; min-height:72vh;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; padding:120px 24px 80px;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(247,100,100,0.1) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 40% at 80% 85%, rgba(74,158,204,0.07) 0%, transparent 55%),
+    linear-gradient(180deg, #0A0F1E 0%, #111827 100%);
+}
+.hero::after {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.hero-eyebrow {
+  font-family:'Cinzel',serif; font-size:9px; letter-spacing:5px; color:var(--gold);
+  border:1px solid var(--border-hi); padding:6px 18px; margin-bottom:24px;
+  animation:fadeDown 0.9s 0.2s ease both;
+}
+.hero-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.4rem, 5.5vw, 4rem); font-weight:900; line-height:1.05;
+  color:var(--white); margin-bottom:8px;
+  animation:fadeDown 0.9s 0.3s ease both;
+}
+.hero-title em {
+  font-style:italic;
+  background:linear-gradient(135deg,#f87171,#fbbf24);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+.hero-subtitle {
+  font-family:'Cinzel',serif; font-size:clamp(0.58rem,1.3vw,0.75rem);
+  letter-spacing:5px; color:var(--muted); margin-bottom:28px;
+  animation:fadeDown 0.9s 0.4s ease both;
+}
+.hero-tagline {
+  max-width:580px; font-size:0.97rem; line-height:1.9;
+  color:var(--muted); font-weight:300;
+  animation:fadeUp 0.9s 0.5s ease both;
+}
+.hero-divider {
+  width:60px; height:1px; background:linear-gradient(90deg,var(--coral),var(--gold));
+  margin:24px auto; animation:fadeUp 0.9s 0.6s ease both;
+}
+
+/* NAV PILLS — chapter quick-nav */
+.chapter-nav {
+  display:flex; gap:10px; flex-wrap:wrap; justify-content:center;
+  padding:28px 24px; max-width:900px; margin:0 auto;
+  animation:fadeUp 0.9s 0.7s ease both;
+}
+.chapter-pill {
+  font-family:'Cinzel',serif; font-size:9px; letter-spacing:2px;
+  padding:8px 16px; border-radius:2px;
+  border:1px solid var(--border); color:var(--muted);
+  background:rgba(255,255,255,0.02);
+  text-decoration:none; transition:all 0.2s; cursor:pointer;
+}
+.chapter-pill:hover { border-color:var(--gold); color:var(--gold); background:rgba(201,168,76,0.07); }
+.chapter-pill.c1 { border-color:rgba(167,139,250,0.4); color:var(--purple); }
+.chapter-pill.c2 { border-color:rgba(248,113,113,0.4); color:var(--coral); }
+.chapter-pill.c3 { border-color:rgba(74,158,204,0.4); color:var(--accent); }
+.chapter-pill.c4 { border-color:rgba(251,191,36,0.4); color:var(--amber); }
+.chapter-pill.c5 { border-color:rgba(76,175,130,0.4); color:var(--green); }
+
+@keyframes fadeDown { from{opacity:0;transform:translateY(-18px)} to{opacity:1;transform:none} }
+@keyframes fadeUp   { from{opacity:0;transform:translateY(18px)}  to{opacity:1;transform:none} }
+
+/* SECTION COMMON */
+.section { padding:80px 24px; }
+.section-wrap { max-width:1100px; margin:0 auto; }
+.section-label {
+  font-family:'Cinzel',serif; font-size:9px; letter-spacing:5px;
+  margin-bottom:12px; display:block;
+}
+.section-heading {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.6rem, 3.5vw, 2.4rem); font-weight:700;
+  color:var(--white); line-height:1.2; margin-bottom:14px;
+}
+.section-sub {
+  font-size:0.9rem; color:var(--muted); line-height:1.9;
+  max-width:660px; margin-bottom:40px;
+}
+.accent-line { width:50px; height:2px; margin-bottom:36px; }
+
+/* SYMPTOM CARDS grid */
+.symptom-grid {
+  display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:12px;
+  margin-bottom:32px;
+}
+.symptom-card {
+  background:linear-gradient(135deg, var(--navy), var(--navy2));
+  border:1px solid var(--border); padding:22px 18px;
+  transition:transform 0.2s, border-color 0.2s; position:relative; overflow:hidden;
+}
+.symptom-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  opacity:0; transition:opacity 0.3s;
+}
+.symptom-card:hover { transform:translateY(-3px); }
+.symptom-card:hover::before { opacity:1; }
+.sc-icon { font-size:2rem; margin-bottom:10px; display:block; }
+.sc-name { font-family:'Cinzel',serif; font-size:0.72rem; letter-spacing:2px; color:var(--white); margin-bottom:6px; font-weight:600; }
+.sc-desc { font-size:0.8rem; color:var(--muted); line-height:1.65; }
+
+/* QUOTE BLOCK */
+.quote-block {
+  border-left:3px solid var(--gold); padding:18px 24px;
+  background:rgba(201,168,76,0.05); margin:32px 0;
+  font-family:'Playfair Display',serif; font-style:italic;
+  font-size:1.05rem; color:var(--gold-pale); line-height:1.7;
+}
+
+/* EMERGENCY CARD */
+.emergency-card {
+  background:linear-gradient(135deg, rgba(248,113,113,0.15), rgba(220,38,38,0.08));
+  border:1px solid rgba(248,113,113,0.4);
+  border-left:4px solid var(--coral);
+  padding:28px 24px; margin:32px 0;
+}
+.emergency-card .ec-title {
+  font-family:'Cinzel',serif; font-size:0.78rem; letter-spacing:3px;
+  color:var(--coral); margin-bottom:14px; font-weight:600;
+  display:flex; align-items:center; gap:10px;
+}
+.emergency-list { list-style:none; display:flex; flex-direction:column; gap:8px; }
+.emergency-list li {
+  display:flex; align-items:flex-start; gap:10px;
+  font-size:0.88rem; color:var(--text); line-height:1.6;
+}
+.emergency-list li::before {
+  content:'▸'; color:var(--coral); flex-shrink:0; margin-top:2px; font-size:0.75rem;
+}
+
+/* COMPARISON TABLE — virus vs bacteria */
+.compare-wrap { overflow-x:auto; margin:32px 0; }
+.compare-table {
+  width:100%; border-collapse:collapse; min-width:480px;
+}
+.compare-table th {
+  font-family:'Cinzel',serif; font-size:0.72rem; letter-spacing:3px;
+  padding:14px 18px; text-align:left;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.th-virus { background:rgba(74,158,204,0.15); color:var(--accent); }
+.th-bact  { background:rgba(76,175,130,0.15);  color:var(--green); }
+.th-cat   { background:rgba(255,255,255,0.04); color:var(--muted); font-size:0.65rem; }
+.compare-table td {
+  padding:12px 18px; font-size:0.83rem; color:var(--text);
+  border-bottom:1px solid rgba(255,255,255,0.05); line-height:1.6; vertical-align:top;
+}
+.compare-table tr:nth-child(even) td { background:rgba(255,255,255,0.02); }
+.tag-virus { color:var(--accent); }
+.tag-bact  { color:var(--green);  }
+.antibiotic-note {
+  background:linear-gradient(135deg, rgba(76,175,130,0.1), rgba(34,211,238,0.06));
+  border:1px solid rgba(76,175,130,0.3); padding:18px 22px; margin-top:20px;
+}
+.antibiotic-note p { font-size:0.88rem; color:var(--text); line-height:1.8; }
+.antibiotic-note strong { color:var(--green); font-weight:700; }
+
+/* BODY EFFECT TIMELINE — mobile addiction */
+.timeline { display:flex; flex-direction:column; gap:0; margin:32px 0; }
+.tl-item {
+  display:flex; gap:20px; align-items:flex-start;
+  padding:18px 0; border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.tl-item:last-child { border-bottom:none; }
+.tl-dot {
+  width:36px; height:36px; border-radius:50%; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.1rem; margin-top:2px;
+}
+.tl-body { flex:1; }
+.tl-name { font-family:'Cinzel',serif; font-size:0.72rem; letter-spacing:2px; color:var(--white); margin-bottom:4px; font-weight:600; }
+.tl-desc { font-size:0.83rem; color:var(--muted); line-height:1.65; }
+
+/* MOVEMENT CARDS */
+.move-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:14px; margin:32px 0; }
+.move-card {
+  background:linear-gradient(160deg, rgba(76,175,130,0.1), rgba(34,211,238,0.06));
+  border:1px solid rgba(76,175,130,0.25); padding:26px 20px;
+  transition:transform 0.2s, border-color 0.2s;
+}
+.move-card:hover { transform:translateY(-3px); border-color:rgba(76,175,130,0.5); }
+.mc-icon { font-size:2rem; margin-bottom:10px; display:block; }
+.mc-name { font-family:'Cinzel',serif; font-size:0.72rem; letter-spacing:2px; color:var(--green); margin-bottom:6px; font-weight:600; }
+.mc-desc { font-size:0.8rem; color:var(--muted); line-height:1.65; }
+.mc-time { display:inline-block; margin-top:10px; font-size:9px; font-family:'Cinzel',serif; letter-spacing:1.5px; padding:3px 10px; border-radius:2px; background:rgba(76,175,130,0.15); color:var(--green); border:1px solid rgba(76,175,130,0.2); }
+
+/* SECTION DIVIDERS */
+.section-divider { height:1px; background:linear-gradient(90deg, transparent, var(--border-hi), transparent); }
+
+/* STRESS SECTION */
+.stress-bg {
+  background:radial-gradient(ellipse 70% 50% at 50% 50%, rgba(167,139,250,0.07) 0%, transparent 70%),
+             linear-gradient(180deg, var(--deep2) 0%, var(--deep) 100%);
+}
+/* HEART SECTION */
+.heart-bg {
+  background:radial-gradient(ellipse 70% 50% at 50% 50%, rgba(248,113,113,0.08) 0%, transparent 70%),
+             linear-gradient(180deg, var(--deep) 0%, var(--deep2) 100%);
+}
+/* VIRUS SECTION */
+.virus-bg {
+  background:radial-gradient(ellipse 70% 50% at 50% 50%, rgba(74,158,204,0.07) 0%, transparent 70%),
+             linear-gradient(180deg, var(--deep2) 0%, var(--deep) 100%);
+}
+/* MOBILE SECTION */
+.mobile-bg {
+  background:radial-gradient(ellipse 70% 50% at 50% 50%, rgba(251,191,36,0.06) 0%, transparent 70%),
+             linear-gradient(180deg, var(--deep) 0%, var(--deep2) 100%);
+}
+/* MOVEMENT SECTION */
+.move-bg {
+  background:radial-gradient(ellipse 70% 50% at 50% 50%, rgba(76,175,130,0.07) 0%, transparent 70%),
+             linear-gradient(180deg, var(--deep2) 0%, var(--deep) 100%);
+}
+
+/* FOOTER */
+.footer {
+  padding:48px 24px; text-align:center;
+  border-top:1px solid var(--border);
+  background:var(--deep);
+}
+.footer-logo { font-family:'Cinzel',serif; font-size:0.85rem; letter-spacing:4px; color:var(--gold); margin-bottom:10px; }
+.footer-sub { font-size:0.8rem; color:var(--muted); line-height:1.8; margin-bottom:6px; }
+.footer-copy { font-size:0.72rem; color:rgba(154,144,128,0.5); font-family:'Cinzel',serif; letter-spacing:2px; }
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .nav { padding:14px 18px; }
+  .hero { padding:100px 18px 60px; }
+  .section { padding:60px 18px; }
+  .chapter-nav { gap:8px; }
+  .symptom-grid { grid-template-columns:1fr 1fr; }
+  .move-grid { grid-template-columns:1fr 1fr; }
+  .compare-table th, .compare-table td { padding:10px 12px; font-size:0.78rem; }
+}
+@media(max-width:400px){
+  .symptom-grid { grid-template-columns:1fr; }
+  .move-grid { grid-template-columns:1fr; }
+}
+</style>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1034022057999423"></script><link href="https://myskillgame.netlify.app/11-7-26 website/body_speaks_2.html" rel="canonical"/></head>
+<body>
+<!-- LOADER -->
+<div id="loader">
+<div class="loader-icon">⚕️</div>
+<div class="loader-text">BODY SPEAKS</div>
+<div class="loader-sub">Part Two · Signals &amp; Responses</div>
+<div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+<!-- NAV -->
+<nav class="nav layer">
+<span class="nav-logo">MYSKILLGAME</span>
+<span class="nav-part">Body Speaks — Part II</span>
+</nav>
+<!-- HERO -->
+<header class="hero layer">
+<div class="hero-eyebrow">HEALTH AWARENESS · CHAPTER 2</div>
+<h1 class="hero-title">Your Body<br/>Is <em>Always Talking</em></h1>
+<p class="hero-subtitle">ARE YOU LISTENING?</p>
+<p class="hero-tagline">
+    Five critical signals — stress, the heart, infections, screens, and stillness —
+    decoded so you can act before it is too late.
+  </p>
+<div class="hero-divider"></div>
+<!-- Chapter Quick Nav -->
+<nav class="chapter-nav">
+<a class="chapter-pill c1" href="#stress">🧠 Stress Signals</a>
+<a class="chapter-pill c2" href="#heart">❤️ Heart Warnings</a>
+<a class="chapter-pill c3" href="#virus">🦠 Virus vs Bacteria</a>
+<a class="chapter-pill c4" href="#mobile">📱 Mobile &amp; Body</a>
+<a class="chapter-pill c5" href="#movement">🏃 Movement Is Medicine</a>
+</nav>
+</header>
+<!-- ═══════════════════════════════════════════
+     CHAPTER 1 · STRESS SIGNALS
+════════════════════════════════════════════ -->
+<div class="section-divider layer"></div>
+<section class="section stress-bg layer" id="stress">
+<div class="section-wrap">
+<span class="section-label" style="color:var(--purple)">CHAPTER 01 · STRESS &amp; THE BODY</span>
+<h2 class="section-heading">Stress Begins in the Mind —<br/>But Speaks Through the Body</h2>
+<p class="section-sub">
+      Chronic stress is not just a feeling. It triggers real, measurable changes across every organ system.
+      Recognising these physical messages early allows you to act before breakdown.
+    </p>
+<div class="accent-line" style="background:linear-gradient(90deg,var(--purple),transparent)"></div>
+<div class="symptom-grid">
+<div class="symptom-card" style="border-color:rgba(167,139,250,0.3)">
+<div class="symptom-card" style="background:linear-gradient(90deg,var(--purple),transparent)"></div>
+<span class="sc-icon">🤕</span>
+<div class="sc-name">Recurring Headaches</div>
+<p class="sc-desc">Tension builds in scalp and neck muscles. Stress headaches often feel like a tight band around the forehead.</p>
+</div>
+<div class="symptom-card" style="border-color:rgba(167,139,250,0.3)">
+<span class="sc-icon">😴</span>
+<div class="sc-name">Disturbed Sleep</div>
+<p class="sc-desc">Cortisol keeps the brain alert at night. Falling asleep becomes hard; waking at 3 AM is a common stress signal.</p>
+</div>
+<div class="symptom-card" style="border-color:rgba(167,139,250,0.3)">
+<span class="sc-icon">💓</span>
+<div class="sc-name">Heart Palpitations</div>
+<p class="sc-desc">Adrenaline speeds up heart rate. A racing or fluttering heartbeat in quiet moments can indicate chronic stress overload.</p>
+</div>
+<div class="symptom-card" style="border-color:rgba(167,139,250,0.3)">
+<span class="sc-icon">🤢</span>
+<div class="sc-name">Digestive Problems</div>
+<p class="sc-desc">The gut-brain axis is real. Stress disrupts digestion — causing bloating, acidity, or irregular bowels.</p>
+</div>
+<div class="symptom-card" style="border-color:rgba(167,139,250,0.3)">
+<span class="sc-icon">😤</span>
+<div class="sc-name">Rising Irritability</div>
+<p class="sc-desc">A short fuse with family or colleagues is often not a character flaw — it is a stress hormone talking.</p>
+</div>
+<div class="symptom-card" style="border-color:rgba(167,139,250,0.3)">
+<span class="sc-icon">💪</span>
+<div class="sc-name">Muscle Tension</div>
+<p class="sc-desc">Shoulders, jaw, and lower back hold stress. Constant tightness without physical cause is a body alarm worth heeding.</p>
+</div>
+</div>
+<div class="quote-block" style="border-color:var(--purple); background:rgba(167,139,250,0.06)">
+      "Stress begins in the mind but speaks through the body — and the body always speaks the truth."
+    </div>
+<div style="background:rgba(167,139,250,0.08); border:1px solid rgba(167,139,250,0.25); padding:22px 24px; margin-top:8px;">
+<div style="font-family:'Cinzel',serif; font-size:0.72rem; letter-spacing:3px; color:var(--purple); margin-bottom:14px;">WHAT YOU CAN DO TODAY</div>
+<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(180px,1fr)); gap:12px;">
+<div style="display:flex; align-items:center; gap:10px; font-size:0.85rem; color:var(--text);">
+<span style="color:var(--purple)">◈</span> 5 minutes of deep breathing daily
+        </div>
+<div style="display:flex; align-items:center; gap:10px; font-size:0.85rem; color:var(--text);">
+<span style="color:var(--purple)">◈</span> Write one worry down before bed
+        </div>
+<div style="display:flex; align-items:center; gap:10px; font-size:0.85rem; color:var(--text);">
+<span style="color:var(--purple)">◈</span> Talk to one trusted person each day
+        </div>
+<div style="display:flex; align-items:center; gap:10px; font-size:0.85rem; color:var(--text);">
+<span style="color:var(--purple)">◈</span> Seek professional help when needed
+        </div>
+</div>
+</div>
+</div>
+</section>
+<!-- ═══════════════════════════════════════════
+     CHAPTER 2 · HEART WARNING SIGNS
+════════════════════════════════════════════ -->
+<div class="section-divider layer"></div>
+<section class="section heart-bg layer" id="heart">
+<div class="section-wrap">
+<span class="section-label" style="color:var(--coral)">CHAPTER 02 · CARDIAC AWARENESS</span>
+<h2 class="section-heading">Heart Attack —<br/>The Warning Signs You Must Not Ignore</h2>
+<p class="section-sub">
+      A heart attack rarely strikes without warning. The body sends distress signals hours or even days before.
+      Knowing these signs can save a life — yours or someone you love.
+    </p>
+<div class="accent-line" style="background:linear-gradient(90deg,var(--coral),transparent)"></div>
+<div class="emergency-card">
+<div class="ec-title">🚨 CALL EMERGENCY SERVICES IMMEDIATELY IF YOU NOTICE</div>
+<ul class="emergency-list">
+<li>Pressure, squeezing, or crushing feeling in the centre of the chest — lasting more than a few minutes</li>
+<li>Pain spreading to the left arm, shoulder, neck, jaw, or back</li>
+<li>Sudden cold sweat not explained by heat or exertion</li>
+<li>Shortness of breath — even while resting or with mild activity</li>
+<li>Sudden, unexplained dizziness or lightheadedness</li>
+<li>Nausea or stomach discomfort that feels unusual for you</li>
+</ul>
+</div>
+<div class="symptom-grid">
+<div class="symptom-card" style="border-color:rgba(248,113,113,0.35)">
+<span class="sc-icon">😮‍💨</span>
+<div class="sc-name">Chest Pressure</div>
+<p class="sc-desc">Often described as a heavy weight on the chest. Not always sharp pain — sometimes just an uncomfortable tightness.</p>
+</div>
+<div class="symptom-card" style="border-color:rgba(248,113,113,0.35)">
+<span class="sc-icon">💪</span>
+<div class="sc-name">Left Arm Pain</div>
+<p class="sc-desc">Pain or numbness that travels from the chest down the left arm is a classic signal — but right arm can be affected too.</p>
+</div>
+<div class="symptom-card" style="border-color:rgba(248,113,113,0.35)">
+<span class="sc-icon">💧</span>
+<div class="sc-name">Cold Sweats</div>
+<p class="sc-desc">Breaking into a cold, clammy sweat without reason — especially combined with chest discomfort — is urgent.</p>
+</div>
+<div class="symptom-card" style="border-color:rgba(248,113,113,0.35)">
+<span class="sc-icon">🌬️</span>
+<div class="sc-name">Breathlessness</div>
+<p class="sc-desc">Struggling to breathe during light activity or at rest, without lung disease, can signal the heart is struggling.</p>
+</div>
+<div class="symptom-card" style="border-color:rgba(248,113,113,0.35)">
+<span class="sc-icon">😵</span>
+<div class="sc-name">Sudden Weakness</div>
+<p class="sc-desc">An abrupt feeling of extreme tiredness or weakness — particularly in women — is a frequently missed heart warning.</p>
+</div>
+<div class="symptom-card" style="border-color:rgba(248,113,113,0.35)">
+<span class="sc-icon">🤕</span>
+<div class="sc-name">Jaw or Neck Pain</div>
+<p class="sc-desc">Pain that travels up to the jaw or neck without dental cause is cardiac until proven otherwise.</p>
+</div>
+</div>
+<div class="quote-block" style="border-color:var(--coral); background:rgba(248,113,113,0.06)">
+      "Minutes matter. A heart attack is a plumbing emergency — every second without blood flow costs heart muscle that cannot be replaced."
+    </div>
+<div style="background:rgba(248,113,113,0.07); border:1px solid rgba(248,113,113,0.25); padding:22px 24px; margin-top:8px;">
+<div style="font-family:'Cinzel',serif; font-size:0.72rem; letter-spacing:3px; color:var(--coral); margin-bottom:12px;">PREVENTION — DAILY HABITS THAT PROTECT YOUR HEART</div>
+<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:10px;">
+<div style="font-size:0.84rem; color:var(--text); line-height:1.6; padding:10px 14px; background:rgba(255,255,255,0.03); border:1px solid rgba(248,113,113,0.15);">
+<strong style="color:var(--coral)">No Smoking</strong><br/>Tobacco is the single largest preventable cause of heart disease.
+        </div>
+<div style="font-size:0.84rem; color:var(--text); line-height:1.6; padding:10px 14px; background:rgba(255,255,255,0.03); border:1px solid rgba(248,113,113,0.15);">
+<strong style="color:var(--coral)">Know Your Numbers</strong><br/>Check blood pressure and blood sugar regularly.
+        </div>
+<div style="font-size:0.84rem; color:var(--text); line-height:1.6; padding:10px 14px; background:rgba(255,255,255,0.03); border:1px solid rgba(248,113,113,0.15);">
+<strong style="color:var(--coral)">Move Every Day</strong><br/>30 minutes of moderate activity cuts cardiac risk significantly.
+        </div>
+<div style="font-size:0.84rem; color:var(--text); line-height:1.6; padding:10px 14px; background:rgba(255,255,255,0.03); border:1px solid rgba(248,113,113,0.15);">
+<strong style="color:var(--coral)">Reduce Salt &amp; Oil</strong><br/>Excess sodium raises blood pressure silently over years.
+        </div>
+</div>
+</div>
+</div>
+</section>
+<!-- ═══════════════════════════════════════════
+     CHAPTER 3 · VIRUS vs BACTERIA
+════════════════════════════════════════════ -->
+<div class="section-divider layer"></div>
+<section class="section virus-bg layer" id="virus">
+<div class="section-wrap">
+<span class="section-label" style="color:var(--accent)">CHAPTER 03 · INFECTION AWARENESS</span>
+<h2 class="section-heading">Virus or Bacteria —<br/>The Difference That Changes Treatment</h2>
+<p class="section-sub">
+      Taking antibiotics for a viral infection does nothing to cure the virus — but it does damage your gut bacteria
+      and contributes to antibiotic resistance. This distinction matters for every family.
+    </p>
+<div class="accent-line" style="background:linear-gradient(90deg,var(--accent),transparent)"></div>
+<div class="compare-wrap">
+<table class="compare-table">
+<thead>
+<tr>
+<th class="th-cat">DISEASE / CONDITION</th>
+<th class="th-virus">🦠 CAUSED BY VIRUS</th>
+<th class="th-bact">🧫 CAUSED BY BACTERIA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="color:var(--muted); font-size:0.78rem;">Common Cold</td>
+<td><span class="tag-virus">✔ Virus</span><br/><span style="font-size:0.76rem; color:var(--muted);">Rhinovirus, Coronavirus strains</span></td>
+<td style="color:rgba(154,144,128,0.5);">—</td>
+</tr>
+<tr>
+<td style="color:var(--muted); font-size:0.78rem;">Influenza (Flu)</td>
+<td><span class="tag-virus">✔ Virus</span><br/><span style="font-size:0.76rem; color:var(--muted);">Influenza A or B</span></td>
+<td style="color:rgba(154,144,128,0.5);">—</td>
+</tr>
+<tr>
+<td style="color:var(--muted); font-size:0.78rem;">Dengue Fever</td>
+<td><span class="tag-virus">✔ Virus</span><br/><span style="font-size:0.76rem; color:var(--muted);">Dengue virus, mosquito-borne</span></td>
+<td style="color:rgba(154,144,128,0.5);">—</td>
+</tr>
+<tr>
+<td style="color:var(--muted); font-size:0.78rem;">Typhoid Fever</td>
+<td style="color:rgba(154,144,128,0.5);">—</td>
+<td><span class="tag-bact">✔ Bacteria</span><br/><span style="font-size:0.76rem; color:var(--muted);">Salmonella typhi</span></td>
+</tr>
+<tr>
+<td style="color:var(--muted); font-size:0.78rem;">Cholera</td>
+<td style="color:rgba(154,144,128,0.5);">—</td>
+<td><span class="tag-bact">✔ Bacteria</span><br/><span style="font-size:0.76rem; color:var(--muted);">Vibrio cholerae</span></td>
+</tr>
+<tr>
+<td style="color:var(--muted); font-size:0.78rem;">Pneumonia</td>
+<td><span class="tag-virus">Some types — Viral</span></td>
+<td><span class="tag-bact">Many types — Bacterial</span><br/><span style="font-size:0.76rem; color:var(--muted);">Streptococcus pneumoniae</span></td>
+</tr>
+<tr>
+<td style="color:var(--muted); font-size:0.78rem;">Tuberculosis (TB)</td>
+<td style="color:rgba(154,144,128,0.5);">—</td>
+<td><span class="tag-bact">✔ Bacteria</span><br/><span style="font-size:0.76rem; color:var(--muted);">Mycobacterium tuberculosis</span></td>
+</tr>
+<tr>
+<td style="color:var(--muted); font-size:0.78rem;">Sore Throat</td>
+<td><span class="tag-virus">Often Viral</span><br/><span style="font-size:0.76rem; color:var(--muted);">Most cases need no antibiotic</span></td>
+<td><span class="tag-bact">Strep Throat — Bacterial</span><br/><span style="font-size:0.76rem; color:var(--muted);">Streptococcus pyogenes</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="antibiotic-note">
+<p>
+<strong>Antibiotics treat bacteria — not viruses.</strong> Taking an antibiotic for a cold or flu will not make you better faster.
+        It will harm your gut health, may cause side effects, and — most dangerously — trains bacteria in your body to become
+        <strong>antibiotic-resistant</strong>. Always take antibiotics only when prescribed by a doctor for a confirmed bacterial infection.
+      </p>
+</div>
+<div class="quote-block" style="border-color:var(--accent); background:rgba(74,158,204,0.06)">
+      "One of the most important public health habits is learning the difference between a virus and a bacterium — and not asking your doctor for antibiotics when you have a cold."
+    </div>
+</div>
+</section>
+<!-- ═══════════════════════════════════════════
+     CHAPTER 4 · MOBILE ADDICTION & BODY
+════════════════════════════════════════════ -->
+<div class="section-divider layer"></div>
+<section class="section mobile-bg layer" id="mobile">
+<div class="section-wrap">
+<span class="section-label" style="color:var(--amber)">CHAPTER 04 · DIGITAL WELLNESS</span>
+<h2 class="section-heading">Mobile Addiction —<br/>What It Does to Your Body</h2>
+<p class="section-sub">
+      Excessive screen time is not just a habit — it is a health condition with measurable physical consequences.
+      Recognising the body's signals is the first step toward balance.
+    </p>
+<div class="accent-line" style="background:linear-gradient(90deg,var(--amber),transparent)"></div>
+<div class="timeline">
+<div class="tl-item">
+<div class="tl-dot" style="background:rgba(251,191,36,0.15); border:1px solid rgba(251,191,36,0.3);">👁️</div>
+<div class="tl-body">
+<div class="tl-name" style="color:var(--amber);">Eye Strain &amp; Digital Fatigue</div>
+<p class="tl-desc">Staring at a bright screen without blinking causes dry eyes, burning, and blurred vision. The 20-20-20 rule helps: every 20 minutes, look 20 feet away for 20 seconds.</p>
+</div>
+</div>
+<div class="tl-item">
+<div class="tl-dot" style="background:rgba(251,191,36,0.15); border:1px solid rgba(251,191,36,0.3);">🦴</div>
+<div class="tl-body">
+<div class="tl-name" style="color:var(--amber);">Neck &amp; Back Pain ("Tech Neck")</div>
+<p class="tl-desc">Tilting your head forward just 15 degrees adds up to 12 kg of force on your cervical spine. Hours of scrolling causes chronic neck and upper back pain.</p>
+</div>
+</div>
+<div class="tl-item">
+<div class="tl-dot" style="background:rgba(251,191,36,0.15); border:1px solid rgba(251,191,36,0.3);">🌙</div>
+<div class="tl-body">
+<div class="tl-name" style="color:var(--amber);">Sleep Disruption</div>
+<p class="tl-desc">Blue light from screens suppresses melatonin — the sleep hormone. Using a phone within an hour of bedtime significantly delays sleep onset and reduces sleep quality.</p>
+</div>
+</div>
+<div class="tl-item">
+<div class="tl-dot" style="background:rgba(251,191,36,0.15); border:1px solid rgba(251,191,36,0.3);">🧠</div>
+<div class="tl-body">
+<div class="tl-name" style="color:var(--amber);">Reduced Attention Span</div>
+<p class="tl-desc">Constant short-form content rewires the brain's reward system. Sustained focus on single tasks becomes harder over time, affecting learning and work.</p>
+</div>
+</div>
+<div class="tl-item">
+<div class="tl-dot" style="background:rgba(251,191,36,0.15); border:1px solid rgba(251,191,36,0.3);">😰</div>
+<div class="tl-body">
+<div class="tl-name" style="color:var(--amber);">Anxiety &amp; FOMO</div>
+<p class="tl-desc">Social media feeds that show curated highlight reels create constant comparison. Studies link heavy social media use with increased anxiety, loneliness, and low self-esteem.</p>
+</div>
+</div>
+<div class="tl-item">
+<div class="tl-dot" style="background:rgba(251,191,36,0.15); border:1px solid rgba(251,191,36,0.3);">🦾</div>
+<div class="tl-body">
+<div class="tl-name" style="color:var(--amber);">Thumb &amp; Wrist Strain</div>
+<p class="tl-desc">Repetitive scrolling and typing strains the tendons and small muscles of the hand. "Texting thumb" is now a recognised overuse injury.</p>
+</div>
+</div>
+</div>
+<div style="background:rgba(251,191,36,0.07); border:1px solid rgba(251,191,36,0.25); padding:22px 24px;">
+<div style="font-family:'Cinzel',serif; font-size:0.72rem; letter-spacing:3px; color:var(--amber); margin-bottom:14px;">HEALTHY SCREEN HABITS — START WITH ONE</div>
+<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(190px,1fr)); gap:10px;">
+<div style="font-size:0.83rem; color:var(--text); padding:10px 14px; background:rgba(255,255,255,0.02); border-left:2px solid var(--amber);">No phone for the first 30 minutes after waking</div>
+<div style="font-size:0.83rem; color:var(--text); padding:10px 14px; background:rgba(255,255,255,0.02); border-left:2px solid var(--amber);">Charge your phone outside the bedroom at night</div>
+<div style="font-size:0.83rem; color:var(--text); padding:10px 14px; background:rgba(255,255,255,0.02); border-left:2px solid var(--amber);">One meal every day — phone-free, with family</div>
+<div style="font-size:0.83rem; color:var(--text); padding:10px 14px; background:rgba(255,255,255,0.02); border-left:2px solid var(--amber);">Check screen time weekly — awareness is the first step</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ═══════════════════════════════════════════
+     CHAPTER 5 · MOVEMENT IS MEDICINE
+════════════════════════════════════════════ -->
+<div class="section-divider layer"></div>
+<section class="section move-bg layer" id="movement">
+<div class="section-wrap">
+<span class="section-label" style="color:var(--green)">CHAPTER 05 · MOVEMENT &amp; HEALTH</span>
+<h2 class="section-heading">Movement Is Medicine —<br/>Your Body Was Not Built to Sit</h2>
+<p class="section-sub">
+      The human body evolved over millions of years for constant movement. Modern sedentary lifestyles are a
+      mismatch our biology has not caught up with. Even small amounts of regular movement make profound differences.
+    </p>
+<div class="accent-line" style="background:linear-gradient(90deg,var(--green),transparent)"></div>
+<div class="quote-block" style="border-color:var(--green); background:rgba(76,175,130,0.06)">
+      "মানবদেহ বসে থাকার জন্য তৈরি হয়নি। The human body was not designed for sitting — it was designed for movement."
+    </div>
+<div class="move-grid">
+<div class="move-card">
+<span class="mc-icon">🚶</span>
+<div class="mc-name">Daily Walking</div>
+<p class="mc-desc">30 minutes of brisk walking lowers blood pressure, improves mood, aids digestion, and reduces risk of diabetes and heart disease.</p>
+<span class="mc-time">30 MIN / DAY</span>
+</div>
+<div class="move-card">
+<span class="mc-icon">🪜</span>
+<div class="mc-name">Take the Stairs</div>
+<p class="mc-desc">Choosing stairs over a lift burns calories, strengthens leg muscles, and adds 5–10 minutes of incidental movement to your day.</p>
+<span class="mc-time">EVERY OPPORTUNITY</span>
+</div>
+<div class="move-card">
+<span class="mc-icon">🧘</span>
+<div class="mc-name">Stretching</div>
+<p class="mc-desc">5 minutes of morning stretching improves flexibility, reduces stiffness, and signals the body to shift from rest to active state.</p>
+<span class="mc-time">5–10 MIN / MORNING</span>
+</div>
+<div class="move-card">
+<span class="mc-icon">🏃</span>
+<div class="mc-name">Break Sitting Time</div>
+<p class="mc-desc">Stand up and walk for 2 minutes every hour. Prolonged sitting — even with exercise — raises metabolic disease risk.</p>
+<span class="mc-time">EVERY 60 MIN</span>
+</div>
+<div class="move-card">
+<span class="mc-icon">🌿</span>
+<div class="mc-name">Outdoor Movement</div>
+<p class="mc-desc">Moving in natural environments lowers cortisol more than indoor exercise. A short walk in a park counts as both exercise and stress relief.</p>
+<span class="mc-time">ANY DURATION</span>
+</div>
+<div class="move-card">
+<span class="mc-icon">💃</span>
+<div class="mc-name">Dance, Play, Work</div>
+<p class="mc-desc">Household chores, gardening, playing with children — all count. Movement does not have to be formal exercise to benefit the body.</p>
+<span class="mc-time">THROUGHOUT THE DAY</span>
+</div>
+</div>
+<div style="background:linear-gradient(135deg, rgba(76,175,130,0.12), rgba(34,211,238,0.06)); border:1px solid rgba(76,175,130,0.3); padding:28px 24px; margin-top:8px;">
+<div style="font-family:'Cinzel',serif; font-size:0.72rem; letter-spacing:3px; color:var(--green); margin-bottom:16px;">WHAT MOVEMENT DOES FOR YOU — EVIDENCE</div>
+<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(210px,1fr)); gap:14px;">
+<div style="text-align:center; padding:14px;">
+<div style="font-family:'Playfair Display',serif; font-size:2.2rem; font-weight:900; color:var(--green);">30%</div>
+<div style="font-family:'Cinzel',serif; font-size:0.62rem; letter-spacing:2px; color:var(--muted); margin-top:4px;">LOWER RISK OF HEART DISEASE</div>
+</div>
+<div style="text-align:center; padding:14px; border-left:1px solid rgba(76,175,130,0.2);">
+<div style="font-family:'Playfair Display',serif; font-size:2.2rem; font-weight:900; color:var(--green);">40%</div>
+<div style="font-family:'Cinzel',serif; font-size:0.62rem; letter-spacing:2px; color:var(--muted); margin-top:4px;">REDUCTION IN DEPRESSION RISK</div>
+</div>
+<div style="text-align:center; padding:14px; border-left:1px solid rgba(76,175,130,0.2);">
+<div style="font-family:'Playfair Display',serif; font-size:2.2rem; font-weight:900; color:var(--green);">50%</div>
+<div style="font-family:'Cinzel',serif; font-size:0.62rem; letter-spacing:2px; color:var(--muted); margin-top:4px;">LOWER TYPE 2 DIABETES RISK</div>
+</div>
+<div style="text-align:center; padding:14px; border-left:1px solid rgba(76,175,130,0.2);">
+<div style="font-family:'Playfair Display',serif; font-size:2.2rem; font-weight:900; color:var(--green);">+7</div>
+<div style="font-family:'Cinzel',serif; font-size:0.62rem; letter-spacing:2px; color:var(--muted); margin-top:4px;">YEARS ADDED TO LIFESPAN</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FOOTER -->
+<div class="section-divider layer"></div>
+
+<script>
+// Hide loader after page load
+window.addEventListener('load', function(){
+  setTimeout(function(){
+    document.getElementById('loader').classList.add('hidden');
+  }, 1400);
+});
+
+// Smooth scroll for chapter pills
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click', function(e){
+    e.preventDefault();
+    var target = document.querySelector(this.getAttribute('href'));
+    if(target){ target.scrollIntoView({behavior:'smooth', block:'start'}); }
+  });
+});
+
+// Symptom cards — add top border color on hover via JS
+document.querySelectorAll('.symptom-card').forEach(function(card){
+  var borderColor = card.style.borderColor || 'rgba(201,168,76,0.3)';
+  card.addEventListener('mouseenter', function(){
+    this.style.boxShadow = '0 8px 24px rgba(0,0,0,0.3)';
+  });
+  card.addEventListener('mouseleave', function(){
+    this.style.boxShadow = '';
+  });
+});
+
+// Animate elements into view
+var observer = new IntersectionObserver(function(entries){
+  entries.forEach(function(entry){
+    if(entry.isIntersecting){
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, {threshold: 0.1});
+
+document.querySelectorAll('.symptom-card, .move-card, .tl-item, .emergency-card, .antibiotic-note').forEach(function(el){
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script><script src="security.js"></script>
+
+<footer class="footer">
+<div style="margin-bottom:18px;">
+<a href="about.html">About</a> |
+<a href="privacy.html">Privacy Policy</a> |
+<a href="terms.html">Terms &amp; Conditions</a> |
+<a href="contact.html">Contact</a> |
+<a href="disclaimer.html">Disclaimer</a>
+</div>
+<div class="footer-name">MYSKILLGAME</div>
+<div class="footer-copy">© 2026 MySkillGame • Developed by Surajit Roy</div>
+</footer>
+</body>
+</html>

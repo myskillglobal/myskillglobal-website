@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Surajit Roy" name="author"/>
+<meta content="© Surajit Roy" name="copyright"/>
+<meta content="index,follow" name="robots"/>
+<title>The Long Road to AI — From Floor Sweepers to Thinking Machines</title>
+<meta content="Practical parenting, communication and child development guidance from MySkillGame." name="description"/>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-EC8BPWZDWC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){
+    dataLayer.push(arguments);
+  }
+  gtag('js', new Date());
+  gtag('config', 'G-EC8BPWZDWC');
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Syne:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg:        #050509;
+  --card:      rgba(255,255,255,0.04);
+  --border:    rgba(255,255,255,0.08);
+  --cyan:      #00E5FF;
+  --violet:    #7C3AED;
+  --pink:      #EC4899;
+  --green:     #10B981;
+  --amber:     #F59E0B;
+  --red:       #EF4444;
+  --blue:      #3B82F6;
+  --white:     #F8FAFC;
+  --muted:     rgba(248,250,252,0.55);
+  --dimmer:    rgba(248,250,252,0.28);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Space Grotesk',sans-serif;
+  background:var(--bg); color:var(--white);
+  overflow-x:hidden; line-height:1.7;user-select:none;
+}
+
+/* ════════════════ HERO ════════════════ */
+.hero{
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse 900px 600px at 15% 40%, rgba(124,58,237,0.18) 0%,transparent 60%),
+    radial-gradient(ellipse 700px 500px at 85% 60%, rgba(0,229,255,0.13) 0%,transparent 60%),
+    radial-gradient(ellipse 500px 400px at 50% 90%, rgba(236,72,153,0.10) 0%,transparent 60%),
+    #050509;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:40px 20px;
+  position:relative;overflow:hidden;
+}
+
+/* animated grid */
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(0,229,255,0.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,229,255,0.04) 1px,transparent 1px);
+  background-size:60px 60px;
+  animation:gridShift 20s linear infinite;
+  pointer-events:none;
+}
+@keyframes gridShift{from{transform:translateY(0)}to{transform:translateY(60px)}}
+
+/* floating orbs */
+.orb{
+  position:absolute;border-radius:50%;filter:blur(80px);
+  animation:orbFloat ease-in-out infinite;pointer-events:none;
+}
+.orb1{width:400px;height:400px;background:rgba(124,58,237,0.15);top:-100px;left:-100px;animation-duration:18s;}
+.orb2{width:300px;height:300px;background:rgba(0,229,255,0.12);bottom:-80px;right:-80px;animation-duration:14s;animation-delay:-7s;}
+.orb3{width:250px;height:250px;background:rgba(236,72,153,0.1);top:40%;left:60%;animation-duration:22s;animation-delay:-4s;}
+@keyframes orbFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-30px)}}
+
+.hero-chip{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 16px;border-radius:100px;
+  border:1px solid rgba(0,229,255,0.3);
+  background:rgba(0,229,255,0.06);
+  font-family:'JetBrains Mono';font-size:11px;letter-spacing:2px;
+  color:var(--cyan);margin-bottom:24px;
+  animation:fadeUp 1s ease both;
+}
+.hero-chip::before{content:'◉';animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+
+.hero-title{
+  font-family:'Syne';font-size:clamp(25px,7vw,100px);
+  font-weight:800;line-height:0.9;
+  animation:fadeUp 1s 0.15s ease both;
+}
+.hero-title .line1{
+  background:linear-gradient(135deg,#fff 0%,#e0e7ff 50%,var(--cyan) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-title .line2{
+  background:linear-gradient(135deg,var(--violet) 0%,var(--pink) 60%,var(--amber) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  display:block;margin-top:4px;
+}
+.hero-rule{
+  width:100px;height:2px;margin:28px auto;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  animation:fadeUp 1s 0.3s ease both;
+}
+.hero-sub{
+  font-size:clamp(16px,2.5vw,21px);font-weight:300;
+  color:var(--muted);max-width:680px;line-height:1.75;
+  animation:fadeUp 1s 0.4s ease both;
+}
+.hero-stats{
+  display:flex;gap:clamp(20px,4vw,50px);flex-wrap:wrap;
+  justify-content:center;margin-top:44px;
+  animation:fadeUp 1s 0.55s ease both;
+}
+.h-stat{text-align:center;}
+.h-stat-num{
+  font-family:'Syne';font-size:clamp(28px,5vw,48px);font-weight:800;
+  background:linear-gradient(135deg,var(--cyan),var(--violet));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.h-stat-label{font-size:12px;letter-spacing:2px;color:var(--dimmer);text-transform:uppercase;margin-top:4px;}
+
+.scroll-down{
+  position:absolute;bottom:28px;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  font-family:'JetBrains Mono';font-size:10px;letter-spacing:3px;
+  color:var(--dimmer);text-transform:uppercase;
+  animation:bounce 2.5s ease-in-out infinite;
+}
+.scroll-down::after{content:'▼';font-size:12px;}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* ════════════════ NAV ════════════════ */
+nav{
+  position:sticky;top:0;z-index:300;
+  background:rgba(5,5,9,0.92);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:12px 16px;
+  display:flex;align-items:center;justify-content:center;
+  gap:clamp(4px,2.5vw,24px);flex-wrap:wrap;
+}
+nav a{
+  font-family:'JetBrains Mono';font-size:11px;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--dimmer);text-decoration:none;
+  transition:color 0.25s;white-space:nowrap;padding:4px 6px;
+}
+nav a:hover{color:var(--cyan);}
+
+/* ════════════════ SECTION WRAPPERS ════════════════ */
+.sec{padding:80px clamp(16px,7vw,100px);max-width:100%;}
+.sec-inner{max-width:1080px;margin:0 auto;}
+.sec-tag{
+  font-family:'JetBrains Mono';font-size:11px;letter-spacing:4px;
+  text-transform:uppercase;margin-bottom:12px;
+  display:flex;align-items:center;gap:10px;
+}
+.sec-tag::after{content:'';flex:1;height:1px;opacity:0.2;background:currentColor;max-width:50px;}
+.sec-title{
+  font-family:'Syne';font-size:clamp(28px,5vw,56px);
+  font-weight:700;line-height:1.05;margin-bottom:20px;
+}
+.sec-body{
+  font-size:clamp(15px,1.8vw,18px);line-height:1.85;color:var(--muted);font-weight:300;
+}
+
+/* ════════════════ SECTION 1 — MECHANICAL ROOTS ════════════════ */
+#mech{
+  background:
+    radial-gradient(ellipse 70% 50% at 0% 50%,rgba(245,158,11,0.08) 0%,transparent 65%),
+    linear-gradient(180deg,#06050A 0%,#090710 100%);
+}
+.mech-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;margin-top:50px;}
+@media(max-width:680px){.mech-grid{grid-template-columns:1fr;gap:30px;}}
+
+.mech-visual{
+  background:linear-gradient(135deg,rgba(245,158,11,0.1),rgba(239,68,68,0.06));
+  border:1px solid rgba(245,158,11,0.2);border-radius:20px;
+  padding:40px;text-align:center;
+}
+.gear-row{display:flex;justify-content:center;gap:10px;margin-bottom:20px;}
+.gear{
+  font-size:clamp(32px,5vw,54px);
+  display:inline-block;
+  filter:drop-shadow(0 0 12px rgba(245,158,11,0.5));
+}
+.gear.spin{animation:gearSpin 4s linear infinite;}
+.gear.spin-r{animation:gearSpin 4s linear infinite reverse;}
+@keyframes gearSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+.mech-year{
+  font-family:'Syne';font-size:70px;font-weight:800;line-height:1;
+  background:linear-gradient(135deg,var(--amber),var(--red));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.mech-note{font-size:11px;letter-spacing:3px;color:var(--dimmer);margin-top:8px;text-transform:uppercase;}
+
+.info-list{list-style:none;padding:0;margin-top:24px;}
+.info-list li{
+  padding:12px 0;border-bottom:1px solid var(--border);
+  font-size:15px;color:var(--muted);display:flex;align-items:flex-start;gap:10px;line-height:1.6;
+}
+.info-list li:last-child{border-bottom:none;}
+.info-list li em{flex-shrink:0;font-style:normal;font-size:18px;}
+
+/* ════════════════ ROOMBA SECTION ════════════════ */
+#roomba{
+  background:linear-gradient(160deg,#04060A 0%,#070A10 50%,#040608 100%);
+}
+.roomba-hero-row{
+  display:grid;grid-template-columns:auto 1fr;gap:50px;
+  align-items:center;margin-top:50px;
+  background:linear-gradient(135deg,rgba(16,185,129,0.08),rgba(59,130,246,0.06));
+  border:1px solid rgba(16,185,129,0.2);border-radius:20px;padding:40px;
+}
+@media(max-width:600px){.roomba-hero-row{grid-template-columns:1fr;gap:24px;text-align:center;}}
+.roomba-art{
+  font-size:100px;
+  filter:drop-shadow(0 0 30px rgba(16,185,129,0.4));
+  animation:roombaRoll 3s ease-in-out infinite;
+}
+@keyframes roombaRoll{
+  0%{transform:translateX(0) rotate(0deg);}
+  25%{transform:translateX(12px) rotate(5deg);}
+  75%{transform:translateX(-12px) rotate(-5deg);}
+  100%{transform:translateX(0) rotate(0deg);}
+}
+.roomba-text h3{font-family:'Syne';font-size:clamp(20px,3vw,28px);margin-bottom:14px;color:var(--green);}
+.roomba-text p{font-size:clamp(15px,1.8vw,17px);line-height:1.8;color:var(--muted);}
+
+.roomba-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:30px;}
+.rb-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:24px;transition:all 0.3s;
+}
+.rb-card:hover{transform:translateY(-5px);background:rgba(255,255,255,0.07);}
+.rb-card h4{font-family:'Syne';font-size:16px;margin-bottom:8px;}
+.rb-card p{font-size:13px;color:var(--muted);line-height:1.7;}
+.rb-tag{
+  display:inline-block;margin-bottom:12px;padding:3px 10px;
+  border-radius:100px;font-family:'JetBrains Mono';font-size:10px;letter-spacing:1px;
+  border:1px solid;
+}
+
+/* ════════════════ BIG TIMELINE ════════════════ */
+#timeline{
+  background:linear-gradient(180deg,#040408 0%,#06060C 100%);
+}
+.tl-wrap{margin-top:60px;position:relative;}
+.tl-wrap::before{
+  content:'';position:absolute;left:34px;top:0;bottom:0;width:2px;
+  background:linear-gradient(180deg,
+    var(--amber) 0%,var(--red) 12%,
+    var(--green) 24%,var(--cyan) 36%,
+    var(--blue) 48%,var(--violet) 60%,
+    var(--pink) 72%,#fff 85%,var(--cyan) 100%
+  );
+}
+@media(max-width:500px){.tl-wrap::before{left:20px;}}
+
+.tl-era{
+  display:flex;gap:clamp(16px,3vw,32px);margin-bottom:clamp(32px,5vw,50px);
+  opacity:0;transform:translateX(-24px);
+  transition:opacity 0.7s ease,transform 0.7s ease;
+}
+.tl-era.vis{opacity:1;transform:translateX(0);}
+
+.tl-dot{
+  width:clamp(50px,6vw,68px);height:clamp(50px,6vw,68px);
+  border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:clamp(20px,3vw,28px);position:relative;z-index:1;
+  box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+.tl-body{flex:1;padding-top:4px;}
+.tl-year{
+  font-family:'JetBrains Mono';font-size:clamp(10px,1.5vw,12px);
+  letter-spacing:3px;text-transform:uppercase;margin-bottom:6px;
+}
+.tl-body h3{font-family:'Syne';font-size:clamp(18px,2.5vw,24px);font-weight:700;margin-bottom:8px;}
+.tl-body p{font-size:clamp(13px,1.6vw,16px);line-height:1.8;color:var(--muted);}
+.tl-highlight{
+  margin-top:12px;padding:12px 16px;border-left:3px solid;
+  border-radius:0 10px 10px 0;background:rgba(255,255,255,0.03);
+  font-size:clamp(12px,1.5vw,14px);font-style:italic;color:var(--dimmer);
+}
+
+/* dot colours */
+.d-amber{background:rgba(245,158,11,0.2);border:2px solid var(--amber);}
+.d-red{background:rgba(239,68,68,0.2);border:2px solid var(--red);}
+.d-green{background:rgba(16,185,129,0.2);border:2px solid var(--green);}
+.d-cyan{background:rgba(0,229,255,0.2);border:2px solid var(--cyan);}
+.d-blue{background:rgba(59,130,246,0.2);border:2px solid var(--blue);}
+.d-violet{background:rgba(124,58,237,0.2);border:2px solid var(--violet);}
+.d-pink{background:rgba(236,72,153,0.2);border:2px solid var(--pink);}
+.d-white{background:rgba(255,255,255,0.1);border:2px solid rgba(255,255,255,0.5);}
+.d-teal{background:rgba(20,184,166,0.2);border:2px solid #14B8A6;}
+.d-orange{background:rgba(249,115,22,0.2);border:2px solid #F97316;}
+
+.y-amber{color:var(--amber);}
+.y-red{color:var(--red);}
+.y-green{color:var(--green);}
+.y-cyan{color:var(--cyan);}
+.y-blue{color:var(--blue);}
+.y-violet{color:var(--violet);}
+.y-pink{color:var(--pink);}
+.y-white{color:rgba(255,255,255,0.8);}
+.y-teal{color:#14B8A6;}
+.y-orange{color:#F97316;}
+
+/* ════════════════ AI WINTERS ════════════════ */
+#winters{
+  background:linear-gradient(135deg,#020208 0%,#060410 50%,#020208 100%);
+}
+.winter-cards{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:50px;}
+@media(max-width:600px){.winter-cards{grid-template-columns:1fr;}}
+.w-card{
+  border-radius:16px;padding:32px;
+  background:linear-gradient(135deg,rgba(59,130,246,0.08),rgba(124,58,237,0.05));
+  border:1px solid rgba(59,130,246,0.2);position:relative;overflow:hidden;
+}
+.w-card::before{
+  content:'❄';position:absolute;right:-10px;top:-10px;
+  font-size:80px;opacity:0.04;
+}
+.w-card h3{font-family:'Syne';font-size:20px;color:var(--blue);margin-bottom:14px;}
+.w-card p{font-size:14px;line-height:1.8;color:var(--muted);}
+.w-reasons{margin-top:16px;list-style:none;padding:0;}
+.w-reasons li{
+  padding:8px 0;border-bottom:1px solid var(--border);
+  font-size:13px;color:var(--dimmer);
+  display:flex;align-items:flex-start;gap:8px;
+}
+.w-reasons li:last-child{border-bottom:none;}
+.w-reasons li::before{content:'→';color:var(--blue);flex-shrink:0;}
+
+/* ════════════════ MILESTONES GRID ════════════════ */
+#milestones{
+  background:linear-gradient(180deg,#040409 0%,#060609 100%);
+}
+.ms-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:50px;}
+.ms-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:24px;transition:all 0.3s;
+  position:relative;overflow:hidden;
+}
+.ms-card::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--accent-bar);
+}
+.ms-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,0.4);}
+.ms-emoji{font-size:32px;margin-bottom:12px;display:block;}
+.ms-card h3{font-family:'Syne';font-size:16px;margin-bottom:6px;}
+.ms-card p{font-size:12px;line-height:1.65;color:var(--muted);}
+.ms-year-tag{
+  display:inline-block;margin-top:12px;padding:3px 10px;
+  border-radius:100px;font-family:'JetBrains Mono';font-size:10px;
+  border:1px solid var(--border);color:var(--dimmer);
+}
+
+/* ════════════════ DEEP LEARNING ════════════════ */
+#deeplearn{
+  background:linear-gradient(160deg,#030208 0%,#080510 50%,#04030A 100%);
+}
+.dl-row{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;margin-top:50px;}
+@media(max-width:680px){.dl-row{grid-template-columns:1fr;gap:30px;}}
+
+.neural-art{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  gap:8px;padding:32px;
+  background:rgba(124,58,237,0.06);border:1px solid rgba(124,58,237,0.2);
+  border-radius:20px;
+}
+.n-node{
+  aspect-ratio:1;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:8px;font-family:'JetBrains Mono';
+  animation:nodeFlash 3s ease-in-out infinite;
+}
+@keyframes nodeFlash{0%,100%{opacity:0.3}50%{opacity:1}}
+
+.dl-list{list-style:none;padding:0;}
+.dl-list li{
+  padding:14px 0;border-bottom:1px solid var(--border);
+  display:flex;align-items:flex-start;gap:12px;
+}
+.dl-list li:last-child{border-bottom:none;}
+.dl-num{
+  width:28px;height:28px;border-radius:50%;flex-shrink:0;
+  background:rgba(124,58,237,0.3);border:1px solid var(--violet);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono';font-size:11px;color:var(--violet);
+}
+.dl-list .dl-title{font-size:15px;font-weight:600;margin-bottom:4px;}
+.dl-list .dl-desc{font-size:13px;color:var(--muted);line-height:1.6;}
+
+/* ════════════════ LLM ERA ════════════════ */
+#llm{
+  background:linear-gradient(160deg,#030209 0%,#07030E 50%,#030209 100%);
+}
+.llm-timeline{margin-top:50px;display:flex;flex-direction:column;gap:20px;}
+.llm-row{
+  display:grid;grid-template-columns:100px 1fr;gap:24px;align-items:center;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:24px;transition:all 0.3s;
+}
+.llm-row:hover{background:rgba(255,255,255,0.07);transform:translateX(6px);}
+@media(max-width:500px){.llm-row{grid-template-columns:1fr;gap:10px;}}
+.llm-year-badge{
+  font-family:'Syne';font-size:clamp(18px,3vw,26px);font-weight:800;
+  text-align:center;
+}
+.llm-row h3{font-family:'Syne';font-size:clamp(16px,2.5vw,20px);margin-bottom:6px;}
+.llm-row p{font-size:clamp(13px,1.6vw,15px);color:var(--muted);line-height:1.7;}
+.llm-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.llm-chip{
+  padding:3px 10px;border-radius:100px;
+  font-family:'JetBrains Mono';font-size:10px;letter-spacing:1px;
+  border:1px solid;
+}
+
+/* ════════════════ CURRENT AI ════════════════ */
+#current{
+  background:
+    radial-gradient(ellipse 60% 60% at 50% 50%,rgba(0,229,255,0.06) 0%,transparent 70%),
+    linear-gradient(180deg,#030209 0%,#060609 100%);
+}
+.curr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:50px;}
+.curr-card{
+  border-radius:16px;padding:28px;
+  position:relative;overflow:hidden;
+  background:var(--card);border:1px solid var(--border);
+  transition:all 0.3s;
+}
+.curr-card:hover{transform:translateY(-6px);}
+.curr-card::before{
+  content:'';position:absolute;inset:0;opacity:0;
+  transition:opacity 0.3s;
+  background:radial-gradient(ellipse at 50% 0%,var(--glow-color),transparent 70%);
+}
+.curr-card:hover::before{opacity:1;}
+.curr-icon{font-size:40px;margin-bottom:16px;}
+.curr-card h3{font-family:'Syne';font-size:18px;margin-bottom:10px;}
+.curr-card p{font-size:14px;color:var(--muted);line-height:1.7;}
+
+/* ════════════════ STATS PANEL ════════════════ */
+#stats{
+  background:linear-gradient(135deg,#07030E 0%,#030209 50%,#07030E 100%);
+}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;margin-top:50px;}
+.stat-box{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:28px 20px;text-align:center;
+  transition:transform 0.3s;
+}
+.stat-box:hover{transform:scale(1.04);}
+.stat-num{
+  font-family:'Syne';font-size:clamp(28px,5vw,48px);font-weight:800;
+  line-height:1;margin-bottom:8px;
+}
+.stat-label{font-size:12px;color:var(--dimmer);letter-spacing:1.5px;text-transform:uppercase;line-height:1.5;}
+.stat-sub{font-size:11px;color:rgba(255,255,255,0.2);margin-top:6px;}
+
+/* progress bars */
+.bar-section{margin-top:60px;}
+.bar-section h3{font-family:'Syne';font-size:22px;margin-bottom:28px;text-align:center;}
+.bar-item{margin-bottom:18px;}
+.bar-label-row{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px;}
+.bar-bg{height:8px;background:rgba(255,255,255,0.06);border-radius:100px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:100px;animation:barGrow 1.8s ease forwards;transform:scaleX(0);transform-origin:left;}
+@keyframes barGrow{to{transform:scaleX(1)}}
+
+/* ════════════════ QUOTE ════════════════ */
+.quote-wrap{
+  background:linear-gradient(135deg,rgba(124,58,237,0.15),rgba(0,229,255,0.08));
+  border:1px solid rgba(124,58,237,0.25);border-radius:20px;
+  padding:clamp(30px,6vw,60px);margin-top:50px;text-align:center;
+}
+.quote-wrap blockquote{
+  font-family:'Syne';font-size:clamp(18px,3.5vw,34px);
+  font-weight:600;line-height:1.45;
+  background:linear-gradient(135deg,var(--white),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.quote-attr{margin-top:16px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:3px;color:var(--dimmer);text-transform:uppercase;}
+
+/* ════════════════ FUTURE ════════════════ */
+#future{
+  background:linear-gradient(160deg,#030209 0%,#060310 50%,#040209 100%);
+}
+.future-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:50px;}
+.fut-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:24px;counter-increment:fc;
+  position:relative;transition:all 0.3s;
+}
+.fut-card:hover{background:rgba(255,255,255,0.07);transform:translateY(-4px);}
+.fut-num{
+  width:38px;height:38px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne';font-size:18px;font-weight:700;
+  margin-bottom:14px;
+}
+.fut-card h3{font-family:'Syne';font-size:15px;margin-bottom:8px;}
+.fut-card p{font-size:13px;color:var(--muted);line-height:1.65;}
+.f1 .fut-num{background:rgba(0,229,255,0.15);color:var(--cyan);border:1px solid rgba(0,229,255,0.3);}
+.f2 .fut-num{background:rgba(236,72,153,0.15);color:var(--pink);border:1px solid rgba(236,72,153,0.3);}
+.f3 .fut-num{background:rgba(16,185,129,0.15);color:var(--green);border:1px solid rgba(16,185,129,0.3);}
+.f4 .fut-num{background:rgba(124,58,237,0.15);color:var(--violet);border:1px solid rgba(124,58,237,0.3);}
+.f5 .fut-num{background:rgba(245,158,11,0.15);color:var(--amber);border:1px solid rgba(245,158,11,0.3);}
+.f6 .fut-num{background:rgba(239,68,68,0.15);color:var(--red);border:1px solid rgba(239,68,68,0.3);}
+
+/* ════════════════ FOOTER ════════════════ */
+footer{
+  background:#020204;padding:56px 20px;
+  text-align:center;border-top:1px solid var(--border);
+}
+.foot-logo{
+  font-family:'Syne';font-size:clamp(24px,4vw,42px);font-weight:800;
+  background:linear-gradient(135deg,var(--cyan),var(--violet),var(--pink));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.foot-mono{
+  font-family:'JetBrains Mono';font-size:11px;letter-spacing:3px;
+  color:rgba(255,255,255,0.2);margin-top:16px;text-transform:uppercase;line-height:2;
+}
+.foot-bar{width:80px;height:1px;background:linear-gradient(90deg,transparent,var(--violet),transparent);margin:24px auto;}
+</style>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1034022057999423"></script><link href="https://myskillgame.netlify.app/11-7-26 website/history-of-ai.html" rel="canonical"/></head>
+<body>
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+<div class="hero-grid"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+<div class="hero-chip">● LIVE HISTORY · AI DOCUMENTARY</div>
+<h1 class="hero-title">
+<span class="line1">The Long Road</span>
+<span class="line2">to Intelligence</span>
+</h1>
+<div class="hero-rule"></div>
+<p class="hero-sub">From a humble floor-sweeping robot that bumped into walls, to large language models that write poetry and solve equations — this is the full, unfiltered story of Artificial Intelligence.</p>
+<div class="hero-stats">
+<div class="h-stat">
+<div class="h-stat-num">75+</div>
+<div class="h-stat-label">Years of AI History</div>
+</div>
+<div class="h-stat">
+<div class="h-stat-num">2</div>
+<div class="h-stat-label">AI Winters Survived</div>
+</div>
+<div class="h-stat">
+<div class="h-stat-num">GPT-4</div>
+<div class="h-stat-label">Current Frontier</div>
+</div>
+<div class="h-stat">
+<div class="h-stat-num">∞</div>
+<div class="h-stat-label">Future Potential</div>
+</div>
+</div>
+<div class="scroll-down">Begin the journey</div>
+</section>
+<!-- NAV -->
+<nav>
+<a href="#mech">Origins</a>
+<a href="#roomba">Roomba Era</a>
+<a href="#timeline">Timeline</a>
+<a href="#winters">AI Winters</a>
+<a href="#deeplearn">Deep Learning</a>
+<a href="#llm">LLM Era</a>
+<a href="#current">Today</a>
+<a href="#future">Future</a>
+</nav>
+<!-- ══════════ SECTION 1: MECHANICAL ROOTS ══════════ -->
+<div class="sec" id="mech">
+<div class="sec-inner">
+<div class="sec-tag" style="color:var(--amber)">Chapter 01</div>
+<h2 class="sec-title">Before "AI" Had a Name</h2>
+<p class="sec-body" style="max-width:720px;">Long before silicon chips and neural networks, humans dreamed of mechanical minds. The roots of Artificial Intelligence stretch back centuries — to clockwork automata, analytical engines, and the first flickering ideas that machines might one day think.</p>
+<div class="mech-grid">
+<div>
+<p class="sec-body">
+        In <strong>1763</strong>, Swiss watchmaker Pierre Jaquet-Droz built <em>The Writer</em> — a mechanical boy automaton that could actually dip a quill in ink and write out text. It had no intelligence, but it planted a seed: <em>can a machine do what a human does?</em><br/><br/>
+        In <strong>1837</strong>, Charles Babbage designed the <strong>Analytical Engine</strong> — a mechanical computer with a programmable memory and processor. Ada Lovelace wrote what is considered the first computer program for it. Though never fully built, it was the conceptual grandfather of every computer ever made.<br/><br/>
+        By the <strong>1940s</strong>, mathematician <strong>Alan Turing</strong> asked the most profound question in the history of technology: <em>"Can machines think?"</em> His 1950 paper "Computing Machinery and Intelligence" proposed the <strong>Turing Test</strong> — still discussed today. The age of AI had begun in the mind, before it was born in the lab.
+      </p>
+<ul class="info-list">
+<li><em>⚙️</em> <span><strong>1763</strong> — Jaquet-Droz's "The Writer" automaton — first mechanical human behaviour</span></li>
+<li><em>🔢</em> <span><strong>1837</strong> — Babbage's Analytical Engine — programmable mechanical computation</span></li>
+<li><em>🧠</em> <span><strong>1943</strong> — McCulloch &amp; Pitts model the first artificial neuron in mathematics</span></li>
+<li><em>♟️</em> <span><strong>1950</strong> — Alan Turing's "Computing Machinery and Intelligence" — birth of AI theory</span></li>
+<li><em>🎓</em> <span><strong>1956</strong> — The Dartmouth Conference coins the term <strong>"Artificial Intelligence"</strong></span></li>
+</ul>
+</div>
+<div>
+<div class="mech-visual">
+<div class="gear-row">
+<span class="gear spin">⚙️</span>
+<span class="gear spin-r" style="font-size:38px">⚙️</span>
+<span class="gear spin" style="font-size:52px">⚙️</span>
+</div>
+<div class="mech-year">1956</div>
+<div class="mech-note">AI officially named</div>
+<div style="margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.08);">
+<div style="font-size:13px;color:var(--dimmer);margin-bottom:10px;letter-spacing:1px;">KEY PIONEERS</div>
+<div style="line-height:2.2;font-size:15px;color:var(--muted);">
+            Alan Turing · John McCarthy<br/>
+            Marvin Minsky · Claude Shannon<br/>
+            Ada Lovelace · Charles Babbage
+          </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ══════════ SECTION 2: ROOMBA ERA ══════════ -->
+<div class="sec" id="roomba" style="background:linear-gradient(160deg,#04060A 0%,#070A10 50%,#040608 100%);">
+<div class="sec-inner">
+<div class="sec-tag" style="color:var(--green)">Chapter 02</div>
+<h2 class="sec-title">The Roomba &amp; the Age of<br/>Practical Robots</h2>
+<p class="sec-body" style="max-width:720px;">Not all AI starts with grand ambitions. Sometimes it starts with a small, round disc that bumps into furniture and vacuums your floor. The <strong>iRobot Roomba</strong>, launched in 2002, brought artificial intelligence into millions of ordinary homes for the first time — and the world was never quite the same.</p>
+<div class="roomba-hero-row">
+<div class="roomba-art">🤖</div>
+<div class="roomba-text">
+<h3>iRobot Roomba — 2002 : AI Comes Home</h3>
+<p>The Roomba wasn't just a vacuum cleaner. It was a <strong>behaviour-based autonomous robot</strong> — meaning it didn't follow a pre-mapped path but made real-time decisions based on sensor input. Bump into a wall? Turn. Detect a cliff edge? Reverse. Dirt detected? Slow down and clean more thoroughly.<br/><br/>This is <strong>reactive AI</strong> — the simplest form, yet profoundly impactful. Over <strong>30 million Roombas</strong> have been sold globally. It proved that AI didn't need to be a supercomputer — it could be a $300 disc that made your life genuinely easier. Later models gained <strong>SLAM navigation</strong> (Simultaneous Localisation and Mapping), building live maps of rooms using laser sensors — the same technology used in self-driving cars.</p>
+</div>
+</div>
+<div class="roomba-cards">
+<div class="rb-card">
+<div class="rb-tag" style="color:var(--green);border-color:rgba(16,185,129,0.4);">SENSOR AI</div>
+<h4>Bump &amp; React Intelligence</h4>
+<p>The first Roombas used simple infrared and contact sensors. When the robot hit something, it would rotate a random angle and continue. No map, no plan — just reactive behaviour. Surprisingly effective and the foundation of modern robot navigation.</p>
+</div>
+<div class="rb-card">
+<div class="rb-tag" style="color:var(--cyan);border-color:rgba(0,229,255,0.4);">MAPPING AI</div>
+<h4>SLAM Navigation (2015+)</h4>
+<p>Modern Roombas use <strong>Visual SLAM</strong> — cameras and lasers build a live map of your home while simultaneously tracking the robot's position. This is the same fundamental technology used in autonomous vehicles and drone navigation.</p>
+</div>
+<div class="rb-card">
+<div class="rb-tag" style="color:var(--violet);border-color:rgba(124,58,237,0.4);">CONNECTED AI</div>
+<h4>Smart Home Integration</h4>
+<p>Today's Roombas connect to Wi-Fi, learn room names, respond to voice commands via Alexa and Google Assistant, and learn your cleaning schedule automatically. A child of the 2000s, grown up in the era of IoT and machine learning.</p>
+</div>
+<div class="rb-card">
+<div class="rb-tag" style="color:var(--amber);border-color:rgba(245,158,11,0.4);">BEYOND ROOMBA</div>
+<h4>The Robot Explosion</h4>
+<p>Roomba opened the floodgates. Boston Dynamics' <strong>BigDog</strong> (2005), Toyota's <strong>ASIMO</strong> humanoid, warehouse robots at Amazon, surgical robots in hospitals — all descendants of the same idea: machines that sense, decide, and act in the real world.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- ══════════ MAIN TIMELINE ══════════ -->
+<div class="sec" id="timeline" style="background:linear-gradient(180deg,#040408 0%,#06060C 100%);">
+<div class="sec-inner">
+<div class="sec-tag" style="color:var(--cyan)">Step by Step</div>
+<h2 class="sec-title">The Complete AI Timeline</h2>
+<p class="sec-body" style="max-width:720px;">From the first hand-coded rules to self-teaching neural networks — follow every major leap in the 75-year journey of Artificial Intelligence.</p>
+<div class="tl-wrap">
+<div class="tl-era">
+<div class="tl-dot d-amber">🎓</div>
+<div class="tl-body">
+<div class="tl-year y-amber">1956 — Dartmouth, USA</div>
+<h3>Birth of Artificial Intelligence</h3>
+<p>John McCarthy, Marvin Minsky, Claude Shannon, and others gather at <strong>Dartmouth College</strong> for a landmark summer workshop. For the first time, the field is formally called "Artificial Intelligence." The optimism is electric — researchers predict human-level AI within 20 years. (They were slightly off.)</p>
+<div class="tl-highlight" style="border-color:var(--amber);">"Every aspect of learning or any other feature of intelligence can in principle be so precisely described that a machine can be made to simulate it." — Dartmouth Proposal, 1956</div>
+</div>
+</div>
+<div class="tl-era">
+<div class="tl-dot d-red">🧩</div>
+<div class="tl-body">
+<div class="tl-year y-red">1956–1974 — The Golden Era</div>
+<h3>Logic, Symbols &amp; Early Chatbots</h3>
+<p>The first wave of AI uses <strong>symbolic logic</strong> and hand-coded rules. Programs like <strong>ELIZA</strong> (1966) — the first chatbot — simulate a therapist by matching keywords. <strong>SHRDLU</strong> (1970) understands natural language in a limited "blocks world." The Logic Theorist proves mathematical theorems. Governments pour funding in. The future looks limitless.</p>
+<div class="tl-highlight" style="border-color:var(--red);">ELIZA shocked users into believing they were talking to a real therapist — demonstrating how easily humans anthropomorphise machines.</div>
+</div>
+</div>
+<div class="tl-era">
+<div class="tl-dot d-blue">🥶</div>
+<div class="tl-body">
+<div class="tl-year y-blue">1974–1980 — The First AI Winter</div>
+<h3>Promises Unfulfilled · Funding Dries Up</h3>
+<p>The gap between promises and reality becomes painfully obvious. Language translation is far harder than expected. Problem-solving doesn't scale. The <strong>Lighthill Report (1973)</strong> in the UK brutally critiques AI progress, triggering massive funding cuts by the British government. The US follows. Researchers scatter to other fields. AI enters its first long, cold silence.</p>
+<div class="tl-highlight" style="border-color:var(--blue);">The term "AI Winter" captures the bleak atmosphere — frozen budgets, abandoned projects, and a field that had over-promised and under-delivered.</div>
+</div>
+</div>
+<div class="tl-era">
+<div class="tl-dot d-green">🤖</div>
+<div class="tl-body">
+<div class="tl-year y-green">1980–1987 — Expert Systems Boom</div>
+<h3>AI Returns with a Business Hat On</h3>
+<p><strong>Expert systems</strong> — AI that encodes the knowledge of human specialists into rule-based programs — ignite a commercial revival. <strong>MYCIN</strong> diagnoses blood infections better than some doctors. <strong>XCON</strong> configures computer systems at DEC, saving $40 million a year. Japan launches the audacious <strong>Fifth Generation Computer Project</strong>. The AI industry hits <strong>$1 billion</strong> in annual revenue by 1985.</p>
+<div class="tl-highlight" style="border-color:var(--green);">Expert systems proved AI could have real commercial value — but they were brittle, expensive to maintain, and couldn't learn from new data.</div>
+</div>
+</div>
+<div class="tl-era">
+<div class="tl-dot d-blue">🥶</div>
+<div class="tl-body">
+<div class="tl-year y-blue">1987–1993 — The Second AI Winter</div>
+<h3>The Expert Systems Collapse</h3>
+<p>Expert systems are expensive to build, brittle to maintain, and can't adapt to changing knowledge. The market collapses. Apple and IBM personal computers outperform the specialised Lisp machines made for AI. DARPA cuts funding again. Japan's Fifth Generation project quietly winds down. A second, deeper winter settles in. The phrase "AI" becomes almost embarrassing to use in research circles.</p>
+<div class="tl-highlight" style="border-color:var(--blue);">Many researchers simply renamed their work "machine learning," "neural networks," or "pattern recognition" to avoid the toxic AI brand.</div>
+</div>
+</div>
+<div class="tl-era">
+<div class="tl-dot d-amber">♟️</div>
+<div class="tl-body">
+<div class="tl-year y-amber">1997 — A Historic Moment</div>
+<h3>Deep Blue Defeats Garry Kasparov</h3>
+<p>IBM's <strong>Deep Blue</strong> becomes the first computer to defeat a reigning world chess champion — Garry Kasparov — in a six-game match. It evaluates 200 million positions per second. The world is stunned. But Deep Blue doesn't "understand" chess — it uses brute-force search and hand-crafted evaluation functions. It cannot learn or generalise. Still, it's a pivotal cultural moment that announces: <em>machines can beat the best human minds at their own games.</em></p>
+<div class="tl-highlight" style="border-color:var(--amber);">Kasparov accused IBM of cheating — claiming a human must have intervened in game two. IBM denied it. The controversy added to the drama.</div>
+</div>
+</div>
+<div class="tl-era">
+<div class="tl-dot d-green">📊</div>
+<div class="tl-body">
+<div class="tl-year y-green">1990s–2000s — Machine Learning Rises</div>
+<h3>Learning from Data, Not Rules</h3>
+<p>A quiet revolution: instead of hand-coding rules, AI researchers start training systems directly on data. <strong>Support Vector Machines</strong>, <strong>decision trees</strong>, <strong>Naive Bayes classifiers</strong> power spam filters, credit scoring, and early recommendation systems. Google's PageRank algorithm (1998) is machine learning in disguise. Amazon begins recommending products. The internet generates unprecedented amounts of training data — and AI learns to use it.</p>
+<div class="tl-highlight" style="border-color:var(--green);">Every time you marked an email as spam in 2002, you were training an AI. Millions of users collectively taught machines to recognise junk mail.</div>
+</div>
+</div>
+<div class="tl-era">
+<div class="tl-dot d-cyan">🧠</div>
+<div class="tl-body">
+<div class="tl-year y-cyan">2012 — The Deep Learning Revolution</div>
+<h3>AlexNet Rewrites Everything</h3>
+<p>A Toronto team — <strong>Geoffrey Hinton, Alex Krizhevsky, and Ilya Sutskever</strong> — enter their deep neural network <strong>AlexNet</strong> into the ImageNet competition. It wins by a margin so enormous that the AI field collectively gasps. Error rate drops from 26% to 15.3% overnight. Suddenly, deep learning is all anyone talks about. The GPU computing revolution and vast datasets make neural networks not just possible but unstoppable. The modern AI era begins right here.</p>
+<div class="tl-highlight" style="border-color:var(--cyan);">Geoffrey Hinton, called the "Godfather of Deep Learning," later resigned from Google in 2023 to speak freely about AI's potential dangers — a remarkable arc.</div>
+</div>
+</div>
+<div class="tl-era">
+<div class="tl-dot d-violet">🎮</div>
+<div class="tl-body">
+<div class="tl-year y-violet">2016–2017 — AlphaGo &amp; Reinforcement Learning</div>
+<h3>Mastering the Hardest Human Game</h3>
+<p>DeepMind's <strong>AlphaGo</strong> defeats 18-time world champion Lee Sedol 4–1 at the ancient game of Go. Unlike chess, Go has more possible positions than atoms in the observable universe — brute force is impossible. AlphaGo learns through <strong>deep reinforcement learning</strong> — playing millions of games against itself. Its move 37 in Game 2 is declared the most creative move ever played by a Go player. Humans are awed, and a little unsettled.</p>
+<div class="tl-highlight" style="border-color:var(--violet);">AlphaGo Zero (2017) learned with zero human knowledge — starting from random moves, it surpassed all previous versions in 40 days. Self-taught superhuman intelligence.</div>
+</div>
+</div>
+<div class="tl-era">
+<div class="tl-dot d-pink">💬</div>
+<div class="tl-body">
+<div class="tl-year y-pink">2017–2020 — The Transformer Revolution</div>
+<h3>"Attention Is All You Need"</h3>
+<p>Google researchers publish a paper with a deceptively modest title: <strong>"Attention Is All You Need"</strong> (2017). It introduces the <strong>Transformer architecture</strong> — a new way for neural networks to process language by paying "attention" to relationships between all words simultaneously. This paper becomes the most influential AI publication of the decade. <strong>BERT</strong> (2018) and <strong>GPT-2</strong> (2019) demonstrate that language models trained on vast text data can write, summarise, and reason in startlingly human ways.</p>
+<div class="tl-highlight" style="border-color:var(--pink);">The Transformer paper has been cited over 100,000 times. It is arguably the most impactful research paper of the 21st century so far.</div>
+</div>
+</div>
+<div class="tl-era">
+<div class="tl-dot d-white">🌍</div>
+<div class="tl-body">
+<div class="tl-year y-white">Nov 2022 — The World Changes</div>
+<h3>ChatGPT Reaches 100 Million Users in 60 Days</h3>
+<p><strong>OpenAI</strong> releases <strong>ChatGPT</strong> on November 30, 2022. It becomes the fastest product in history to reach 100 million users — Instagram took 2.5 years; TikTok took 9 months. ChatGPT does it in <strong>60 days</strong>. Suddenly, AI isn't for labs and tech companies — it's for everyone. Writers, teachers, doctors, students, farmers, programmers — all find immediate, practical uses. The race to the future is officially on.</p>
+<div class="tl-highlight" style="border-color:rgba(255,255,255,0.5);">The day ChatGPT launched, Google reportedly declared an internal "code red" and mobilised its entire AI workforce. The most consequential product launch since the iPhone.</div>
+</div>
+</div>
+<div class="tl-era">
+<div class="tl-dot d-cyan">🚀</div>
+<div class="tl-body">
+<div class="tl-year y-cyan">2023–2025 — The Intelligence Explosion</div>
+<h3>GPT-4, Gemini, Claude, Llama &amp; Beyond</h3>
+<p><strong>GPT-4</strong> passes the bar exam in the top 10%. <strong>Google Gemini</strong> achieves human-expert performance on 57 subjects. <strong>Anthropic's Claude</strong> focuses on safety and nuanced reasoning. <strong>Meta's Llama</strong> democratises AI with open-source models. AI generates photorealistic images (DALL-E 3, Midjourney, Stable Diffusion), composes music, writes code, discovers new proteins for medicine, and assists in scientific research at every level. The pace of progress is unlike anything in technological history.</p>
+<div class="tl-highlight" style="border-color:var(--cyan);">In 2024, AlphaFold 3 predicted the structure of virtually every known protein — a problem biologists had chased for 50 years. AI is now doing real science.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ══════════ AI WINTERS ══════════ -->
+<div class="sec" id="winters" style="background:linear-gradient(135deg,#020208 0%,#060410 50%,#020208 100%);">
+<div class="sec-inner">
+<div class="sec-tag" style="color:var(--blue)">Dark Chapters</div>
+<h2 class="sec-title">The Two AI Winters</h2>
+<p class="sec-body" style="max-width:720px;">Understanding why AI failed — twice — is just as important as understanding how it succeeded. These periods of collapse and disillusionment ultimately made modern AI stronger, more grounded, and more useful.</p>
+<div class="winter-cards">
+<div class="w-card">
+<h3>❄️ First AI Winter (1974–1980)</h3>
+<p>The first wave of AI research collapsed under the weight of its own optimism. The promises were extraordinary; the results were disappointing.</p>
+<ul class="w-reasons">
+<li>Computers were far too slow for the algorithms being designed</li>
+<li>Machine translation quality was embarrassingly poor despite early hype</li>
+<li>The Lighthill Report (1973) declared most AI research a failure</li>
+<li>Systems that worked on toy problems failed completely on real ones</li>
+<li>The "combinatorial explosion" — problems grew exponentially harder at scale</li>
+<li>US and UK governments slashed research funding dramatically</li>
+</ul>
+</div>
+<div class="w-card">
+<h3>❄️ Second AI Winter (1987–1993)</h3>
+<p>Just as commercial AI was booming, the expert systems market collapsed — taking billions of dollars and thousands of jobs with it.</p>
+<ul class="w-reasons">
+<li>Expert systems cost millions to build and were expensive to update</li>
+<li>They couldn't learn from new data — required manual reprogramming</li>
+<li>Desktop computers outperformed expensive specialised AI hardware</li>
+<li>Japan's Fifth Generation project failed to deliver its ambitious goals</li>
+<li>DARPA cut the Strategic Computing Initiative budget severely</li>
+<li>The word "AI" became commercially toxic — researchers rebranded work</li>
+</ul>
+</div>
+</div>
+<div class="quote-wrap">
+<blockquote>What didn't kill AI made it unimaginably stronger. Every winter planted seeds that bloomed into a revolution.</blockquote>
+<div class="quote-attr">— The paradox of AI's two dark ages</div>
+</div>
+</div>
+</div>
+<!-- ══════════ KEY MILESTONES ══════════ -->
+<div class="sec" id="milestones" style="background:linear-gradient(180deg,#040409 0%,#060609 100%);">
+<div class="sec-inner">
+<div class="sec-tag" style="color:var(--amber)">Landmark Moments</div>
+<h2 class="sec-title">Moments That Changed Everything</h2>
+<p class="sec-body" style="max-width:720px;">Across 75 years, certain moments stand apart — events so dramatic they permanently shifted the trajectory of AI and, with it, human civilisation.</p>
+<div class="ms-grid">
+<div class="ms-card" style="--accent-bar:linear-gradient(90deg,var(--amber),var(--red));">
+<span class="ms-emoji">♟️</span>
+<h3>Deep Blue vs Kasparov</h3>
+<p>First AI to defeat a world chess champion in official match play. Proved computational brute force could beat human intuition in constrained domains.</p>
+<span class="ms-year-tag">1997</span>
+</div>
+<div class="ms-card" style="--accent-bar:linear-gradient(90deg,var(--blue),var(--cyan));">
+<span class="ms-emoji">🎮</span>
+<h3>AlphaGo Beats Lee Sedol</h3>
+<p>First AI to defeat a 9-dan Go professional. Move 37 is called the greatest Go move ever played — spontaneously creative, not in any human training data.</p>
+<span class="ms-year-tag">2016</span>
+</div>
+<div class="ms-card" style="--accent-bar:linear-gradient(90deg,var(--green),#86EFAC);">
+<span class="ms-emoji">🖼️</span>
+<h3>AlexNet — Vision Breakthrough</h3>
+<p>Deep convolutional network halves the image recognition error rate. The moment the research world unanimously switched to deep learning.</p>
+<span class="ms-year-tag">2012</span>
+</div>
+<div class="ms-card" style="--accent-bar:linear-gradient(90deg,var(--violet),var(--pink));">
+<span class="ms-emoji">🤖</span>
+<h3>Transformer Architecture</h3>
+<p>"Attention Is All You Need" — the paper that enabled BERT, GPT, and every modern large language model. The DNA of current AI.</p>
+<span class="ms-year-tag">2017</span>
+</div>
+<div class="ms-card" style="--accent-bar:linear-gradient(90deg,var(--pink),var(--amber));">
+<span class="ms-emoji">💬</span>
+<h3>ChatGPT Goes Public</h3>
+<p>100 million users in 60 days. AI stops being a specialist tool and becomes a household name. The world's relationship with intelligence changes forever.</p>
+<span class="ms-year-tag">2022</span>
+</div>
+<div class="ms-card" style="--accent-bar:linear-gradient(90deg,var(--cyan),var(--blue));">
+<span class="ms-emoji">🧬</span>
+<h3>AlphaFold Cracks Proteins</h3>
+<p>DeepMind predicts 3D structures of virtually all known proteins — solving a 50-year-old biology problem and transforming drug discovery overnight.</p>
+<span class="ms-year-tag">2020–24</span>
+</div>
+<div class="ms-card" style="--accent-bar:linear-gradient(90deg,var(--amber),var(--green));">
+<span class="ms-emoji">🚗</span>
+<h3>Self-Driving Cars Arrive</h3>
+<p>Waymo, Tesla Autopilot, and others bring AI-powered driving to public roads. Autonomous vehicles log millions of miles. The age of robotic transportation begins.</p>
+<span class="ms-year-tag">2015–now</span>
+</div>
+<div class="ms-card" style="--accent-bar:linear-gradient(90deg,var(--red),var(--violet));">
+<span class="ms-emoji">🎨</span>
+<h3>Generative AI Explosion</h3>
+<p>DALL-E, Midjourney, Stable Diffusion generate photorealistic images from text. Suno and Udio compose music. AI creativity challenges every assumption about art.</p>
+<span class="ms-year-tag">2022–24</span>
+</div>
+</div>
+</div>
+</div>
+<!-- ══════════ DEEP LEARNING ══════════ -->
+<div class="sec" id="deeplearn" style="background:linear-gradient(160deg,#030208 0%,#080510 50%,#04030A 100%);">
+<div class="sec-inner">
+<div class="sec-tag" style="color:var(--violet)">Technical Deep Dive</div>
+<h2 class="sec-title">How Deep Learning Actually Works</h2>
+<p class="sec-body" style="max-width:720px;">The engine behind modern AI is the artificial neural network — inspired by, but not identical to, the human brain. Understanding it demystifies the "magic" of contemporary AI systems.</p>
+<div class="dl-row">
+<div>
+<div class="neural-art">
+<!-- Simulated neural network nodes -->
+<script>
+          const colors = ['var(--violet)','var(--cyan)','var(--pink)','var(--green)','var(--amber)'];
+          for(let i=0;i<25;i++){
+            const delay = (Math.random()*3).toFixed(1);
+            const c = colors[Math.floor(Math.random()*5)];
+            document.write(`<div class="n-node" style="background:${c}22;border:1px solid ${c};color:${c};animation-delay:${delay}s;">●</div>`);
+          }
+        </script>
+</div>
+<p style="text-align:center;font-family:'JetBrains Mono';font-size:11px;color:var(--dimmer);margin-top:12px;letter-spacing:2px;">NEURAL NETWORK — 25 NODES · 5 LAYERS</p>
+</div>
+<div>
+<ul class="dl-list">
+<li>
+<div class="dl-num">1</div>
+<div>
+<div class="dl-title">Input Layer</div>
+<div class="dl-desc">Raw data enters — pixels from an image, words from text, sensor readings from a robot. Each neuron receives one piece of the input signal.</div>
+</div>
+</li>
+<li>
+<div class="dl-num">2</div>
+<div>
+<div class="dl-title">Hidden Layers</div>
+<div class="dl-desc">Multiple layers of neurons each detect increasingly abstract patterns — edges → shapes → objects in vision; syllables → words → meaning in language.</div>
+</div>
+</li>
+<li>
+<div class="dl-num">3</div>
+<div>
+<div class="dl-title">Weights &amp; Backpropagation</div>
+<div class="dl-desc">The network learns by adjusting the "strength" of connections. Wrong answers trigger a backpropagation signal that nudges all weights slightly in the right direction.</div>
+</div>
+</li>
+<li>
+<div class="dl-num">4</div>
+<div>
+<div class="dl-title">Output Layer</div>
+<div class="dl-desc">The final answer — "this is a cat" with 97% confidence, or the next word in a sentence, or the steering angle for an autonomous car.</div>
+</div>
+</li>
+<li>
+<div class="dl-num">5</div>
+<div>
+<div class="dl-title">Scale Changes Everything</div>
+<div class="dl-desc">GPT-4 has an estimated 1.76 trillion parameters (adjustable weights). The human brain has ~100 trillion synapses. We're getting closer — and the gap is narrowing fast.</div>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<!-- ══════════ LLM ERA ══════════ -->
+<div class="sec" id="llm" style="background:linear-gradient(160deg,#030209 0%,#07030E 50%,#030209 100%);">
+<div class="sec-inner">
+<div class="sec-tag" style="color:var(--pink)">The Modern Era</div>
+<h2 class="sec-title">The Large Language Model Revolution</h2>
+<p class="sec-body" style="max-width:720px;">In less than a decade, language models grew from curiosities to civilisation-altering tools. Here is the complete story of how AI learned to talk — and then to think.</p>
+<div class="llm-timeline">
+<div class="llm-row">
+<div class="llm-year-badge" style="background:linear-gradient(135deg,var(--amber),var(--red));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">2018</div>
+<div>
+<h3>GPT-1 &amp; BERT — Language Models Are Born</h3>
+<p>OpenAI releases <strong>GPT-1</strong> (117M parameters) — proves unsupervised pre-training on text works. Google releases <strong>BERT</strong> — bidirectional understanding revolutionises search. The age of pre-trained language models begins.</p>
+<div class="llm-chips">
+<span class="llm-chip" style="color:var(--amber);border-color:rgba(245,158,11,0.4);">117M params</span>
+<span class="llm-chip" style="color:var(--muted);border-color:var(--border);">Transformer-based</span>
+</div>
+</div>
+</div>
+<div class="llm-row">
+<div class="llm-year-badge" style="background:linear-gradient(135deg,var(--green),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">2019</div>
+<div>
+<h3>GPT-2 — "Too Dangerous to Release"</h3>
+<p>OpenAI initially refuses to release GPT-2 (1.5B parameters) citing misuse risks. It writes coherent multi-paragraph text that fools people into thinking a human wrote it. The first major public debate about AI safety and information hazards.</p>
+<div class="llm-chips">
+<span class="llm-chip" style="color:var(--green);border-color:rgba(16,185,129,0.4);">1.5B params</span>
+<span class="llm-chip" style="color:var(--muted);border-color:var(--border);">Controlled release</span>
+</div>
+</div>
+</div>
+<div class="llm-row">
+<div class="llm-year-badge" style="background:linear-gradient(135deg,var(--cyan),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">2020</div>
+<div>
+<h3>GPT-3 — The Leap That Stunned the World</h3>
+<p>175 billion parameters. GPT-3 writes essays, translates languages, debugs code, and generates poetry with minimal prompting. It demonstrates <strong>few-shot learning</strong> — the ability to learn new tasks from just a few examples. Developers build hundreds of applications on the API within months.</p>
+<div class="llm-chips">
+<span class="llm-chip" style="color:var(--cyan);border-color:rgba(0,229,255,0.4);">175B params</span>
+<span class="llm-chip" style="color:var(--muted);border-color:var(--border);">API released publicly</span>
+</div>
+</div>
+</div>
+<div class="llm-row">
+<div class="llm-year-badge" style="background:linear-gradient(135deg,var(--violet),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">2022</div>
+<div>
+<h3>ChatGPT, Claude, Bard — AI for Everyone</h3>
+<p>OpenAI's <strong>ChatGPT</strong> uses RLHF (Reinforcement Learning from Human Feedback) to create a conversational AI that the public actually wants to use. Anthropic's <strong>Claude</strong> and Google's <strong>Bard</strong> follow. Suddenly every company needs an AI strategy.</p>
+<div class="llm-chips">
+<span class="llm-chip" style="color:var(--pink);border-color:rgba(236,72,153,0.4);">100M users in 60 days</span>
+<span class="llm-chip" style="color:var(--muted);border-color:var(--border);">RLHF training</span>
+</div>
+</div>
+</div>
+<div class="llm-row">
+<div class="llm-year-badge" style="background:linear-gradient(135deg,#fff,var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">2023–25</div>
+<div>
+<h3>GPT-4, Gemini Ultra, Claude 3 — Frontier AI</h3>
+<p><strong>GPT-4</strong> is multimodal — it sees images and reads text. It passes the bar exam (top 10%), medical licensing, and GRE. <strong>Google Gemini Ultra</strong> achieves human-expert level on MMLU. <strong>Claude 3</strong> and <strong>Claude 4</strong> demonstrate extended reasoning. These are no longer narrow tools — they are approaching general-purpose reasoning systems.</p>
+<div class="llm-chips">
+<span class="llm-chip" style="color:var(--cyan);border-color:rgba(0,229,255,0.4);">Multimodal</span>
+<span class="llm-chip" style="color:var(--violet);border-color:rgba(124,58,237,0.4);">Expert-level reasoning</span>
+<span class="llm-chip" style="color:var(--muted);border-color:var(--border);">Agentic capabilities</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ══════════ CURRENT AI ══════════ -->
+<div class="sec" id="current" style="background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(0,229,255,0.05) 0%,transparent 70%),linear-gradient(180deg,#030209 0%,#060609 100%);">
+<div class="sec-inner">
+<div class="sec-tag" style="color:var(--cyan)">Where We Are Now</div>
+<h2 class="sec-title">AI in 2024–2025: The Full Landscape</h2>
+<p class="sec-body" style="max-width:720px;">From floor-sweeping robots to systems that help design cancer drugs — here is what Artificial Intelligence is actually doing in the world right now.</p>
+<div class="curr-grid">
+<div class="curr-card" style="--glow-color:rgba(0,229,255,0.08);">
+<div class="curr-icon">💊</div>
+<h3>Medicine &amp; Drug Discovery</h3>
+<p>AlphaFold has predicted 200 million protein structures. AI identifies cancer in scans with radiologist-level accuracy. DeepMind's AI discovered a new class of antibiotics. Drug discovery timelines shrinking from 12 years to 3.</p>
+</div>
+<div class="curr-card" style="--glow-color:rgba(124,58,237,0.08);">
+<div class="curr-icon">💻</div>
+<h3>Software &amp; Coding</h3>
+<p>GitHub Copilot writes 46% of code accepted by developers using it. AI passes Google software engineering interviews. Systems like Claude Code and Devin can execute multi-step programming tasks autonomously.</p>
+</div>
+<div class="curr-card" style="--glow-color:rgba(16,185,129,0.08);">
+<div class="curr-icon">🌾</div>
+<h3>Agriculture &amp; Environment</h3>
+<p>AI monitors crop health from satellite imagery. Precision agriculture drones apply fertiliser only where needed. Climate models powered by AI provide predictions with unprecedented accuracy. Food waste reduced by smart supply chain optimisation.</p>
+</div>
+<div class="curr-card" style="--glow-color:rgba(245,158,11,0.08);">
+<div class="curr-icon">🎓</div>
+<h3>Education</h3>
+<p>AI tutors provide personalised learning at scale. Khan Academy's Khanmigo adapts to each student's pace. Language learning apps use AI conversation partners. Students in rural India access quality tutoring previously available only in cities.</p>
+</div>
+<div class="curr-card" style="--glow-color:rgba(236,72,153,0.08);">
+<div class="curr-icon">🎨</div>
+<h3>Creative Arts</h3>
+<p>Midjourney, DALL-E 3, and Stable Diffusion generate professional-quality images from text. AI composes film scores, writes novels, and creates video. The boundaries of authorship and creativity are being fundamentally redefined.</p>
+</div>
+<div class="curr-card" style="--glow-color:rgba(59,130,246,0.08);">
+<div class="curr-icon">🔬</div>
+<h3>Scientific Research</h3>
+<p>AI assists in nuclear fusion research at DeepMind. Mathematical proofs verified and discovered by AI. Telescope data analysed by AI finds new exoplanets. AI co-authors are appearing in peer-reviewed journals.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- ══════════ STATS ══════════ -->
+<div class="sec" id="stats" style="background:linear-gradient(135deg,#07030E 0%,#030209 50%,#07030E 100%);">
+<div class="sec-inner">
+<div class="sec-tag" style="color:var(--amber)">By the Numbers</div>
+<h2 class="sec-title">The Scale of the AI Era</h2>
+<div class="stats-row">
+<div class="stat-box">
+<div class="stat-num" style="color:var(--cyan)">$200B+</div>
+<div class="stat-label">Global AI Investment<br/>in 2024</div>
+</div>
+<div class="stat-box">
+<div class="stat-num" style="color:var(--violet)">1.76T</div>
+<div class="stat-label">Estimated GPT-4<br/>Parameters</div>
+</div>
+<div class="stat-box">
+<div class="stat-num" style="color:var(--green)">200M</div>
+<div class="stat-label">Protein Structures<br/>Predicted by AlphaFold</div>
+</div>
+<div class="stat-box">
+<div class="stat-num" style="color:var(--pink)">60 days</div>
+<div class="stat-label">ChatGPT to<br/>100M Users</div>
+</div>
+<div class="stat-box">
+<div class="stat-num" style="color:var(--amber)">30M+</div>
+<div class="stat-label">Roombas Sold<br/>Worldwide</div>
+</div>
+</div>
+<div class="bar-section">
+<h3>AI Capability Growth — Key Benchmarks</h3>
+<div class="bar-item">
+<div class="bar-label-row"><span>Image Recognition Accuracy (ImageNet)</span><span>99.7%</span></div>
+<div class="bar-bg"><div class="bar-fill" style="width:99.7%;background:linear-gradient(90deg,var(--cyan),var(--blue));animation-delay:0.1s;"></div></div>
+</div>
+<div class="bar-item">
+<div class="bar-label-row"><span>GPT-4 Bar Exam Score (percentile)</span><span>90th</span></div>
+<div class="bar-bg"><div class="bar-fill" style="width:90%;background:linear-gradient(90deg,var(--violet),var(--pink));animation-delay:0.3s;"></div></div>
+</div>
+<div class="bar-item">
+<div class="bar-label-row"><span>AI Protein Structure Accuracy</span><span>95%</span></div>
+<div class="bar-bg"><div class="bar-fill" style="width:95%;background:linear-gradient(90deg,var(--green),#86EFAC);animation-delay:0.5s;"></div></div>
+</div>
+<div class="bar-item">
+<div class="bar-label-row"><span>Code Written by GitHub Copilot (accepted)</span><span>46%</span></div>
+<div class="bar-bg"><div class="bar-fill" style="width:46%;background:linear-gradient(90deg,var(--amber),var(--red));animation-delay:0.7s;"></div></div>
+</div>
+<div class="bar-item">
+<div class="bar-label-row"><span>Gemini Ultra — MMLU Human Expert Level</span><span>90.0%</span></div>
+<div class="bar-bg"><div class="bar-fill" style="width:90%;background:linear-gradient(90deg,var(--pink),var(--violet));animation-delay:0.9s;"></div></div>
+</div>
+</div>
+</div>
+</div>
+<!-- ══════════ FUTURE ══════════ -->
+<div class="sec" id="future" style="background:linear-gradient(160deg,#030209 0%,#060310 50%,#040209 100%);">
+<div class="sec-inner">
+<div class="sec-tag" style="color:var(--cyan)">What Comes Next</div>
+<h2 class="sec-title">The Road Ahead</h2>
+<p class="sec-body" style="max-width:720px;">From Roomba to GPT-4 in twenty years. What will the next twenty bring? Six transformations that researchers, engineers, and ethicists believe will define the coming era of intelligence.</p>
+<div class="future-grid">
+<div class="fut-card f1">
+<div class="fut-num">01</div>
+<h3>Artificial General Intelligence</h3>
+<p>AGI — AI that matches human cognitive ability across all domains — is no longer science fiction. Estimates range from 5 to 30 years. Every major lab is racing toward it with different strategies and different safety philosophies.</p>
+</div>
+<div class="fut-card f2">
+<div class="fut-num">02</div>
+<h3>Brain-Computer Interfaces</h3>
+<p>Neuralink and competitors are building direct neural interfaces. Within a decade, AI may be accessible not through keyboards or voice — but through thought itself. The boundary between human and artificial intelligence begins to blur.</p>
+</div>
+<div class="fut-card f3">
+<div class="fut-num">03</div>
+<h3>AI in Every Device</h3>
+<p>The next Roomba will not just map your floor — it will understand your household routines, order supplies, and coordinate with your calendar. Every appliance, vehicle, and medical device will have embedded intelligence.</p>
+</div>
+<div class="fut-card f4">
+<div class="fut-num">04</div>
+<h3>Autonomous Science</h3>
+<p>AI will design experiments, analyse results, form hypotheses, and publish papers with minimal human oversight. The pace of scientific discovery will accelerate by orders of magnitude. Diseases that took decades to understand may be solved in years.</p>
+</div>
+<div class="fut-card f5">
+<div class="fut-num">05</div>
+<h3>AI Safety &amp; Alignment</h3>
+<p>Ensuring AI systems remain aligned with human values is the defining challenge of our era. Anthropic, DeepMind Safety, and OpenAI alignment teams are racing to solve this before capability outpaces safety. The stakes could not be higher.</p>
+</div>
+<div class="fut-card f6">
+<div class="fut-num">06</div>
+<h3>Global Access &amp; Equity</h3>
+<p>The most important AI question is not "how powerful?" but "available to whom?" Bridging the AI divide — ensuring students in rural Bengal have the same AI tools as students in Silicon Valley — may be the moral imperative of the age.</p>
+</div>
+</div>
+<div class="quote-wrap" style="margin-top:50px;">
+<blockquote>The journey from a bumping robot on your kitchen floor to a system that writes poetry and discovers antibiotics took just twenty-two years. Imagine the next twenty-two.</blockquote>
+<div class="quote-attr">— The Roomba to AGI arc</div>
+</div>
+</div>
+</div>
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+<div class="foot-logo">The Long Road to AI</div>
+<div class="foot-bar"></div>
+<div class="foot-mono">
+    1763 · Clockwork Automata<br/>
+    1956 · Dartmouth Conference · AI Named<br/>
+    2002 · Roomba · AI Enters the Home<br/>
+    2012 · Deep Learning Revolution<br/>
+    2022 · ChatGPT · AI for Everyone<br/>
+    2025 · Frontier Models · The Race Continues
+  </div>
+<div style="margin-top:24px;font-size:12px;color:rgba(255,255,255,0.15);">
+    A narrative educational journey through the history of Artificial Intelligence
+  </div>
+</footer>
+<footer class="site-footer">
+   © 2026 MySkillGame • Educational Games &amp; Awareness Projects
+</footer>
+<script>
+// Timeline intersection observer
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('vis'); });
+},{threshold:0.12});
+document.querySelectorAll('.tl-era').forEach((el,i) => {
+  el.style.transitionDelay=(i*0.08)+'s'; io.observe(el);
+});
+
+// Bar chart observer
+const barIO = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.bar-fill').forEach(b => b.style.animationPlayState='running');
+    }
+  });
+},{threshold:0.3});
+const barSec = document.querySelector('.bar-section');
+if(barSec){
+  barSec.querySelectorAll('.bar-fill').forEach(b => b.style.animationPlayState='paused');
+  barIO.observe(barSec);
+}
+</script><script src="security.js"></script>
+
+<footer class="footer">
+<div style="margin-bottom:18px;">
+<a href="about.html">About</a> |
+<a href="privacy.html">Privacy Policy</a> |
+<a href="terms.html">Terms &amp; Conditions</a> |
+<a href="contact.html">Contact</a> |
+<a href="disclaimer.html">Disclaimer</a>
+</div>
+<div class="footer-name">MYSKILLGAME</div>
+<div class="footer-copy">© 2026 MySkillGame • Developed by Surajit Roy</div>
+</footer>
+</body>
+</html>
