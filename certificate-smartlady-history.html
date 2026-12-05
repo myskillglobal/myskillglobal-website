@@ -5,7 +5,7 @@
 <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="theme-color" content="#0A0F1E"/>
-<title>Smart Lady Certificates | MySkillGame</title>
+<title>Smart Lady Certificates | MySkillGlobal</title>
 <meta name="description" content="View and re-download certificates you've earned on this device."/>
 <style>
   :root{
@@ -82,9 +82,9 @@
 
 <header>
 <div class="wrap">
-<a class="backlink" href="index.html">🏠 Home</a>
+<a class="backlink" href="/">🏠 Home</a>
 <span style="color:var(--gold-light);opacity:.6;margin:0 6px;">·</span>
-<a class="backlink" href="smartlady-index.html">← Smart Lady</a>
+<a class="backlink" href="smartlady-index">← Smart Lady</a>
 <h1>🏅 My Certificates</h1>
 <p>Every certificate you've earned on this device — download a fresh copy anytime.</p>
 </div>
@@ -100,7 +100,7 @@
       <div class="icon">🗂️</div>
       <h2>No certificates yet</h2>
       <p>Once you pass an exam and generate a certificate, it will show up here so you can download it again anytime.</p>
-      <a class="primary-btn" href="smartlady-index.html">📝 Take an Exam</a>
+      <a class="primary-btn" href="smartlady-index">📝 Take an Exam</a>
     </div>
 
     <div id="certList"></div>
@@ -135,7 +135,7 @@ function formatDate(iso){
 function buildCertUrl(record){
   const params = new URLSearchParams(record.params || {});
   params.set('duplicate', '1');
-  return 'certificate-smartlady.html?' + params.toString();
+  return 'certificate-smartlady?' + params.toString();
 }
 
 function escapeHtml(str){

@@ -152,7 +152,7 @@
   <h1 class="display">নবজাগরণ</h1>
   <p>এক অভিশপ্ত কারখানা, অরিন্দম সেনের সততার লড়াই, আর একটি স্বপ্নভাঙা শিল্পনগরীর নতুন করে জেগে ওঠার গল্প।</p>
 </div>
-    <a class="home-btn" href="index.html" aria-label="Home">🏠</a>
+    <a class="home-btn" href="/" aria-label="Home">🏠</a>
 
 <div class="continue-strip">
   <div class="continue-card" id="continueCard">
@@ -167,7 +167,7 @@
 <main>
   <div class="toc-grid" id="tocGrid">
 
-    <a class="chap-card" data-chapter="1" href="chapter1.html">
+    <a class="chap-card" data-chapter="1" href="chapter1">
       <div class="chap-top">
         <span class="chap-num">অধ্যায় ১</span>
         <span class="part-tag">পর্ব ১–৪</span>
@@ -177,7 +177,7 @@
       <span class="chap-cta">পড়ুন <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
 
-    <a class="chap-card" data-chapter="2" href="chapter2.html">
+    <a class="chap-card" data-chapter="2" href="chapter2">
       <div class="chap-top">
         <span class="chap-num">অধ্যায় ২</span>
         <span class="part-tag">পর্ব ৫–৮</span>
@@ -187,7 +187,7 @@
       <span class="chap-cta">পড়ুন <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
 
-    <a class="chap-card" data-chapter="3" href="chapter3.html">
+    <a class="chap-card" data-chapter="3" href="chapter3">
       <div class="chap-top">
         <span class="chap-num">অধ্যায় ৩</span>
         <span class="part-tag">পর্ব ৯–১২</span>
@@ -197,7 +197,7 @@
       <span class="chap-cta">পড়ুন <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
 
-    <a class="chap-card" data-chapter="4" href="chapter4.html">
+    <a class="chap-card" data-chapter="4" href="chapter4">
       <div class="chap-top">
         <span class="chap-num">অধ্যায় ৪</span>
         <span class="part-tag">পর্ব ১৩–১৬</span>
@@ -207,7 +207,7 @@
       <span class="chap-cta">পড়ুন <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
 
-    <a class="chap-card" data-chapter="5" href="chapter5.html">
+    <a class="chap-card" data-chapter="5" href="chapter5">
       <div class="chap-top">
         <span class="chap-num">অধ্যায় ৫</span>
         <span class="part-tag">পর্ব ১৭–২০</span>
@@ -217,7 +217,7 @@
       <span class="chap-cta">পড়ুন <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
 
-    <a class="chap-card" data-chapter="6" href="chapter6.html">
+    <a class="chap-card" data-chapter="6" href="chapter6">
       <div class="chap-top">
         <span class="chap-num">অধ্যায় ৬</span>
         <span class="part-tag">পর্ব ২১–২৪</span>
@@ -227,7 +227,7 @@
       <span class="chap-cta">পড়ুন <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
 
-    <a class="chap-card" data-chapter="7" href="chapter7.html">
+    <a class="chap-card" data-chapter="7" href="chapter7">
       <div class="chap-top">
         <span class="chap-num">অধ্যায় ৭</span>
         <span class="part-tag">পর্ব ২৫–২৮</span>
@@ -237,7 +237,7 @@
       <span class="chap-cta">পড়ুন <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
 
-    <a class="chap-card" data-chapter="8" href="chapter8.html">
+    <a class="chap-card" data-chapter="8" href="chapter8">
       <div class="chap-top">
         <span class="chap-num">অধ্যায় ৮ · সমাপ্তি</span>
         <span class="part-tag">পর্ব ২৯–৩২</span>
@@ -289,7 +289,7 @@
     var btn = document.getElementById("continueBtn");
     var chTitle = CHAPTER_TITLES[bm.chapter];
     titleEl.textContent = "অধ্যায় " + bm.chapter + (chTitle ? " · " + chTitle : "") + (bm.part ? " — পর্ব " + bm.part : "");
-    btn.href = "chapter" + bm.chapter + ".html" + (bm.part ? "#part-" + bm.part : "");
+    btn.href = "chapter" + bm.chapter + (bm.part ? "#part-" + bm.part : "");
     card.classList.add("show");
   }
 })();

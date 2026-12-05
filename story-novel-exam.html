@@ -319,8 +319,8 @@
 <header>
 
   <nav class="certificate-nav" aria-label="Certificate navigation">
-    <a href="certificate.html" title="Certificate">🏅 Certificate</a>
-    <a href="certificate-history.html" title="Certificate History">📜 History</a>
+    <a href="certificate" title="Certificate">🏅 Certificate</a>
+    <a href="certificate-history" title="Certificate History">📜 History</a>
   </nav>
   <div class="wrap">
     <div class="badge">📚 MY SKILL : LITERATURE</div>
@@ -387,7 +387,7 @@
       </div>
 
       <button class="primary-btn" id="episodeContinueBtn" onclick="continueAfterEpisode()">Continue</button>
-<button class="primary-btn" onclick="window.location.href='story-novel-exam.html'">
+<button class="primary-btn" onclick="window.location.href='story-novel-exam'">
   Start Exam
 </button>
     </div>
@@ -12227,7 +12227,7 @@ function renderBookGrid(){
       '<div class="book-tag">' + book.type + '</div>' +
       '<h3>' + book.name + '</h3>' +
       '<div class="book-status ' + statusClass + '">' + statusText + '</div>' +
-      '<a href="certificate.html" class="book-certificate-link" title="View Certificate">🏆</a>';
+      '<a href="certificate" class="book-certificate-link" title="View Certificate">🏆</a>';
 
     if (ready){
       card.onclick = function(){
@@ -12700,7 +12700,7 @@ async function generateStoryCertificate(){
     params: Object.fromEntries(params.entries())
   });
 
-  window.location.href = 'certificate.html?' + params.toString();
+  window.location.href = 'certificate?' + params.toString();
 }
 async function goToCertificate(){
   const name = document.getElementById('studentNameInput').value.trim();
@@ -12783,7 +12783,7 @@ async function goToCertificate(){
     params: Object.fromEntries(params.entries())
   });
 
-  window.location.href = 'certificate.html?' + params.toString();
+  window.location.href = 'certificate?' + params.toString();
 }
 // Initial Load
 renderBookGrid();

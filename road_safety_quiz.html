@@ -1481,7 +1481,7 @@ function showResult() {
     + '<div class="result-msg">' + msg + '</div>'
     + form
     + '<button class="restart-btn" style="margin-top:12px" onclick="startQuiz()">' + tx("restart") + '</button>'
-    + '<a class="cert-back" href="miscellaneous_exam.html">' + ct.back + '</a>'
+    + '<a class="cert-back" href="miscellaneous_exam">' + ct.back + '</a>'
     + '</div>';
 }
 
@@ -1551,7 +1551,7 @@ async function goToCertificate() {
     });
   } catch(e){ console.error('Google Sheet error:', e); }
 
-  window.location.href = 'certificate.html?' + new URLSearchParams(certParams).toString();
+  window.location.href = 'certificate?' + new URLSearchParams(certParams).toString();
 }
 
 
