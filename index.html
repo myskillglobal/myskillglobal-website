@@ -1185,12 +1185,31 @@ a.gi:focus-visible{outline:3px solid var(--plum);outline-offset:4px}
   ]
 }
 </script>
+<style id="pwa-install-css">
+.pwa-install-btn[hidden],.pwa-only[hidden]{display:none !important}
+.pwa-install-btn{font-family:'Mukta',sans-serif;font-weight:800;font-size:.78rem;cursor:pointer;white-space:nowrap;
+  background:var(--ink);color:#fff;border:2px solid var(--marigold);border-radius:999px;padding:5px 14px;
+  box-shadow:2px 2px 0 rgba(34,51,59,.25);transition:background .2s,color .2s,transform .15s}
+.pwa-install-btn:hover{background:var(--coral);border-color:var(--coral);transform:translateY(-1px)}
+.pwa-install-btn:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+.mm-drawer button.mm-install{display:flex;align-items:center;gap:10px;width:calc(100% - 28px);margin:6px 14px 14px;padding:12px 14px;
+  font-size:.95rem;border-radius:12px;background:var(--marigold);color:var(--ink);border-color:var(--marigold-light);text-align:left}
+.install-tip{max-width:640px;margin:0 auto 24px;padding:16px 18px;border:1px solid rgba(255,209,102,.35);border-radius:14px;
+  background:rgba(255,255,255,.06);text-align:left;font-size:.82rem;color:rgba(255,251,242,.85);line-height:1.6}
+.install-tip-title{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:1rem;color:var(--marigold-light);margin-bottom:4px}
+.install-tip p{margin:0 0 10px}
+.install-tip .pwa-install-btn{margin:0 0 12px;padding:9px 20px;font-size:.88rem;background:var(--marigold);color:var(--ink);border-color:var(--marigold-light)}
+.install-tip .pwa-install-btn:hover{background:var(--coral);color:#fff}
+.install-tip ul{margin:0;padding-left:18px}
+.install-tip li{margin:3px 0}
+</style>
 </head>
 <body>
 <!-- ── NAV ── -->
 <nav class="nav" id="top">
 <div class="nav-logo">MySkillGlobal</div>
 <div class="nav-links">
+<a href="#top">🏠 Home</a>
 <a class="nav-apps" href="apps">🎮 Apps &amp; Games</a>
 <a href="#community">🤝 Our Community</a>
 <a href="exam-index">All Exam</a>
@@ -1206,6 +1225,7 @@ a.gi:focus-visible{outline:3px solid var(--plum);outline-offset:4px}
 <a href="stories-novels-index">Stories Novels</a>
 <a href="#faq">FAQ</a>
 <a href="#developer">Developer</a>
+<button type="button" class="pwa-install-btn nav-install" hidden>📲 Install App</button>
 </div>
 <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmDrawer"><span></span><span></span><span></span></button>
 </nav>
@@ -1236,6 +1256,8 @@ a.gi:focus-visible{outline:3px solid var(--plum);outline-offset:4px}
     <a href="advertise-en"><span class="mm-ico">📢</span>Advertise</a>
     <a href="#faq"><span class="mm-ico">❓</span>FAQ</a>
     <a href="#developer"><span class="mm-ico">👨‍💻</span>Developer</a>
+    <div class="mm-group pwa-only" hidden>Install</div>
+    <button type="button" class="pwa-install-btn mm-install" hidden><span class="mm-ico">📲</span>Install App</button>
   </div>
 </aside>
 
@@ -2411,6 +2433,17 @@ Learn • Participate • Achieve • Inspire!
 <a href="apps">Apps</a><a href="typing-tutor-fixed">Typing</a><a href="language-index">Languages</a>
 <a href="apps">Games</a><a href="index-car">Drive &amp; Expense</a> 
 </div>
+<div class="install-tip" id="installTip">
+<div class="install-tip-title">📲 Install MySkillGlobal on your computer or phone</div>
+<p>Open our tools in their own window, straight from your desktop, taskbar or home screen, without searching in the browser every time.</p>
+<button type="button" class="pwa-install-btn" hidden>📲 Install App</button>
+<ul>
+<li><strong>Windows / Mac / Linux (Chrome or Edge):</strong> click the <strong>Install (⊕)</strong> icon at the right end of the address bar, or open the browser menu and choose <strong>Install app</strong>.</li>
+<li><strong>Safari on Mac:</strong> File → <strong>Add to Dock</strong>.</li>
+<li><strong>Android:</strong> browser menu (⋮) → <strong>Add to Home screen</strong> / <strong>Install app</strong>.</li>
+<li><strong>iPhone / iPad (Safari):</strong> Share → <strong>Add to Home Screen</strong>.</li>
+</ul>
+</div>
 <div class="footer-links">
 <a href="#developer">Developer Information</a> |
 <a href="privacy-policy">Privacy Policy</a> |
@@ -2947,6 +2980,39 @@ const COUNTRY_ISO = {
     });
   }, { threshold: 0.1 });
   els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+
+<script>
+/* PWA install button: shown only when the browser says the site can be installed */
+(function(){
+  var deferred=null;
+  var btns=function(){return document.querySelectorAll('.pwa-install-btn,.pwa-only');};
+  var setShown=function(on){
+    Array.prototype.forEach.call(btns(),function(b){ if(on){b.removeAttribute('hidden');}else{b.setAttribute('hidden','');} });
+  };
+  var installed=function(){
+    return (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
+  };
+  if(installed()){
+    var tip=document.getElementById('installTip'); if(tip){tip.style.display='none';}
+    return;
+  }
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault(); deferred=e; setShown(true);
+  });
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.pwa-install-btn');
+    if(!b||!deferred) return;
+    var p=deferred; deferred=null;
+    p.prompt();
+    setShown(false); /* the saved prompt can be used only once; the browser fires a new event when it can be offered again */
+    p.userChoice.catch(function(){});
+  });
+  window.addEventListener('appinstalled',function(){
+    deferred=null; setShown(false);
+    var tip=document.getElementById('installTip'); if(tip){tip.style.display='none';}
+  });
 })();
 </script>
 

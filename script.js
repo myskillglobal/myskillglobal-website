@@ -93,4 +93,11 @@ function renderLeaderboard(data) {
   });
 }
 
-
+/* =========================================================
+   5. SERVICE WORKER (needed for the "Install App" button)
+   ========================================================= */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js').catch(function () {});
+  });
+}
