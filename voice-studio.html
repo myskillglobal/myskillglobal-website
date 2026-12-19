@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Voice Studio: Free Voice Recorder, Text to Speech &amp; Speech to Text | MySkillGlobal</title>
+<meta name="description" content="Free online Voice Studio: record your voice and get a transcript, turn text into speech in Bengali, Hindi and English, or convert audio and video files into text. Works in your browser.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://myskillglobal.com/voice-studio">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MySkillGlobal">
+<meta property="og:title" content="Voice Studio: Free Voice Recorder, Text to Speech &amp; Speech to Text">
+<meta property="og:description" content="Record your voice, turn text into speech, or convert audio and video into text. Free, in your browser.">
+<meta property="og:url" content="https://myskillglobal.com/voice-studio">
+<meta property="og:image" content="https://myskillglobal.com/images/favicon.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Voice Studio","url":"https://myskillglobal.com/voice-studio","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser)","inLanguage":"en","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"MySkillGlobal","url":"https://myskillglobal.com/"},"description":"Free online Voice Studio: record your voice and get a transcript, turn text into speech in Bengali, Hindi and English, or convert audio and video files into text. Works in your browser."}
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1034022057999423" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;700&family=Hind:wght@400;500;700&display=swap" rel="stylesheet">
+
+<!-- Google Analytics (existing tag) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EC8BPWZDWC"></script>
+<script>
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js',new Date()); gtag('config','G-EC8BPWZDWC');
+  // one tracking helper for the whole page (Google Analytics + optional Firebase)
+  window.msgTrack=function(n,p){
+    try{ gtag('event',n,p||{}); }catch(e){}
+    try{ if(window.__fbLog){ window.__fbLog(n,p||{}); } else { (window.__fbq=window.__fbq||[]).push([n,p||{}]); } }catch(e){}
+  };
+</script>
+
+<style>
+:root{
+  --msg-navy:#0f1b4d; --msg-blue:#2563eb; --msg-teal:#06b6d4; --msg-green:#10b981;
+  --msg-orange:#f97316; --msg-pink:#ec4899; --msg-purple:#7c3aed; --msg-gold:#fbbf24;
+  --msg-muted:#5a6a85; --msg-line:#cfd9ee; --msg-danger:#b3261e; --msg-card:rgba(255,255,255,.95);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;color:var(--msg-navy);
+  font:17px/1.6 'Hind Siliguri','Hind','Segoe UI',system-ui,sans-serif;
+  background:linear-gradient(135deg,#0f1b4d,#2563eb,#06b6d4,#10b981);
+  background-size:400% 400%;animation:msgbg 20s ease infinite;
+  padding:18px 14px 40px;
+}
+@keyframes msgbg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.wrap{max-width:900px;margin:0 auto}
+
+/* header */
+header{text-align:center;color:#fff;margin-bottom:16px;text-shadow:0 2px 10px rgba(0,0,0,.3)}
+.logo{width:78px;height:78px;object-fit:contain;border-radius:20px;background:#fff;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.3);margin-bottom:8px}
+.brand{font-weight:800;letter-spacing:.5px;color:var(--msg-gold);font-size:.95rem;text-transform:uppercase}
+header h1{font-size:clamp(1.6rem,5vw,2.4rem);font-weight:800;line-height:1.2;margin:2px 0 6px}
+header .sub{margin:0;opacity:.95}
+.eq{display:flex;gap:5px;justify-content:center;align-items:flex-end;height:30px;margin:10px 0 0}
+.eq i{display:block;width:6px;border-radius:3px;height:100%;transform-origin:bottom;animation:msgeq 1.1s ease-in-out infinite}
+.eq i:nth-child(1){background:var(--msg-gold);animation-delay:-.9s}
+.eq i:nth-child(2){background:var(--msg-orange);animation-delay:-.7s}
+.eq i:nth-child(3){background:var(--msg-pink);animation-delay:-.5s}
+.eq i:nth-child(4){background:#fff;animation-delay:-.3s}
+.eq i:nth-child(5){background:var(--msg-pink);animation-delay:-.6s}
+.eq i:nth-child(6){background:var(--msg-orange);animation-delay:-.8s}
+.eq i:nth-child(7){background:var(--msg-gold);animation-delay:-.4s}
+@keyframes msgeq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+
+/* main tabs */
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.tabs button{font:inherit;font-weight:700;padding:12px 8px;border-radius:14px;border:2px solid rgba(255,255,255,.55);
+  background:rgba(15,27,77,.4);color:#fff;cursor:pointer;line-height:1.25;transition:transform .15s}
+.tabs button:hover{transform:translateY(-2px)}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--msg-navy);border-color:#fff;box-shadow:0 8px 20px rgba(15,27,77,.35)}
+.tabs button[data-tab=rec][aria-pressed=true]{box-shadow:0 8px 20px rgba(249,115,22,.55)}
+.tabs button[data-tab=tts][aria-pressed=true]{box-shadow:0 8px 20px rgba(37,99,235,.55)}
+.tabs button[data-tab=stt][aria-pressed=true]{box-shadow:0 8px 20px rgba(16,185,129,.55)}
+@media (max-width:480px){.tabs button{font-size:.88rem;padding:10px 4px}}
+
+/* cards */
+.card{position:relative;overflow:hidden;background:var(--msg-card);border-radius:22px;padding:26px 20px 20px;margin-bottom:18px;
+  box-shadow:0 12px 35px rgba(15,27,77,.3);--msg-bar:linear-gradient(90deg,#f97316,#ec4899)}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--msg-bar)}
+.card.rec{--msg-bar:linear-gradient(90deg,#f97316,#fbbf24,#ec4899)}
+.card.studio{--msg-bar:linear-gradient(90deg,#ec4899,#a855f7,#7c3aed)}
+.card.list{--msg-bar:linear-gradient(90deg,#06b6d4,#2563eb)}
+.card.tts{--msg-bar:linear-gradient(90deg,#2563eb,#06b6d4,#10b981)}
+.card.stt{--msg-bar:linear-gradient(90deg,#10b981,#06b6d4,#fbbf24)}
+h2{font-size:1.2rem;margin:0 0 6px;font-weight:700}
+.hint{font-size:.9rem;color:var(--msg-muted);margin:0 0 12px}
+
+/* form bits */
+label{display:block;font-weight:500;font-size:.95rem;margin-bottom:4px}
+input[type=text],input[type=password],input[type=file],select{width:100%;font:inherit;padding:10px;border-radius:12px;
+  border:2px solid var(--msg-line);background:#fff;color:var(--msg-navy)}
+select{font-weight:500}
+textarea{width:100%;min-height:190px;resize:vertical;font:inherit;line-height:1.7;color:var(--msg-navy);background:#fff;
+  border:2px solid var(--msg-teal);border-radius:14px;padding:12px}
+.card.tts textarea{border-color:var(--msg-blue)}
+.card.stt textarea{border-color:var(--msg-green)}
+.transcript{min-height:200px;font-size:1.1rem;line-height:1.8}
+:focus-visible{outline:3px solid var(--msg-orange);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--msg-pink)}
+.card.tts input[type=range]{accent-color:var(--msg-blue)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.row3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:560px){.row,.row3{grid-template-columns:1fr}}
+.rrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center}
+.rrow select{width:auto}
+.rrow label{margin:0;font-weight:700}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--msg-muted);font-size:.9rem;margin:6px 2px 12px}
+.over{color:var(--msg-danger);font-weight:700}
+.val{float:right;color:var(--msg-blue);font-weight:700}
+.samples{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.langs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.langs button{flex:1 1 110px;font:inherit;font-weight:700;padding:10px 12px;border-radius:12px;border:2px solid var(--msg-line);
+  background:#fff;color:var(--msg-navy);cursor:pointer}
+.langs button[aria-pressed=true]{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--msg-blue),var(--msg-teal))}
+.langs button[aria-pressed=true][data-lang=bn]{background:linear-gradient(135deg,var(--msg-orange),var(--msg-pink))}
+.langs button[aria-pressed=true][data-lang=hi]{background:linear-gradient(135deg,var(--msg-green),var(--msg-teal))}
+
+/* buttons */
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btn{display:inline-block;font:inherit;font-weight:700;padding:11px 18px;border-radius:12px;border:2px solid var(--msg-navy);
+  background:#fff;color:var(--msg-navy);cursor:pointer;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.b1,.btn.b2,.btn.b3,.btn.b4,.btn.primary{color:#fff;border-color:transparent}
+.btn.b1{background:linear-gradient(135deg,var(--msg-green),var(--msg-teal))}
+.btn.b2{background:linear-gradient(135deg,var(--msg-blue),var(--msg-purple))}
+.btn.b3{background:linear-gradient(135deg,var(--msg-orange),#ef4444)}
+.btn.b4{background:linear-gradient(135deg,var(--msg-pink),#a855f7)}
+.btn.primary{background:linear-gradient(135deg,var(--msg-green),var(--msg-teal),var(--msg-blue));flex:1 1 160px}
+.card.rec .btn.primary,.card.stt .btn.primary{background:linear-gradient(135deg,var(--msg-green),var(--msg-teal))}
+.btn.small{padding:7px 12px;font-weight:600;font-size:.9rem;border-color:var(--msg-blue);color:var(--msg-blue)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.busy{cursor:wait}
+
+/* notes, status, progress */
+.note{background:linear-gradient(135deg,#fff4d6,#ffe3f0);color:#6b3a00;border-radius:12px;padding:10px 12px;font-size:.92rem;margin:0 0 12px}
+.warn{background:#fef3c7;border:2px solid #f59e0b;color:#92400e;padding:10px 14px;border-radius:12px;display:none;margin-bottom:12px;font-weight:600}
+[hidden]{display:none!important}
+.status{min-height:1.5em;color:var(--msg-muted);font-size:.95rem;margin:6px 0 0;font-weight:500}
+.progress{height:8px;border-radius:4px;background:var(--msg-line);overflow:hidden;margin-top:12px}
+.progress b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--msg-orange),var(--msg-pink),var(--msg-purple));transition:width .2s}
+audio{width:100%;margin-top:12px}
+details{margin-top:12px;color:var(--msg-muted);font-size:.93rem}
+summary{cursor:pointer;font-weight:700;color:var(--msg-navy)}
+.foot-note{font-size:.85rem;color:var(--msg-muted);text-align:center;margin:10px 0 0}
+.empty{text-align:center;color:var(--msg-muted)}
+
+/* recorder */
+.recorder{text-align:center}
+.mic{width:120px;height:120px;border-radius:50%;border:none;cursor:pointer;color:#fff;font-size:3rem;margin:10px auto;display:block;
+  background:linear-gradient(135deg,var(--msg-orange),var(--msg-pink));box-shadow:0 10px 30px rgba(249,115,22,.5);transition:transform .2s}
+.mic:hover{transform:scale(1.07)}
+.mic.rec{background:linear-gradient(135deg,#ef4444,#f59e0b);animation:msgpulse 1.2s infinite}
+@keyframes msgpulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.7)}70%{box-shadow:0 0 0 28px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+.timer{font-size:2rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--msg-blue);margin:6px 0}
+.recorder .status{font-weight:600}
+canvas{width:100%;height:90px;border-radius:14px;background:linear-gradient(90deg,#0f1b4d,#1e3a8a);margin-top:12px}
+.interim{margin-top:8px;color:var(--msg-blue);font-style:italic;min-height:1.4em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{padding:9px 14px;border-radius:999px;border:2px solid var(--msg-pink);background:#fff;color:var(--msg-navy);font:inherit;font-weight:700;cursor:pointer;font-size:.9rem}
+.chip.on{background:linear-gradient(135deg,var(--msg-pink),#a855f7);color:#fff;border-color:transparent}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 20px}
+.sl label{display:flex;justify-content:space-between;margin-bottom:4px;font-weight:700}
+.sl output{color:var(--msg-blue)}
+.chk{display:flex;gap:8px;align-items:center;margin-top:12px;font-weight:700}
+.rec-item{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px;border-radius:14px;margin-bottom:10px;background:linear-gradient(90deg,#dbeafe,#ccfbf1)}
+.rec-item.enh{background:linear-gradient(90deg,#fce7f3,#ede9fe)}
+.rec-item span{font-weight:700}
+.rec-item audio{flex:1;min-width:200px;margin:0}
+
+footer{text-align:center;color:#fff;font-size:.9rem;opacity:.95;margin-top:10px;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+
+@media (prefers-reduced-motion:reduce){
+  body,.eq i,.mic.rec{animation:none}
+  .progress b{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <a href="/" aria-label="MySkillGlobal home" style="display:inline-block"><img class="logo" src="/images/logo.png" alt="MySkillGlobal logo" width="78" height="78" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='/images/favicon.png'}else{this.style.display='none'}"></a>
+  <div class="brand"><a href="/" style="color:inherit;text-decoration:none">MySkillGlobal</a></div>
+  <h1>Voice Studio</h1>
+  <p class="sub">Record your voice, turn text into speech, or turn audio and video into text.</p>
+  <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</header>
+
+<div class="tabs" role="group" aria-label="Mode">
+  <button type="button" data-tab="rec" aria-pressed="true">🎙️ Record and<br>speech to text</button>
+  <button type="button" data-tab="tts" aria-pressed="false">🔊 Text to<br>speech</button>
+  <button type="button" data-tab="stt" aria-pressed="false">📄 Audio or video<br>file to text</button>
+</div>
+
+<!-- ======================= TAB 1: RECORDER ======================= -->
+<div id="pRec">
+  <div class="card rec recorder">
+    <div class="warn" id="warn"></div>
+    <div class="rrow">
+      <label for="lang">Speech language:</label>
+      <select id="lang">
+        <option value="bn-IN" selected>Bengali (India)</option>
+        <option value="bn-BD">Bengali (Bangladesh)</option>
+        <option value="en-IN">English (India)</option>
+        <option value="en-US">English (US)</option>
+        <option value="hi-IN">Hindi</option>
+        <option value="as-IN">Assamese</option>
+        <option value="gu-IN">Gujarati</option>
+      </select>
+    </div>
+    <button type="button" class="mic" id="micBtn" aria-label="Start or stop recording">🎤</button>
+    <div class="timer" id="timer">00:00</div>
+    <div class="status" id="recStatus" role="status" aria-live="polite">Click the mic button to start recording</div>
+    <canvas id="viz" width="800" height="90" aria-hidden="true"></canvas>
+  </div>
+
+  <div class="card rec">
+    <h2>📝 Transcript</h2>
+    <textarea class="transcript" id="transcript" placeholder="Your speech will appear here as text. You can also edit it." aria-label="Transcript"></textarea>
+    <div class="interim" id="interim"></div>
+    <div class="rrow" style="margin-top:14px">
+      <button type="button" class="btn b1" id="copyBtn">📋 Copy</button>
+      <button type="button" class="btn b2" id="txtBtn">⬇️ Download .txt</button>
+      <button type="button" class="btn b3" id="clearBtn">🗑️ Clear</button>
+    </div>
+  </div>
+
+  <div class="card studio">
+    <h2>✨ Magic Voice Studio</h2>
+    <p class="hint">Choose a preset or fine-tune the sliders, then press “Enhance” on any recording below. Your original recording is always kept.</p>
+    <div class="chips" id="chips"></div>
+    <div class="sliders" id="sliders"></div>
+    <label class="chk"><input type="checkbox" id="compOn" checked> Smooth & level the volume (compressor)</label>
+  </div>
+
+  <div class="card list">
+    <h2>🎧 Recordings</h2>
+    <div id="list"><p class="empty">No recordings yet</p></div>
+    <p class="foot-note">Recordings are saved as MP3 files. Live speech to text works in Chrome or Edge with an internet connection. If no live text appears (common on some phones), press “Transcribe” on a recording: it runs inside your browser and also works offline after the first model download.</p>
+  </div>
+</div>
+
+<!-- ======================= TAB 2: TEXT TO SPEECH ======================= -->
+<section class="card tts" id="tts" hidden>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">English</button>
+    <button type="button" data-lang="bn" aria-pressed="false">Bengali</button>
+    <button type="button" data-lang="hi" aria-pressed="false">Hindi</button>
+  </div>
+  <div class="samples"><button type="button" class="btn small" id="sample">Insert sample text</button><button type="button" class="btn small" id="clear">Clear</button></div>
+  <textarea id="text" maxlength="20000" placeholder="Type or paste your text here…" aria-label="Text to read aloud"></textarea>
+  <div class="meta"><span id="count">0 / 20,000 characters</span><span id="est"></span></div>
+
+  <div class="row">
+    <div><label for="source">Voice source</label>
+      <select id="source">
+        <option value="device" selected>This device (free, listen only)</option>
+        <option value="capture">This device + save as MP3 (free, no card, desktop Chrome/Edge)</option>
+        <option value="azure">Azure neural voices (needs a card to sign up)</option>
+      </select></div>
+    <div><label for="voice">Voice</label><select id="voice"></select></div>
+  </div>
+  <p class="note" id="novoice" hidden></p>
+  <p class="note" id="capnote" hidden>Free MP3 without any key or card: when you press the button, the browser asks to share this tab. Choose <b>This tab</b> and tick <b>Share tab audio</b>. The page then reads your text aloud and records it into an MP3. Use Chrome or Edge on a computer, keep the tab open and your volume on until it finishes.</p>
+
+  <div id="azbox" hidden>
+    <p class="note">Downloads use Microsoft Azure Speech (free tier: about 500,000 characters a month). Paste your own key and region. They are kept only in this browser and sent only to Azure.</p>
+    <div class="row">
+      <div><label for="key">Azure Speech key</label><input type="password" id="key" autocomplete="off"></div>
+      <div><label for="region">Region (for example centralindia)</label><input type="text" id="region" value="centralindia" autocomplete="off"></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div><label for="style">Voice style</label>
+      <select id="style">
+        <option value="1,1">Normal</option><option value="0.55,0.92">Deep</option><option value="0.8,0.95">Soft and calm</option>
+        <option value="1.45,1.05">Light and high</option><option value="1.8,1.1">Child-like</option><option value="1,0.7">Very slow (for learners)</option>
+      </select></div>
+    <div></div>
+  </div>
+  <div class="row row3">
+    <div><label for="rate">Speed <span class="val" id="rateV"></span></label><input type="range" id="rate" min="0.5" max="2" step="0.05" value="1"></div>
+    <div><label for="pitch">Pitch <span class="val" id="pitchV"></span></label><input type="range" id="pitch" min="0.3" max="2" step="0.05" value="1"></div>
+    <div><label for="vol">Volume <span class="val" id="volV"></span></label><input type="range" id="vol" min="0" max="1" step="0.05" value="1"></div>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn primary" id="play">▶ Listen</button>
+    <button type="button" class="btn b3" id="pause" disabled>Pause</button>
+    <button type="button" class="btn b4" id="stop" disabled>Stop</button>
+    <button type="button" class="btn b2" id="dl" disabled>Download MP3</button>
+  </div>
+  <audio id="player" controls hidden></audio>
+  <div class="progress" aria-hidden="true"><b id="bar"></b></div>
+  <p class="status" id="ttsStatus" role="status" aria-live="polite"></p>
+  <details><summary>Limits and tips</summary>
+    <ul>
+      <li>Up to 20,000 characters at a time (about 3,000 words). Long text is split into sentences and read or generated in parts.</li>
+      <li>Voices on your device depend on the browser. Android Chrome and Microsoft Edge usually include Bengali and Hindi voices.</li>
+      <li>Plain “This device” voices can only be listened to. To save an MP3 without a card, choose “This device + save as MP3”, or use Azure if you have a key.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- ======================= TAB 3: FILE TO TEXT ======================= -->
+<section class="card stt" id="stt" hidden>
+  <p class="note">The speech model runs inside your browser, so your file is not uploaded anywhere. The first run downloads the model once (40–250 MB depending on the size you pick). Works best with files under about 30 minutes.</p>
+  <div class="row">
+    <div><label for="file">Audio or video file</label><input type="file" id="file" accept="audio/*,video/*"></div>
+    <div><label for="slang">Language spoken in the file</label>
+      <select id="slang"><option value="english">English</option><option value="bengali">Bengali</option><option value="hindi">Hindi</option></select></div>
+  </div>
+  <div class="row">
+    <div><label for="model">Model size</label>
+      <select id="model">
+        <option value="Xenova/whisper-tiny">Tiny (about 40 MB, fastest, rough)</option>
+        <option value="Xenova/whisper-base" selected>Base (about 75 MB, good for English)</option>
+        <option value="Xenova/whisper-small">Small (about 250 MB, best for Bengali and Hindi)</option>
+      </select></div>
+    <div></div>
+  </div>
+  <div class="actions"><button type="button" class="btn primary" id="go">Convert to text</button></div>
+  <p class="status" id="sst" role="status" aria-live="polite"></p>
+  <label for="out" style="margin-top:12px">Transcript</label>
+  <textarea id="out" placeholder="Your transcript will appear here."></textarea>
+  <div class="actions"><button type="button" class="btn b1" id="copy" disabled>Copy text</button><button type="button" class="btn b2" id="dtxt" disabled>Download .txt</button></div>
+</section>
+
+<section class="card" id="about" aria-label="About Voice Studio">
+  <h2>About Voice Studio</h2>
+  <p>Voice Studio is a free set of three voice tools that run in your browser: a recorder with live speech-to-text, a text-to-speech reader, and a converter that turns audio or video files into text. It supports Bengali, Hindi, English and several other Indian languages, and is handy for students, teachers, note-taking and content creators.</p>
+  <h3>How your data is handled</h3>
+  <ul>
+    <li><b>Recordings</b> are made and saved as MP3 files on your device. They are not uploaded to MySkillGlobal.</li>
+    <li><b>Live speech to text</b> uses your browser&rsquo;s own speech service, so Chrome or Edge may send the audio to their provider to get the text.</li>
+    <li><b>Transcribe a recording or file</b> runs inside your browser using a speech model that is downloaded once (it then also works offline).</li>
+    <li><b>Text to speech</b> with &ldquo;This device&rdquo; stays on your device. If you choose a cloud voice, your text is sent to Microsoft Azure Speech with your own key, which is kept only in your browser.</li>
+  </ul>
+  <p>See our <a href="/privacy-policy">Privacy Policy</a> for more.</p>
+  <h3>Frequently asked questions</h3>
+  <details><summary>Is Voice Studio free?</summary><p>Yes, all three tools are free to use. Cloud voices need your own Azure key, but the device voices are free.</p></details>
+  <details><summary>Why does no live text appear on my phone?</summary><p>Live speech to text is not supported in every mobile browser. Record first, then press &ldquo;Transcribe&rdquo; on the recording.</p></details>
+  <details><summary>Which browser works best?</summary><p>Chrome or Edge on a computer or Android phone gives the best results.</p></details>
+</section>
+<style>#about h3{margin:16px 0 4px;font-size:1.05rem}#about ul{padding-left:20px}#about p,#about li{line-height:1.7}#about details{margin:6px 0}#about summary{cursor:pointer;font-weight:600}footer a{color:inherit;margin:0 4px}</style>
+
+<footer>© <a href="/">MySkillGlobal</a> — free learning for everyone<br><a href="/privacy-policy">Privacy Policy</a> | <a href="/terms">Terms of Use</a> | <a href="/contact">Contact</a> | <a href="/disclaimer">Disclaimer</a></footer>
+</div>
+
+<!-- MP3 encoder -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js"></script>
+
+<!-- Firebase Analytics (site-wide MySkillGlobal project) -->
+<script type="module">
+  const firebaseConfig = {
+    apiKey: "AIzaSyDfxtOP-YCrCXtQxZrrFNC1uXucvbW0K78",
+    authDomain: "my-skill-global.firebaseapp.com",
+    projectId: "my-skill-global",
+    storageBucket: "my-skill-global.firebasestorage.app",
+    messagingSenderId: "978471914749",
+    appId: "1:978471914749:web:595750b5d90738933f4294",
+    measurementId: "G-8D9BPY8HJ0"
+  };
+  if (firebaseConfig.apiKey) {
+    try {
+      const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+      const { getAnalytics, logEvent } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js");
+      const analytics = getAnalytics(initializeApp(firebaseConfig));
+      window.__fbLog = (n, p) => logEvent(analytics, n, p);
+      (window.__fbq || []).forEach(function(e){ try{ window.__fbLog(e[0], e[1]); }catch(x){} }); window.__fbq = [];
+    } catch (e) { console.warn("Firebase not loaded", e); }
+  }
+</script>
+
+<!-- Main tabs -->
+<script>
+(function(){
+  var panels={rec:document.getElementById('pRec'),tts:document.getElementById('tts'),stt:document.getElementById('stt')};
+  var btns=document.querySelectorAll('.tabs button');
+  function show(t){
+    Object.keys(panels).forEach(function(k){panels[k].hidden=(k!==t)});
+    btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.tab===t)});
+    document.dispatchEvent(new CustomEvent('ss-tab',{detail:t}));
+    window.msgTrack('tab_opened',{tab:t});
+  }
+  btns.forEach(function(b){b.onclick=function(){show(b.dataset.tab)}});
+  window.msgTrack('voice_studio_opened');
+})();
+</script>
+
+<!-- Tab 1: recorder + speech to text + Magic Voice Studio -->
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const micBtn=$('micBtn'), timerEl=$('timer'), statusEl=$('recStatus'), tr=$('transcript'),
+        interimEl=$('interim'), listEl=$('list'), langEl=$('lang'), warnEl=$('warn'), canvas=$('viz');
+  const ctx=canvas.getContext('2d');
+  const track=(n,p)=>window.msgTrack(n,p);
+
+  let recording=false, mediaRecorder=null, chunks=[], stream=null, audioCtx=null, analyser=null,
+      raf=null, tInt=null, startTime=0, recognition=null, count=0, lastDuration='00:00';
+
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){
+    warnEl.style.display='block';
+    warnEl.textContent='Live speech to text is not supported in this browser. Recording will still work; use Chrome or Edge for live transcription, or use the "Audio or video file to text" tab.';
+  }
+
+  if(location.protocol==='file:' || !window.isSecureContext){
+    warnEl.style.display='block';
+    warnEl.textContent='Open this page from an https:// address (or http://localhost). Microphone and live speech to text do not work reliably when the file is opened directly from your device.';
+  }
+  let wantRecognition=false, restartTimer=null, starting=false;
+  const SR_ERR={
+    'not-allowed':'Microphone or speech permission is blocked. Allow the microphone for this site in the browser address bar, then try again.',
+    'service-not-allowed':'The browser blocked its speech service. Use Chrome or Edge, and make sure you are on https://.',
+    'audio-capture':'Live speech to text could not use the microphone (it may be busy). Your recording still works: press “Transcribe” on it afterwards.',
+    'network':'Live speech to text needs an internet connection (Brave and some privacy settings block it). Press “Transcribe” on the recording instead.',
+    'language-not-supported':'This browser does not support live speech to text for the selected language. Choose another language or use “Transcribe” on the recording.'
+  };
+  const SR_FATAL=Object.keys(SR_ERR);
+  const fmt = s => String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+
+  /* ---------- Visualizer ---------- */
+  function draw(){
+    raf=requestAnimationFrame(draw);
+    const data=new Uint8Array(analyser.frequencyBinCount);
+    analyser.getByteFrequencyData(data);
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    const bars=64, w=canvas.width/bars;
+    for(let i=0;i<bars;i++){
+      const v=data[Math.floor(i*data.length/bars/2)]/255;
+      const h=Math.max(4,v*canvas.height);
+      ctx.fillStyle='hsl('+((i*4+20)%360)+',95%,60%)';
+      ctx.fillRect(i*w+2,(canvas.height-h)/2,w-4,h);
+    }
+  }
+
+  /* ---------- Live speech to text ---------- */
+  function startRecognition(){
+    if(!SR) return;
+    wantRecognition=true;
+    recognition=new SR();
+    recognition.lang=langEl.value;
+    recognition.continuous=true;
+    recognition.interimResults=true;
+    recognition.maxAlternatives=1;
+    recognition.onresult=e=>{
+      let interim='';
+      for(let i=e.resultIndex;i<e.results.length;i++){
+        const t=e.results[i][0].transcript;
+        if(e.results[i].isFinal) tr.value=(tr.value.trim()+' '+t.trim()).trim()+' ';
+        else interim+=t;
+      }
+      interimEl.textContent=interim;
+      tr.scrollTop=tr.scrollHeight;
+    };
+    recognition.onerror=e=>{
+      if(e.error==='no-speech'||e.error==='aborted') return;
+      if(SR_FATAL.includes(e.error)) wantRecognition=false;
+      warnEl.style.display='block';
+      warnEl.textContent=SR_ERR[e.error]||('Speech-to-text error: '+e.error);
+    };
+    const me=recognition;
+    recognition.onend=()=>{
+      if(!recording||!wantRecognition||me!==recognition) return;
+      clearTimeout(restartTimer);
+      restartTimer=setTimeout(()=>{ if(recording&&wantRecognition){ try{me.start()}catch(_){} } },250);
+    };
+    try{recognition.start()}catch(_){}
+  }
+
+  /* ---------- Recording ---------- */
+  async function start(){
+    if(starting) return;
+    if(!navigator.mediaDevices||!window.MediaRecorder){
+      warnEl.style.display='block';
+      warnEl.textContent='Recording is not supported in this browser. Please use a recent Chrome, Edge, Firefox or Safari.';
+      return;
+    }
+    starting=true;
+    try{ stream=await navigator.mediaDevices.getUserMedia({audio:true}); }
+    catch(err){
+      warnEl.style.display='block';
+      warnEl.textContent=(err.name==='NotAllowedError'?'Microphone permission was denied. Allow it in the browser address bar and try again.':'Microphone error: '+err.name+' - '+err.message);
+      starting=false;
+      return;
+    }
+    starting=false;
+    warnEl.style.display=SR?'none':'block';
+    chunks=[];
+    mediaRecorder=new MediaRecorder(stream);
+    mediaRecorder.ondataavailable=e=>{ if(e.data.size) chunks.push(e.data) };
+    mediaRecorder.onstop=saveRecording;
+    mediaRecorder.start();
+
+    audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    const src=audioCtx.createMediaStreamSource(stream);
+    analyser=audioCtx.createAnalyser(); analyser.fftSize=256;
+    src.connect(analyser); draw();
+
+    recording=true;
+    micBtn.classList.add('rec'); micBtn.textContent='⏹️';
+    statusEl.textContent='🔴 Recording... speak now';
+    startTime=Date.now();
+    tInt=setInterval(()=>{timerEl.textContent=fmt(Math.floor((Date.now()-startTime)/1000))},250);
+    startRecognition();
+    track('recording_started',{language:langEl.value});
+  }
+
+  function stop(){
+    recording=false; wantRecognition=false; clearTimeout(restartTimer);
+    lastDuration=timerEl.textContent;
+    if(recognition){ try{recognition.stop()}catch(_){} }
+    if(mediaRecorder && mediaRecorder.state!=='inactive') mediaRecorder.stop();
+    if(stream) stream.getTracks().forEach(t=>t.stop());
+    if(audioCtx) audioCtx.close();
+    cancelAnimationFrame(raf); clearInterval(tInt);
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    micBtn.classList.remove('rec'); micBtn.textContent='🎤';
+    statusEl.textContent='⏳ Converting to MP3...';
+    interimEl.textContent='';
+    track('recording_stopped',{duration:lastDuration,language:langEl.value});
+  }
+
+  /* ---------- Decode + MP3 encode ---------- */
+  async function decodeBlob(blob){
+    const buf=await blob.arrayBuffer();
+    const ac=new (window.AudioContext||window.webkitAudioContext)();
+    try{ return await ac.decodeAudioData(buf); } finally { ac.close(); }
+  }
+  function encodeMp3(audio){
+    const samples=audio.getChannelData(0);
+    const pcm=new Int16Array(samples.length);
+    for(let i=0;i<samples.length;i++){
+      const s=Math.max(-1,Math.min(1,samples[i]));
+      pcm[i]=s<0?s*0x8000:s*0x7FFF;
+    }
+    const enc=new lamejs.Mp3Encoder(1,audio.sampleRate,128);
+    const parts=[], size=1152;
+    for(let i=0;i<pcm.length;i+=size){
+      const out=enc.encodeBuffer(pcm.subarray(i,i+size));
+      if(out.length) parts.push(new Uint8Array(out));
+    }
+    const end=enc.flush(); if(end.length) parts.push(new Uint8Array(end));
+    return new Blob(parts,{type:'audio/mpeg'});
+  }
+
+  /* ---------- Recordings list ---------- */
+  function addItem(blob,ext,title,audioBuf,enhanced,note){
+    const url=URL.createObjectURL(blob);
+    if(count===0) listEl.innerHTML='';
+    count++;
+    const d=document.createElement('div'); d.className='rec-item'+(enhanced?' enh':'');
+    const sp=document.createElement('span'); sp.textContent='#'+count+' · '+title;
+    const au=document.createElement('audio'); au.controls=true; au.src=url;
+    const dl=document.createElement('a'); dl.className='btn b2'; dl.href=url; dl.download='recording-'+count+(enhanced?'-enhanced':'')+'.'+ext;
+    dl.textContent='⬇️ Download '+ext.toUpperCase()+(note||'');
+    dl.addEventListener('click',()=>track('audio_downloaded',{format:ext,enhanced:!!enhanced}));
+    d.append(sp,au,dl);
+    if(audioBuf){
+      const eb=document.createElement('button'); eb.type='button'; eb.className='btn b4'; eb.textContent='✨ Enhance';
+      eb.onclick=async()=>{
+        eb.disabled=true; eb.classList.add('busy'); eb.textContent='Enhancing...';
+        try{
+          const out=await enhance(audioBuf,getSettings());
+          addItem(encodeMp3(out),'mp3',currentPreset+' voice',out,true);
+          track('voice_enhanced',{preset:currentPreset});
+          statusEl.textContent='✨ Enhanced version added to the list';
+        }catch(err){
+          console.warn(err); statusEl.textContent='Sorry, enhancement failed in this browser.';
+        }
+        eb.disabled=false; eb.classList.remove('busy'); eb.textContent='✨ Enhance';
+      };
+      d.append(eb);
+      const tb=document.createElement('button'); tb.type='button'; tb.className='btn b1'; tb.textContent='📝 Transcribe';
+      tb.onclick=async()=>{
+        tb.disabled=true; tb.classList.add('busy');
+        try{
+          const txt=await window.msgTranscribe(audioBuf,langEl.value,m=>{statusEl.textContent=m;});
+          if(txt){ tr.value=(tr.value.trim()+' '+txt).trim()+' '; statusEl.textContent='✅ Transcript added to the text box'; track('recording_transcribed',{language:langEl.value}); }
+          else statusEl.textContent='No speech was found in this recording.';
+        }catch(err){
+          console.warn(err); statusEl.textContent='Could not transcribe: '+(err.message||err);
+        }
+        tb.disabled=false; tb.classList.remove('busy');
+      };
+      d.append(tb);
+    }
+    listEl.prepend(d);
+  }
+
+  async function saveRecording(){
+    const type=(mediaRecorder&&mediaRecorder.mimeType)||'audio/webm';
+    const raw=new Blob(chunks,{type});
+    let blob=raw, ext=type.includes('ogg')?'ogg':type.includes('mp4')?'m4a':'webm', note='', ab=null;
+    try{
+      ab=await decodeBlob(raw); blob=encodeMp3(ab); ext='mp3';
+    }catch(err){
+      console.warn('MP3 conversion failed, keeping original format',err);
+      note=' (original format)';
+    }
+    addItem(blob,ext,lastDuration,ab,false,note);
+    statusEl.textContent='✅ Recording saved as '+ext.toUpperCase();
+  }
+
+  /* ---------- Magic Voice Studio ---------- */
+  const controls=[
+    {id:'bass',   label:'Bass (warmth & depth)', min:-10,max:15,step:1,  unit:' dB'},
+    {id:'clarity',label:'Clarity (presence)',    min:-10,max:12,step:1,  unit:' dB'},
+    {id:'air',    label:'Brightness (air)',      min:-10,max:10,step:1,  unit:' dB'},
+    {id:'reverb', label:'Studio room (reverb)',  min:0,  max:40,step:1,  unit:' %'},
+    {id:'pitch',  label:'Pitch (also changes speed)',min:-6,max:6,step:0.5,unit:' st'}
+  ];
+  const presets={
+    'Natural':     {bass:0,clarity:0,air:0,reverb:0,pitch:0,comp:false},
+    'Professional':{bass:4,clarity:5,air:3,reverb:6,pitch:0,comp:true},
+    'Deep Radio':  {bass:10,clarity:4,air:1,reverb:10,pitch:-2,comp:true},
+    'Clear & Bright':{bass:-1,clarity:7,air:5,reverb:0,pitch:0,comp:true},
+    'Warm Studio': {bass:6,clarity:2,air:1,reverb:14,pitch:0,comp:true},
+    'Higher Voice':{bass:0,clarity:3,air:3,reverb:0,pitch:3,comp:true}
+  };
+  let currentPreset='Professional';
+  const sliderEls={}, outEls={};
+  const slWrap=$('sliders'), chipWrap=$('chips'), compEl=$('compOn');
+
+  controls.forEach(c=>{
+    const w=document.createElement('div'); w.className='sl';
+    const l=document.createElement('label'); l.htmlFor='sl-'+c.id;
+    const t=document.createElement('span'); t.textContent=c.label;
+    const o=document.createElement('output');
+    l.append(t,o);
+    const r=document.createElement('input'); r.type='range'; r.id='sl-'+c.id;
+    r.min=c.min; r.max=c.max; r.step=c.step;
+    r.oninput=()=>{ o.textContent=r.value+c.unit; markCustom(); };
+    w.append(l,r); slWrap.append(w);
+    sliderEls[c.id]=r; outEls[c.id]=o;
+  });
+  compEl.onchange=markCustom;
+
+  function markCustom(){
+    currentPreset='Custom';
+    chipWrap.querySelectorAll('.chip').forEach(b=>b.classList.remove('on'));
+  }
+  function applyPreset(name){
+    const p=presets[name]; currentPreset=name;
+    controls.forEach(c=>{ sliderEls[c.id].value=p[c.id]; outEls[c.id].textContent=p[c.id]+c.unit; });
+    compEl.checked=p.comp;
+    chipWrap.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.textContent===name));
+  }
+  Object.keys(presets).forEach(name=>{
+    const b=document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=name;
+    b.onclick=()=>{ applyPreset(name); track('voice_preset_selected',{preset:name}); };
+    chipWrap.append(b);
+  });
+  applyPreset('Professional');
+
+  function getSettings(){
+    const s={comp:compEl.checked};
+    controls.forEach(c=>s[c.id]=parseFloat(sliderEls[c.id].value));
+    return s;
+  }
+
+  function makeIR(ac,seconds,decay){
+    const len=Math.floor(ac.sampleRate*seconds);
+    const ir=ac.createBuffer(2,len,ac.sampleRate);
+    for(let ch=0;ch<2;ch++){
+      const d=ir.getChannelData(ch);
+      for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,decay);
+    }
+    return ir;
+  }
+
+  async function enhance(ab,s){
+    const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+    const rate=Math.pow(2,s.pitch/12);
+    const tail=s.reverb>0?1.5:0.1;
+    const len=Math.ceil((ab.duration/rate+tail)*ab.sampleRate);
+    const oc=new OAC(1,len,ab.sampleRate);
+
+    const src=oc.createBufferSource(); src.buffer=ab; src.playbackRate.value=rate;
+
+    const hp=oc.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=80;
+    const bass=oc.createBiquadFilter(); bass.type='lowshelf'; bass.frequency.value=150; bass.gain.value=s.bass;
+    const clar=oc.createBiquadFilter(); clar.type='peaking'; clar.frequency.value=3000; clar.Q.value=1; clar.gain.value=s.clarity;
+    const air=oc.createBiquadFilter(); air.type='highshelf'; air.frequency.value=8000; air.gain.value=s.air;
+
+    const master=oc.createGain(); master.gain.value=1;
+    src.connect(hp); hp.connect(bass); bass.connect(clar); clar.connect(air);
+
+    let last=air;
+    if(s.comp){
+      const comp=oc.createDynamicsCompressor();
+      comp.threshold.value=-26; comp.knee.value=20; comp.ratio.value=4;
+      comp.attack.value=0.005; comp.release.value=0.25;
+      air.connect(comp); last=comp;
+    }
+    last.connect(master);
+    if(s.reverb>0){
+      const conv=oc.createConvolver(); conv.buffer=makeIR(oc,1.5,3);
+      const wet=oc.createGain(); wet.gain.value=(s.reverb/100)*1.2;
+      last.connect(conv); conv.connect(wet); wet.connect(master);
+    }
+    master.connect(oc.destination);
+    src.start();
+    const out=await oc.startRendering();
+
+    const d=out.getChannelData(0); let peak=0;
+    for(let i=0;i<d.length;i++){ const a=Math.abs(d[i]); if(a>peak) peak=a; }
+    if(peak>0){ const g=Math.min(8,0.89/peak); for(let i=0;i<d.length;i++) d[i]*=g; }
+    return out;
+  }
+
+  /* ---------- Controls ---------- */
+  micBtn.onclick=()=> recording?stop():start();
+
+  $('copyBtn').onclick=async()=>{
+    try{await navigator.clipboard.writeText(tr.value)}catch(_){tr.select();document.execCommand('copy')}
+    statusEl.textContent='📋 Copied to clipboard';
+    track('transcript_copied');
+  };
+  $('txtBtn').onclick=()=>{
+    const b=new Blob([tr.value],{type:'text/plain;charset=utf-8'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='transcript.txt'; a.click();
+    track('transcript_downloaded');
+  };
+  $('clearBtn').onclick=()=>{ if(!tr.value||confirm('Clear all text?')){tr.value='';interimEl.textContent=''} };
+  langEl.onchange=()=>{
+    track('language_changed',{language:langEl.value});
+    if(recording && recognition){ recognition.onend=null; try{recognition.stop()}catch(_){} setTimeout(()=>{ if(recording) startRecognition(); },300); }
+  };
+})();
+</script>
+
+<!-- Tabs 2 and 3: text to speech and file to text -->
+<script>
+(function(){
+var MAX=20000, $=function(i){return document.getElementById(i)};
+var L={
+ en:{p:'en',tag:'en-US',name:'English',sample:'Good morning! This page reads your text aloud. Paste an article, a story or a lesson, choose a voice you like, and press Listen.'},
+ bn:{p:'bn',tag:'bn-IN',name:'Bengali',sample:'আমাদের দেশে বর্ষাকালে নদীর জল বেড়ে যায়। ভোরবেলা পাখির ডাকে ঘুম ভাঙে, আর চায়ের কাপে চুমুক দিতে দিতে দিন শুরু হয়।'},
+ hi:{p:'hi',tag:'hi-IN',name:'Hindi',sample:'नमस्ते! यह पेज आपकी लिखी बात को आवाज़ में पढ़कर सुनाता है। कोई भी कहानी या पाठ चिपकाइए, अपनी पसंद की आवाज़ चुनिए और सुनिए।'}
+};
+var AZ={
+ en:[['en-US-JennyNeural','Jenny (US, female)'],['en-US-GuyNeural','Guy (US, male)'],['en-GB-RyanNeural','Ryan (UK, male)'],['en-IN-NeerjaNeural','Neerja (India, female)'],['en-IN-PrabhatNeural','Prabhat (India, male)']],
+ bn:[['bn-IN-TanishaaNeural','Tanishaa (India, female)'],['bn-IN-BashkarNeural','Bashkar (India, male)'],['bn-BD-NabanitaNeural','Nabanita (Bangladesh, female)'],['bn-BD-PradeepNeural','Pradeep (Bangladesh, male)']],
+ hi:[['hi-IN-SwaraNeural','Swara (female)'],['hi-IN-MadhurNeural','Madhur (male)']]
+};
+var lang='en', voices=[], queue=[], idx=0, active=false, paused=false, busy=false, mp3Url=null;
+var synth=window.speechSynthesis;
+var text=$('text'),voiceSel=$('voice'),source=$('source'),rate=$('rate'),pitch=$('pitch'),vol=$('vol');
+var playB=$('play'),pauseB=$('pause'),stopB=$('stop'),dlB=$('dl'),player=$('player'),bar=$('bar'),st=$('ttsStatus');
+function track(n,p){window.msgTrack(n,p)}
+
+try{ $('key').value=localStorage.getItem('ss_key')||''; $('region').value=localStorage.getItem('ss_region')||'centralindia'; }catch(e){}
+
+/* stop reading aloud when the person leaves this tab */
+document.addEventListener('ss-tab',function(e){ if(e.detail!=='tts') stop(); });
+
+/* voices */
+function norm(l){return (l||'').toLowerCase().replace('_','-')}
+function fillVoices(){
+  voiceSel.innerHTML=''; var nv=$('novoice'); nv.hidden=true;
+  if(source.value==='azure'){
+    AZ[lang].forEach(function(v){var o=document.createElement('option');o.value=v[0];o.textContent=v[1];voiceSel.appendChild(o);});
+    return;
+  }
+  voices=synth?synth.getVoices():[];
+  var list=voices.filter(function(v){return norm(v.lang).indexOf(L[lang].p)===0});
+  list.forEach(function(v){var o=document.createElement('option');o.value=v.voiceURI;o.textContent=v.name+' ('+v.lang+')';voiceSel.appendChild(o);});
+  if(!list.length){
+    var o=document.createElement('option');o.value='';o.textContent='No '+L[lang].name+' voice installed';voiceSel.appendChild(o);
+    nv.hidden=false; nv.textContent='This browser has no '+L[lang].name+' voice, so it can only read the English words. Change "Voice source" to Azure neural voices, or open this page in Microsoft Edge or Android Chrome.';
+  }
+}
+function setLang(l){lang=l;document.querySelectorAll('.langs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)});fillVoices();}
+function syncSource(){
+  var az=source.value==='azure'; $('azbox').hidden=!az; pauseB.hidden=az; stopB.hidden=az;
+  playB.textContent=az?'▶ Generate and play':(source.value==='capture'?'▶ Read and record MP3':'▶ Listen'); $('capnote').hidden=source.value!=='capture'; fillVoices();
+}
+if(synth){ synth.onvoiceschanged=fillVoices; setTimeout(fillVoices,500); }
+else { source.value='azure'; source.options[0].disabled=true; }
+document.querySelectorAll('.langs button').forEach(function(b){b.onclick=function(){stop();setLang(b.dataset.lang);track('tts_language',{language:b.dataset.lang})}});
+source.onchange=function(){stop();syncSource()};
+syncSource();
+
+function detect(s){
+  var bn=(s.match(/[ঀ-৿]/g)||[]).length,hi=(s.match(/[ऀ-ॿ]/g)||[]).length,en=(s.match(/[A-Za-z]/g)||[]).length,m=Math.max(bn,hi,en);
+  return m?(m===bn?'bn':m===hi?'hi':'en'):null;
+}
+function fmt(n){return n.toLocaleString('en-US')}
+function updateCount(){
+  var n=text.value.length,c=$('count'); c.textContent=fmt(n)+' / '+fmt(MAX)+' characters'; c.className=n>=MAX?'over':'';
+  var w=(text.value.trim().match(/\S+/g)||[]).length;
+  $('est').textContent=w?fmt(w)+' words, about '+Math.max(1,Math.round(w/(150*parseFloat(rate.value))))+' min':'';
+}
+text.oninput=function(){updateCount();var d=detect(text.value.slice(0,400));if(d&&d!==lang)setLang(d);};
+$('sample').onclick=function(){text.value=L[lang].sample;updateCount();};
+$('clear').onclick=function(){stop();text.value='';updateCount();text.focus();};
+
+function showVals(){$('rateV').textContent=(+rate.value).toFixed(2)+'×';$('pitchV').textContent=(+pitch.value).toFixed(2);$('volV').textContent=Math.round(vol.value*100)+'%';updateCount();}
+[rate,pitch,vol].forEach(function(s){s.oninput=showVals});
+$('style').onchange=function(){var p=this.value.split(',');pitch.value=p[0];rate.value=p[1];showVals();};
+showVals();
+
+function makeChunks(s,lim){
+  var out=[];
+  s.split(/\n+/).forEach(function(line){
+    line=line.replace(/\s+/g,' ').trim(); if(!line)return;
+    var sents=line.match(/[^.!?।॥]+[.!?।॥]*\s*/g)||[line],cur='';
+    sents.forEach(function(x){
+      if(x.length>lim){ if(cur){out.push(cur);cur='';} var part=''; x.split(' ').forEach(function(w){ if((part+' '+w).length>lim){out.push(part);part=w;} else part=part?part+' '+w:w; }); cur=part; }
+      else if((cur+x).length>lim){out.push(cur);cur=x;} else cur+=x;
+    });
+    if(cur)out.push(cur);
+  });
+  return out.map(function(t){return t.trim()}).filter(Boolean);
+}
+
+/* device voices */
+function setBtns(on){playB.disabled=on;pauseB.disabled=!on;stopB.disabled=!on;}
+function finish(m){active=false;paused=false;setBtns(false);pauseB.textContent='Pause';st.textContent=m||''; if(cap) endCapture(m);}
+var cap=null;
+async function startCapture(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia||!window.MediaRecorder) throw new Error('This browser cannot capture tab audio. Use Chrome or Edge on a computer.');
+  st.textContent='In the share window, choose “This tab” and tick “Share tab audio”.';
+  var ds=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true,preferCurrentTab:true,selfBrowserSurface:'include'});
+  if(!ds.getAudioTracks().length){ ds.getTracks().forEach(function(t){t.stop()}); throw new Error('No audio was shared. Tick “Share tab audio” and try again.'); }
+  var mr=new MediaRecorder(new MediaStream(ds.getAudioTracks())), chunks=[];
+  mr.ondataavailable=function(e){ if(e.data.size) chunks.push(e.data); };
+  cap={ds:ds,mr:mr,chunks:chunks}; mr.start();
+}
+async function endCapture(msg){
+  var c=cap; cap=null; if(!c) return;
+  await new Promise(function(r){ c.mr.onstop=r; if(c.mr.state!=='inactive') c.mr.stop(); else r(); });
+  c.ds.getTracks().forEach(function(t){t.stop()});
+  st.textContent='Converting to MP3…';
+  try{
+    var ac=new (window.AudioContext||window.webkitAudioContext)();
+    var ab=await ac.decodeAudioData(await new Blob(c.chunks).arrayBuffer()); ac.close();
+    var f=ab.getChannelData(0), pcm=new Int16Array(f.length);
+    for(var i=0;i<f.length;i++){var x=Math.max(-1,Math.min(1,f[i]));pcm[i]=x<0?x*0x8000:x*0x7FFF;}
+    var enc=new lamejs.Mp3Encoder(1,ab.sampleRate,128),parts=[];
+    for(var j=0;j<pcm.length;j+=1152){var o=enc.encodeBuffer(pcm.subarray(j,j+1152)); if(o.length)parts.push(new Uint8Array(o));}
+    var e2=enc.flush(); if(e2.length)parts.push(new Uint8Array(e2));
+    if(mp3Url)URL.revokeObjectURL(mp3Url);
+    mp3Url=URL.createObjectURL(new Blob(parts,{type:'audio/mpeg'}));
+    player.src=mp3Url; player.hidden=false; dlB.disabled=false;
+    st.textContent=(msg||'Done.')+' MP3 is ready: press play or download it.';
+    track('tts_captured',{language:lang});
+  }catch(err){ st.textContent='Could not make the MP3: '+(err.message||err)+' (check that “Share tab audio” was ticked).'; }
+}
+function stop(){ if(synth&&(active||synth.speaking)){active=false;synth.cancel();finish('Stopped.');bar.style.width='0';} if(!player.paused)player.pause(); }
+function speakNext(){
+  if(!active)return;
+  if(idx>=queue.length){bar.style.width='100%';finish('Finished.');return;}
+  var u=new SpeechSynthesisUtterance(queue[idx]);
+  var v=voices.filter(function(x){return x.voiceURI===voiceSel.value})[0];
+  if(v){u.voice=v;u.lang=v.lang;}else u.lang=L[lang].tag;
+  u.rate=+rate.value;u.pitch=+pitch.value;u.volume=+vol.value;
+  u.onend=function(){if(!active)return;idx++;bar.style.width=(idx/queue.length*100)+'%';st.textContent='Reading part '+Math.min(idx+1,queue.length)+' of '+queue.length+'…';speakNext();};
+  u.onerror=function(e){if(!active||e.error==='canceled'||e.error==='interrupted')return;finish('This voice could not play. Try another voice.');};
+  synth.speak(u);
+}
+pauseB.onclick=function(){ if(!active)return; if(paused){synth.resume();paused=false;pauseB.textContent='Pause';} else {synth.pause();paused=true;pauseB.textContent='Resume';} };
+stopB.onclick=stop;
+
+/* Azure voices (downloadable) */
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function pc(n){return (n>=0?'+':'')+Math.round(n)+'%'}
+async function azure(parts){
+  var key=$('key').value.trim(),region=$('region').value.trim().toLowerCase();
+  if(!key||!region){st.textContent='Enter your Azure key and region, or change “Voice source” to “This device”.';return;}
+  try{localStorage.setItem('ss_key',key);localStorage.setItem('ss_region',region);}catch(e){}
+  busy=true;playB.disabled=true;dlB.disabled=true;var blobs=[],voice=voiceSel.value;
+  try{
+    for(var i=0;i<parts.length;i++){
+      st.textContent='Generating audio, part '+(i+1)+' of '+parts.length+'…'; bar.style.width=(i/parts.length*100)+'%';
+      var ssml='<speak version="1.0" xml:lang="'+voice.slice(0,5)+'"><voice name="'+voice+'"><prosody rate="'+pc((rate.value-1)*100)+'" pitch="'+pc((pitch.value-1)*50)+'" volume="'+Math.round(vol.value*100)+'">'+esc(parts[i])+'</prosody></voice></speak>';
+      var r=await fetch('https://'+region+'.tts.speech.microsoft.com/cognitiveservices/v1',{method:'POST',headers:{'Ocp-Apim-Subscription-Key':key,'Content-Type':'application/ssml+xml','X-Microsoft-OutputFormat':'audio-24khz-96kbitrate-mono-mp3'},body:ssml});
+      if(!r.ok)throw new Error(r.status===401||r.status===403?'Azure rejected the key or region.':'Azure returned error '+r.status+'.');
+      blobs.push(await r.blob());
+    }
+    if(mp3Url)URL.revokeObjectURL(mp3Url);
+    mp3Url=URL.createObjectURL(new Blob(blobs,{type:'audio/mpeg'}));
+    player.src=mp3Url;player.hidden=false;dlB.disabled=false;bar.style.width='100%';st.textContent='Audio is ready. Press play, or download the MP3.';
+    track('tts_generated',{language:lang,parts:parts.length});
+    player.play().catch(function(){});
+  }catch(e){st.textContent='Could not generate audio: '+(e.message||e)+' You can change “Voice source” to “This device” to listen without a key.';}
+  busy=false;playB.disabled=false;
+}
+dlB.onclick=function(){ if(!mp3Url)return; var a=document.createElement('a');a.href=mp3Url;a.download='speech-'+lang+'.mp3';document.body.appendChild(a);a.click();a.remove();track('tts_mp3_downloaded',{language:lang}); };
+
+playB.onclick=function(){
+  var s=text.value.trim(); if(!s){st.textContent='Type some text or insert the sample first.';text.focus();return;}
+  s=s.slice(0,MAX);
+  if(source.value==='azure'){ if(!busy)azure(makeChunks(s,2500)); return; }
+  if(!voiceSel.value && source.value!=='azure'){
+    var warnNoVoice=true;
+  }
+  function begin(){
+    synth.cancel();queue=makeChunks(s,200);idx=0;active=true;paused=false;bar.style.width='0';setBtns(true);
+    st.textContent=(warnNoVoice?'No '+L[lang].name+' voice was found, so the browser default voice is used and may not pronounce it well. Try Microsoft Edge. ':'')+'Reading part 1 of '+queue.length+'…';setTimeout(speakNext,source.value==='capture'?600:60);
+    track('tts_listen',{language:lang,source:source.value});
+  }
+  if(source.value==='capture'){
+    playB.disabled=true; dlB.disabled=true;
+    startCapture().then(begin).catch(function(e){ playB.disabled=false; begin(); st.textContent='MP3 recording did not start ('+(e.name==='NotAllowedError'?'sharing was cancelled':(e.message||e))+'), so the text is only being read aloud. '+st.textContent; });
+    return;
+  }
+  begin();
+};
+
+/* audio / video to text */
+var asr=null,asrModel='',sst=$('sst'),out=$('out');
+function sSet(m){sst.textContent=m}
+async function loadAsr(model,onStatus){
+  if(asr&&asrModel===model) return asr;
+  onStatus('Loading the speech model…');
+  var T=await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2');
+  T.env.allowLocalModels=false; T.env.backends.onnx.wasm.proxy=true;
+  asr=await T.pipeline('automatic-speech-recognition',model,{progress_callback:function(d){if(d.status==='progress')onStatus('Downloading model… '+Math.round(d.progress)+'%');}});
+  asrModel=model;
+  return asr;
+}
+/* used by the “Transcribe” button on recordings */
+window.msgTranscribe=async function(ab,langCode,onStatus){
+  var map={bn:'bengali',hi:'hindi',en:'english',as:'assamese',gu:'gujarati'};
+  var l=map[(langCode||'en').slice(0,2)]||'english';
+  var model=l==='english'?'Xenova/whisper-base':'Xenova/whisper-small';
+  var OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+  onStatus('Preparing audio…');
+  var oc=new OAC(1,Math.max(1,Math.ceil(ab.duration*16000)),16000);
+  var src=oc.createBufferSource(); src.buffer=ab; src.connect(oc.destination); src.start();
+  var pcm=(await oc.startRendering()).getChannelData(0);
+  await loadAsr(model,onStatus);
+  onStatus('Converting to text… long recordings can take a few minutes.');
+  var r=await asr(pcm,{language:l,task:'transcribe',chunk_length_s:30,stride_length_s:5});
+  return (r.text||'').trim();
+};
+$('go').onclick=async function(){
+  var f=$('file').files[0]; if(!f){sSet('Choose an audio or video file first.');return;}
+  if(f.size>400*1024*1024){sSet('This file is very large. Try a smaller file or extract the audio first.');return;}
+  var go=$('go'); go.disabled=true; out.value=''; $('copy').disabled=true; $('dtxt').disabled=true;
+  try{
+    sSet('Reading audio from the file…');
+    var ctx=new (window.AudioContext||window.webkitAudioContext)({sampleRate:16000});
+    var ab=await ctx.decodeAudioData(await f.arrayBuffer()); ctx.close();
+    var a=ab.getChannelData(0);
+    if(ab.numberOfChannels>1){var b=ab.getChannelData(1),m=new Float32Array(a.length);for(var i=0;i<a.length;i++)m[i]=(a[i]+b[i])/2;a=m;}
+    var model=$('model').value;
+    await loadAsr(model,sSet);
+    sSet('Converting to text. Long files can take several minutes, so keep this tab open.');
+    var r=await asr(a,{language:$('slang').value,task:'transcribe',chunk_length_s:30,stride_length_s:5});
+    out.value=(r.text||'').trim();
+    sSet(out.value?'Done. You can edit the text below.':'No speech was found in this file.');
+    $('copy').disabled=!out.value;$('dtxt').disabled=!out.value;
+    track('file_to_text_done',{language:$('slang').value,model:model.split('-').pop()});
+  }catch(e){sSet('Could not convert this file: '+(e.message||e)+' Check that it has audio and that your browser can open it.');}
+  go.disabled=false;
+};
+$('copy').onclick=function(){ out.select(); try{navigator.clipboard.writeText(out.value).then(function(){sSet('Copied.')},function(){document.execCommand('copy');sSet('Copied.')});}catch(e){document.execCommand('copy');sSet('Copied.');} };
+$('dtxt').onclick=function(){ var u=URL.createObjectURL(new Blob([out.value],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='transcript.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1000); };
+
+window.addEventListener('beforeunload',function(){if(synth)synth.cancel()});
+})();
+</script>
+</body>
+</html>
