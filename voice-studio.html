@@ -326,8 +326,8 @@ footer{text-align:center;color:#fff;font-size:.9rem;opacity:.95;margin-top:10px;
     <div><label for="model">Model size</label>
       <select id="model">
         <option value="Xenova/whisper-tiny">Tiny (about 40 MB, fastest, rough)</option>
-        <option value="Xenova/whisper-base" selected>Base (about 75 MB, good for English)</option>
-        <option value="Xenova/whisper-small">Small (about 250 MB, best for Bengali and Hindi)</option>
+        <option value="Xenova/whisper-base">Base (about 75 MB, good for English)</option>
+        <option value="Xenova/whisper-small" selected>Small (about 250 MB, best for Bengali and Hindi)</option>
       </select></div>
     <div></div>
   </div>
@@ -559,7 +559,7 @@ footer{text-align:center;color:#fff;font-size:.9rem;opacity:.95;margin-top:10px;
   }
 
   /* ---------- Recordings list ---------- */
-  function addItem(blob,ext,title,audioBuf,enhanced,note){
+  function addItem(blob,ext,title,audioBuf,enhanced,note,rawBlob){
     const url=URL.createObjectURL(blob);
     if(count===0) listEl.innerHTML='';
     count++;
@@ -576,7 +576,7 @@ footer{text-align:center;color:#fff;font-size:.9rem;opacity:.95;margin-top:10px;
         eb.disabled=true; eb.classList.add('busy'); eb.textContent='Enhancing...';
         try{
           const out=await enhance(audioBuf,getSettings());
-          addItem(encodeMp3(out),'mp3',currentPreset+' voice',out,true);
+          addItem(encodeMp3(out),'mp3',currentPreset+' voice',out,true,'');
           track('voice_enhanced',{preset:currentPreset});
           statusEl.textContent='✨ Enhanced version added to the list';
         }catch(err){
@@ -585,15 +585,20 @@ footer{text-align:center;color:#fff;font-size:.9rem;opacity:.95;margin-top:10px;
         eb.disabled=false; eb.classList.remove('busy'); eb.textContent='✨ Enhance';
       };
       d.append(eb);
+    }
+    /* Transcribe works even if decoding/MP3 encoding failed: falls back to the raw recording */
+    if(audioBuf||rawBlob){
       const tb=document.createElement('button'); tb.type='button'; tb.className='btn b1'; tb.textContent='📝 Transcribe';
       tb.onclick=async()=>{
         tb.disabled=true; tb.classList.add('busy');
         try{
-          const txt=await window.msgTranscribe(audioBuf,langEl.value,m=>{statusEl.textContent=m;});
+          let targetBuf=audioBuf;
+          if(!targetBuf&&rawBlob){ statusEl.textContent='Decoding audio for transcription…'; targetBuf=await decodeBlob(rawBlob); }
+          const txt=await window.msgTranscribe(targetBuf,langEl.value,m=>{statusEl.textContent=m;});
           if(txt){ tr.value=(tr.value.trim()+' '+txt).trim()+' '; statusEl.textContent='✅ Transcript added to the text box'; track('recording_transcribed',{language:langEl.value}); }
           else statusEl.textContent='No speech was found in this recording.';
         }catch(err){
-          console.warn(err); statusEl.textContent='Could not transcribe: '+(err.message||err);
+          console.error(err); statusEl.textContent='Could not transcribe: '+(err.message||err);
         }
         tb.disabled=false; tb.classList.remove('busy');
       };
@@ -607,12 +612,14 @@ footer{text-align:center;color:#fff;font-size:.9rem;opacity:.95;margin-top:10px;
     const raw=new Blob(chunks,{type});
     let blob=raw, ext=type.includes('ogg')?'ogg':type.includes('mp4')?'m4a':'webm', note='', ab=null;
     try{
-      ab=await decodeBlob(raw); blob=encodeMp3(ab); ext='mp3';
+      ab=await decodeBlob(raw);
+      if(window.lamejs){ blob=encodeMp3(ab); ext='mp3'; }
+      else { note=' (original format)'; }
     }catch(err){
       console.warn('MP3 conversion failed, keeping original format',err);
       note=' (original format)';
     }
-    addItem(blob,ext,lastDuration,ab,false,note);
+    addItem(blob,ext,lastDuration,ab,false,note,raw);
     statusEl.textContent='✅ Recording saved as '+ext.toUpperCase();
   }
 
@@ -930,21 +937,31 @@ async function loadAsr(model,onStatus){
   if(asr&&asrModel===model) return asr;
   onStatus('Loading the speech model…');
   var T=await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2');
-  T.env.allowLocalModels=false; T.env.backends.onnx.wasm.proxy=true;
-  asr=await T.pipeline('automatic-speech-recognition',model,{progress_callback:function(d){if(d.status==='progress')onStatus('Downloading model… '+Math.round(d.progress)+'%');}});
+  T.env.allowLocalModels=false;
+  async function init(useProxy){
+    T.env.backends.onnx.wasm.proxy=useProxy;
+    return await T.pipeline('automatic-speech-recognition',model,{progress_callback:function(d){if(d.status==='progress'&&d.progress!=null)onStatus('Downloading model… '+Math.round(d.progress)+'%');}});
+  }
+  try{ asr=await init(true); }
+  catch(err){ console.warn('WASM proxy failed, retrying without proxy:',err); onStatus('Retrying speech model without worker proxy…'); asr=await init(false); }
   asrModel=model;
   return asr;
+}
+async function resampleTo16k(ab){
+  if(ab.sampleRate===16000&&ab.numberOfChannels===1) return ab.getChannelData(0);
+  var OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+  var len=Math.max(1,Math.ceil(ab.duration*16000));
+  var oc=new OAC(1,len,16000);
+  var src=oc.createBufferSource(); src.buffer=ab; src.connect(oc.destination); src.start();
+  return (await oc.startRendering()).getChannelData(0);
 }
 /* used by the “Transcribe” button on recordings */
 window.msgTranscribe=async function(ab,langCode,onStatus){
   var map={bn:'bengali',hi:'hindi',en:'english',as:'assamese',gu:'gujarati'};
   var l=map[(langCode||'en').slice(0,2)]||'english';
   var model=l==='english'?'Xenova/whisper-base':'Xenova/whisper-small';
-  var OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
   onStatus('Preparing audio…');
-  var oc=new OAC(1,Math.max(1,Math.ceil(ab.duration*16000)),16000);
-  var src=oc.createBufferSource(); src.buffer=ab; src.connect(oc.destination); src.start();
-  var pcm=(await oc.startRendering()).getChannelData(0);
+  var pcm=await resampleTo16k(ab);
   await loadAsr(model,onStatus);
   onStatus('Converting to text… long recordings can take a few minutes.');
   var r=await asr(pcm,{language:l,task:'transcribe',chunk_length_s:30,stride_length_s:5});
@@ -956,19 +973,19 @@ $('go').onclick=async function(){
   var go=$('go'); go.disabled=true; out.value=''; $('copy').disabled=true; $('dtxt').disabled=true;
   try{
     sSet('Reading audio from the file…');
-    var ctx=new (window.AudioContext||window.webkitAudioContext)({sampleRate:16000});
-    var ab=await ctx.decodeAudioData(await f.arrayBuffer()); ctx.close();
-    var a=ab.getChannelData(0);
-    if(ab.numberOfChannels>1){var b=ab.getChannelData(1),m=new Float32Array(a.length);for(var i=0;i<a.length;i++)m[i]=(a[i]+b[i])/2;a=m;}
+    var ctx=new (window.AudioContext||window.webkitAudioContext)();
+    var ab;
+    try{ ab=await ctx.decodeAudioData(await f.arrayBuffer()); } finally { ctx.close(); }
+    var pcm=await resampleTo16k(ab);
     var model=$('model').value;
     await loadAsr(model,sSet);
     sSet('Converting to text. Long files can take several minutes, so keep this tab open.');
-    var r=await asr(a,{language:$('slang').value,task:'transcribe',chunk_length_s:30,stride_length_s:5});
+    var r=await asr(pcm,{language:$('slang').value,task:'transcribe',chunk_length_s:30,stride_length_s:5});
     out.value=(r.text||'').trim();
     sSet(out.value?'Done. You can edit the text below.':'No speech was found in this file.');
     $('copy').disabled=!out.value;$('dtxt').disabled=!out.value;
     track('file_to_text_done',{language:$('slang').value,model:model.split('-').pop()});
-  }catch(e){sSet('Could not convert this file: '+(e.message||e)+' Check that it has audio and that your browser can open it.');}
+  }catch(e){console.error('File to text error:',e);sSet('Could not convert this file: '+(e.message||e)+' Check that it has audio and that your browser can open it.');}
   go.disabled=false;
 };
 $('copy').onclick=function(){ out.select(); try{navigator.clipboard.writeText(out.value).then(function(){sSet('Copied.')},function(){document.execCommand('copy');sSet('Copied.')});}catch(e){document.execCommand('copy');sSet('Copied.');} };

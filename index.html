@@ -1147,7 +1147,7 @@ a.gi:focus-visible{outline:3px solid var(--plum);outline-offset:4px}
 .nav-links a.nav-apps{background:var(--marigold);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:4px 14px;font-weight:800;box-shadow:2px 2px 0 rgba(34,51,59,.25);animation:appsPulse 2.4s ease-in-out infinite}
 .nav-links a.nav-apps:hover{background:var(--coral);color:#fff}
 @keyframes appsPulse{0%,100%{box-shadow:2px 2px 0 rgba(34,51,59,.25),0 0 0 0 rgba(245,165,36,.55)}50%{box-shadow:2px 2px 0 rgba(34,51,59,.25),0 0 0 7px rgba(245,165,36,0)}}
-.mm-drawer a.mm-apps{background:rgba(245,165,36,.28);color:var(--marigold-light);font-weight:800}
+.mm-drawer a.mm-apps,.mm-drawer a.nav-apps{background:rgba(245,165,36,.28);color:var(--marigold-light);font-weight:800}
 .qs-kids{grid-column:span 6;flex-direction:row;align-items:stretch;gap:28px;padding:0;overflow:hidden;border-color:var(--plum);background:linear-gradient(135deg,#fff,var(--paper-warm));box-shadow:6px 6px 0 rgba(142,85,114,.28)}
 .qs-kids .qs-kids-pic{flex:0 0 340px;background:var(--paper-warm)}
 .qs-kids .qs-kids-pic img{display:block;width:100%;height:100%;min-height:300px;object-fit:cover}
@@ -1206,56 +1206,66 @@ a.gi:focus-visible{outline:3px solid var(--plum);outline-offset:4px}
 </head>
 <body>
 <!-- ── NAV ── -->
-<nav class="nav" id="top">
-<div class="nav-logo">MySkillGlobal</div>
-<div class="nav-links">
-<a href="#top">🏠 Home</a>
-<a class="nav-apps" href="apps">🎮 Apps &amp; Games</a>
-<a href="#community">🤝 Our Community</a>
-<a href="exam-index">All Exam</a>
-<a href="typing-tutor-fixed">Typing Tutor</a>
-<a class="nav-apps nav-bn" href="bengali-index">বাংলা পেজ</a>
-<a class="nav-apps nav-lady" href="smartlady-index">🌸 Smart Lady</a>
-<a class="nav-apps nav-om" href="om-website">ॐ OM Code</a>
-<a class="nav-apps nav-bn" href="myskillgame">MySkillGame</a>
-<a href="#leaderboard">🏆 Leaderboard</a>
-<a href="feedback-opinion-index">Guides &amp; Topics</a>
-<a href="language-index">Languages</a>
-<a href="index-car">Road Safety - Website</a>
-<a href="stories-novels-index">Stories Novels</a>
-<a href="#faq">FAQ</a>
-<a href="#developer">Developer</a>
-<button type="button" class="pwa-install-btn nav-install" hidden>📲 Install App</button>
-</div>
-<button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmDrawer"><span></span><span></span><span></span></button>
+<nav class="nav" id="top" aria-label="Primary navigation">
+  <div class="nav-logo">MySkillGlobal</div>
+  <div class="nav-links">
+    <a href="#top">🏠 Home</a>
+    <a class="nav-apps" href="/apps">🎮 Apps &amp; Games</a>
+    <a href="#community">🤝 Our Community</a>
+    <a href="/exam-index">All Exam</a>
+    <a href="/typing-tutor-fixed">Typing Tutor</a>
+    <a class="nav-apps nav-bn" href="/bengali-index">বাংলা পেজ</a>
+    <a class="nav-apps nav-lady" href="/smartlady-index">🌸 Smart Lady</a>
+    <a class="nav-apps nav-om" href="/om-website">ॐ OM Code</a>
+    <a href="/child-activity">📻 Child Activity</a>
+    <a class="nav-apps" href="/myskillgame">🕹️ MySkillGame</a>
+    <a href="#leaderboard">🏆 Leaderboard</a>
+    <a href="/feedback-opinion-index">Guides &amp; Topics</a>
+    <a href="/language-index">Languages</a>
+    <a href="/index-car">Drive &amp; Road Safety</a>
+    <a href="/stories-novels-index">Stories &amp; Novels</a>
+    <a href="#faq">FAQ</a>
+    <a href="#developer">Developer</a>
+    <button type="button" class="pwa-install-btn nav-install" hidden>📲 Install App</button>
+  </div>
+  <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmDrawer">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
 <!-- ── MOBILE MENU ── -->
-<div class="mm-overlay" id="mmOverlay"></div>
+<div class="mm-overlay" id="mmOverlay" aria-hidden="true"></div>
 <aside class="mm-drawer" id="mmDrawer" aria-label="Main menu" aria-hidden="true">
-  <div class="mm-head"><span>🌻 MySkillGlobal</span><button class="mm-close" id="mmClose" type="button" aria-label="Close menu">✕</button></div>
+  <div class="mm-head">
+    <span>🌻 MySkillGlobal</span>
+    <button class="mm-close" id="mmClose" type="button" aria-label="Close menu">✕</button>
+  </div>
   <div class="mm-scroll">
     <div class="mm-group">Explore</div>
     <a href="#top"><span class="mm-ico">🏠</span>Home</a>
     <a href="#community"><span class="mm-ico">🤝</span>Our Community</a>
-    <a href="stories-novels-index"><span class="mm-ico">📖</span>Stories &amp; Novels</a>
-    <a class="mm-apps" href="bengali-index"><span class="mm-ico">📚</span>বাংলা গল্প / বাংলা পেজ</a>
-    <a href="language-index"><span class="mm-ico">🌍</span>Languages</a>
-    <a href="exam-index"><span class="mm-ico">📝</span>All Exam</a>
-    <a href="typing-tutor-fixed"><span class="mm-ico">⌨️</span>Typing Tutor</a>
-    <a href="certificate"><span class="mm-ico">🎓</span>Certificate</a>
+    <a href="/stories-novels-index"><span class="mm-ico">📖</span>Stories &amp; Novels</a>
+    <a class="nav-apps nav-bn" href="/bengali-index"><span class="mm-ico">📚</span>বাংলা গল্প / বাংলা পেজ</a>
+    <a class="nav-apps" href="/myskillgame"><span class="mm-ico">🕹️</span>MySkillGame</a>
+    <a href="/language-index"><span class="mm-ico">🌍</span>Languages</a>
+    <a href="/exam-index"><span class="mm-ico">📝</span>All Exam</a>
+    <a href="/typing-tutor-fixed"><span class="mm-ico">⌨️</span>Typing Tutor</a>
+    <a href="/certificate"><span class="mm-ico">🎓</span>Certificate</a>
+
     <div class="mm-group">Apps &amp; Tools</div>
-    <a class="mm-apps" href="apps"><span class="mm-ico">🎮</span>Apps, Games &amp; Websites</a>
-    <a href="index-car"><span class="mm-ico">🚗</span>MySkillGlobal Drive &amp; Expense</a>
-    <a class="mm-apps" href="smartlady-index"><span class="mm-ico">🌸</span>Smart Lady</a>
-    <a class="mm-apps" href="om-website"><span class="mm-ico">ॐ</span>OM Code &amp; Digital Tools</a>
-        <a href="akashvoice_one_international"><span class="mm-ico">📻</span>Akash Voice &amp; Smart Coin</a>
+    <a class="nav-apps" href="/apps"><span class="mm-ico">🎮</span>Apps, Games &amp; Websites</a>
+    <a href="/index-car"><span class="mm-ico">🚗</span>Drive &amp; Road Safety</a>
+    <a class="nav-apps nav-lady" href="/smartlady-index"><span class="mm-ico">🌸</span>Smart Lady</a>
+    <a class="nav-apps nav-om" href="/om-website"><span class="mm-ico">ॐ</span>OM Code</a>
+    <a href="/child-activity"><span class="mm-ico">📻</span>Child Activity</a>
+
     <div class="mm-group">Community</div>
     <a href="#leaderboard"><span class="mm-ico">🏆</span>Leaderboard</a>
-    <a href="feedback-opinion-index"><span class="mm-ico">💬</span>Guides &amp; Topics</a>
-    <a href="advertise-en"><span class="mm-ico">📢</span>Advertise</a>
+    <a href="/feedback-opinion-index"><span class="mm-ico">💬</span>Guides &amp; Topics</a>
+    <a href="/advertise-en"><span class="mm-ico">📢</span>Advertise</a>
     <a href="#faq"><span class="mm-ico">❓</span>FAQ</a>
     <a href="#developer"><span class="mm-ico">👨‍💻</span>Developer</a>
+
     <div class="mm-group pwa-only" hidden>Install</div>
     <button type="button" class="pwa-install-btn mm-install" hidden><span class="mm-ico">📲</span>Install App</button>
   </div>
@@ -1271,7 +1281,7 @@ a.gi:focus-visible{outline:3px solid var(--plum);outline-offset:4px}
       <img
         alt="MySkillGlobal - Educational Platform &amp; Digital Tools by Surajit Roy"
         class="logo-img"
-        src="images/logo.png"
+        src="/images/logo.png"
       />
     </div>
   </div>
@@ -1341,8 +1351,8 @@ a.gi:focus-visible{outline:3px solid var(--plum);outline-offset:4px}
 </div>
 <div class="qs-grid">
 
-<a class="qs-card qs-lang" href="language-index">
-  <div class="qs-pic"><img src="images/language.png" alt="Learn a Language - MySkillGlobal" loading="lazy"></div>
+<a class="qs-card qs-lang" href="/language-index">
+  <div class="qs-pic"><img src="/images/language.png" alt="Learn a Language - MySkillGlobal" loading="lazy"></div>
   <span class="qs-ico">🌍</span>
   <h3>Learn a Language &mdash; MySkillGlobal Language</h3>
   <p>Explore Indian and international languages through practical lessons, useful vocabulary, pronunciation practice and everyday expressions &mdash; for study, travel, tourism and real conversations. Each language test has 50 questions, and a score of 45% or higher unlocks a PDF certificate.</p>
@@ -1354,8 +1364,8 @@ a.gi:focus-visible{outline:3px solid var(--plum);outline-offset:4px}
   </div>
   <span class="qs-btn">Start Learning Languages →</span>
 </a>
-<a class="qs-card qs-typing" href="typing-tutor-fixed">
-<div class="qs-pic"><img src="images/typing-tutor.png" alt="Typing Tutor - MySkillGlobal" loading="lazy"></div>
+<a class="qs-card qs-typing" href="/typing-tutor-fixed">
+<div class="qs-pic"><img src="/images/typing-tutor.png" alt="Typing Tutor - MySkillGlobal" loading="lazy"></div>
 <span class="qs-ico">⌨️</span>
 <h3>Global Typing Tutor</h3>
 <p>Build typing speed, accuracy and confidence with practice lessons, then take the Final Typing Examination. Complete all four final examinations (15 marks each) and score a total of 60 marks to receive your certificate free.</p>
@@ -1363,8 +1373,8 @@ a.gi:focus-visible{outline:3px solid var(--plum);outline-offset:4px}
 <span class="qs-btn">Start Typing →</span>
 </a>
 
-<a class="qs-card qs-exam" href="exam-index">
-<div class="qs-pic"><img src="images/exam.png" alt="Take an Exam, Get a Free Certificate - MySkillGlobal" loading="lazy"></div>
+<a class="qs-card qs-exam" href="/exam-index">
+<div class="qs-pic"><img src="/images/exam.png" alt="Take an Exam, Get a Free Certificate - MySkillGlobal" loading="lazy"></div>
 <span class="qs-free">🎁 Certificates are completely free</span>
 <span class="qs-ico">🎓</span>
 <h3>Take an Exam, Get a Free Certificate</h3>
@@ -1374,9 +1384,9 @@ a.gi:focus-visible{outline:3px solid var(--plum);outline-offset:4px}
 </a>
 
 
-<a class="qs-card qs-car" href="index-car">
+<a class="qs-card qs-car" href="/index-car">
   <div class="qs-pic">
-    <img src="images/5.png" alt="MySkill Drive – Free Road Safety Education &amp; Certificate" loading="lazy">
+    <img src="/images/5.png" alt="MySkill Drive – Free Road Safety Education &amp; Certificate" loading="lazy">
   </div>
 
   <span class="qs-free">🎁 100% Free Certificate</span>
@@ -1416,8 +1426,8 @@ a.gi:focus-visible{outline:3px solid var(--plum);outline-offset:4px}
   <span class="qs-btn">Learn Road Safety &amp; Get Your Free Certificate →</span>
 </a>
 
-<a class="qs-card qs-kids" href="child-activity">
-<div class="qs-kids-pic"><img src="images/child-activity.png" alt="Child Activity - Play, Create, Learn, Grow - MySkillGlobal" loading="lazy"></div>
+<a class="qs-card qs-kids" href="/child-activity">
+<div class="qs-kids-pic"><img src="/images/child-activity.png" alt="Child Activity - Play, Create, Learn, Grow - MySkillGlobal" loading="lazy"></div>
 <div class="qs-kids-body">
 <p class="qs-kids-tag">PLAY • CREATE • LEARN • GROW</p>
 <span class="qs-ico">🧒</span>
@@ -1428,9 +1438,9 @@ a.gi:focus-visible{outline:3px solid var(--plum);outline-offset:4px}
 </div>
 </a>
 
-<a class="qs-card qs-smartlady" href="smartlady-index">
+<a class="qs-card qs-smartlady" href="/smartlady-index">
   <div class="qs-pic">
-    <img src="images/smart-lady.png" alt="Smart Lady – MySkillGlobal" loading="lazy">
+    <img src="/images/smart-lady.png" alt="Smart Lady – MySkillGlobal" loading="lazy">
   </div>
 
   <span class="qs-ico">🌸</span>
@@ -1461,9 +1471,9 @@ a.gi:focus-visible{outline:3px solid var(--plum);outline-offset:4px}
 
   <span class="qs-btn">Explore Smart Lady →</span>
 </a>
-<a class="qs-card qs-omcode" href="om-website">
+<a class="qs-card qs-omcode" href="/om-website">
   <div class="qs-pic">
-    <img src="om-images/hero.png" alt="OM Code &amp; Digital Tools – MySkillGlobal" loading="lazy">
+    <img src="/om-images/hero.png" alt="OM Code &amp; Digital Tools – MySkillGlobal" loading="lazy">
   </div>
 
   <span class="qs-ico">ॐ</span>
@@ -1494,9 +1504,9 @@ a.gi:focus-visible{outline:3px solid var(--plum);outline-offset:4px}
   <span class="qs-btn">Explore OM Code Tools →</span>
 </a>
 
-<a class="qs-card qs-game" href="myskillgame" rel="noopener noreferrer">
+<a class="qs-card qs-game" href="/myskillgame" rel="noopener noreferrer">
   <div class="qs-pic">
-    <img src="images/myskillgame1.png" alt="MySkillGame – Educational Games &amp; Knowledge Library" loading="lazy">
+    <img src="/images/myskillgame1.png" alt="MySkillGame – Educational Games &amp; Knowledge Library" loading="lazy">
   </div>
 
   <span class="qs-ico">🎮</span>
@@ -1548,10 +1558,10 @@ a.gi:focus-visible{outline:3px solid var(--plum);outline-offset:4px}
      wrapper so the fixed-height image box applies consistently. -->
 <div class="story-cards-wrap">
 
-<a href="punishment-of-exile-english" class="story-card-link">
+<a href="/punishment-of-exile-english" class="story-card-link">
   <div class="story-card reveal">
     <div class="story-image">
-      <img src="images/bragger.png" alt="The Punishment of Exile">
+      <img src="/images/bragger.png" alt="The Punishment of Exile">
     </div>
 <div class="story-card-content">
 <h3>The Punishment of Exile</h3>
@@ -1576,11 +1586,11 @@ a.gi:focus-visible{outline:3px solid var(--plum);outline-offset:4px}
   </div>
 </a>
 
-<a href="the-girl-who-was-never-lost" class="story-card-link">
+<a href="/the-girl-who-was-never-lost" class="story-card-link">
   <div class="story-card reveal">
 
     <div class="story-image">
-      <img src="images/jemeyati.png"
+      <img src="/images/jemeyati.png"
            alt="The Girl Who Was Never Lost">
     </div>
 
@@ -1622,11 +1632,11 @@ a.gi:focus-visible{outline:3px solid var(--plum);outline-offset:4px}
   </div>
 </a>
  
-<a href="lost-relationships" class="story-card-link">
+<a href="/lost-relationships" class="story-card-link">
   <div class="story-card reveal">
 
     <div class="story-image">
-      <img src="images/relationship.png"
+      <img src="/images/relationship.png"
            alt="Lost Relationships">
     </div>
 
@@ -1671,10 +1681,10 @@ a.gi:focus-visible{outline:3px solid var(--plum);outline-offset:4px}
 </a>
  
 
-<a href="sleep-index-en" class="story-card-link"><div class="story-card reveal"><div class="story-image"><img src="images/sleep.jpg" alt="Arnab and the Impossible Equations"></div><div class="story-card-content"><h3>Arnab and the Impossible Equations</h3><p>On the last day of school, Arnab falls asleep during a math class. When he wakes up, everyone has gone—and two mysterious equations are still written on the board. Believing they are simply holiday homework, Arnab begins solving them.</p><p>What he doesn't know is that mathematicians have struggled with these problems for years. Refusing to believe anything is impossible, he keeps trying, failing, learning, and trying again. His unexpected breakthrough leaves his teacher stunned and eventually attracts the attention of leading mathematicians.</p><p>But the greatest mystery is not how Arnab solved the equations—it is why he never believed they were impossible. 🧮✨</p><div class="story-meta"><span>📖 Fiction</span><span>🧮 Mathematics</span><span>🧠 Curiosity</span><span>🌟 Inspiration</span></div><span class="story-read-btn">Read Full Story →</span></div></div></a>
+<a href="/sleep-index-en" class="story-card-link"><div class="story-card reveal"><div class="story-image"><img src="/images/sleep.jpg" alt="Arnab and the Impossible Equations"></div><div class="story-card-content"><h3>Arnab and the Impossible Equations</h3><p>On the last day of school, Arnab falls asleep during a math class. When he wakes up, everyone has gone—and two mysterious equations are still written on the board. Believing they are simply holiday homework, Arnab begins solving them.</p><p>What he doesn't know is that mathematicians have struggled with these problems for years. Refusing to believe anything is impossible, he keeps trying, failing, learning, and trying again. His unexpected breakthrough leaves his teacher stunned and eventually attracts the attention of leading mathematicians.</p><p>But the greatest mystery is not how Arnab solved the equations—it is why he never believed they were impossible. 🧮✨</p><div class="story-meta"><span>📖 Fiction</span><span>🧮 Mathematics</span><span>🧠 Curiosity</span><span>🌟 Inspiration</span></div><span class="story-read-btn">Read Full Story →</span></div></div></a>
     
 
-<a href="the-discipline-of-love" class="story-card-link"><div class="story-card reveal"><div class="story-image"><img src="images/love-discipline.png" alt="The Discipline of Love"></div><div class="story-card-content"><h3>The Discipline of Love</h3><p>Suchorita loves her daughter Titli more than anything in the world. Whenever Titli makes a mistake, her mother protects her, comforts her, and refuses to believe she could be wrong. Slowly, however, this unconditional protection teaches Titli a dangerous lesson—she never needs to accept her mistakes.</p><p>As conflicts grow at school and in the neighbourhood, Suchorita finally begins to understand that love without boundaries can sometimes harm the person we love most. Guided by her own mother and shaken by painful consequences, she faces a difficult truth.</p><p><strong>True love does not always say "yes." Sometimes, the greatest act of love is having the courage to say "no."</strong> ❤️</p><div class="story-meta"><span>📖 Fiction</span><span>❤️ Love</span><span>👩‍👧 Parenting</span><span>🌱 Life Lesson</span></div><span class="story-read-btn">Read Full Story →</span></div></div></a>
+<a href="/the-discipline-of-love" class="story-card-link"><div class="story-card reveal"><div class="story-image"><img src="/images/love-discipline.png" alt="The Discipline of Love"></div><div class="story-card-content"><h3>The Discipline of Love</h3><p>Suchorita loves her daughter Titli more than anything in the world. Whenever Titli makes a mistake, her mother protects her, comforts her, and refuses to believe she could be wrong. Slowly, however, this unconditional protection teaches Titli a dangerous lesson—she never needs to accept her mistakes.</p><p>As conflicts grow at school and in the neighbourhood, Suchorita finally begins to understand that love without boundaries can sometimes harm the person we love most. Guided by her own mother and shaken by painful consequences, she faces a difficult truth.</p><p><strong>True love does not always say "yes." Sometimes, the greatest act of love is having the courage to say "no."</strong> ❤️</p><div class="story-meta"><span>📖 Fiction</span><span>❤️ Love</span><span>👩‍👧 Parenting</span><span>🌱 Life Lesson</span></div><span class="story-read-btn">Read Full Story →</span></div></div></a>
 
 
 <div class="stories-library">
@@ -1685,10 +1695,10 @@ a.gi:focus-visible{outline:3px solid var(--plum);outline-offset:4px}
 <div class="stories-grid">
 
 <!-- The Price of Trust -->
-<a href="price-of-trust-en" class="story-card-link">
+<a href="/price-of-trust-en" class="story-card-link">
   <div class="story-card reveal">
     <div class="story-image">
-      <img src="images/mutton.png" alt="The Price of Trust" loading="lazy">
+      <img src="/images/mutton.png" alt="The Price of Trust" loading="lazy">
     </div>
     <div class="story-card-content">
       <h3>The Price of Trust</h3>
@@ -1705,10 +1715,10 @@ a.gi:focus-visible{outline:3px solid var(--plum);outline-offset:4px}
 </a>
 
 <!-- 7. This Life, Once Gone, Never Returns -->
-<a href="index-time-story-en" class="story-card-link">
+<a href="/index-time-story-en" class="story-card-link">
   <div class="story-card reveal">
     <div class="story-image">
-      <img src="time1.png" alt="This Life, Once Gone, Never Returns" loading="lazy">
+      <img src="/time1.png" alt="This Life, Once Gone, Never Returns" loading="lazy">
     </div>
     <div class="story-card-content">
       <h3>This Life, Once Gone, Never Returns</h3>
@@ -1725,10 +1735,10 @@ a.gi:focus-visible{outline:3px solid var(--plum);outline-offset:4px}
 </a>
 
 <!-- 8. Rahim Miah -->
-<a href="rahim-miah-rickshaw" class="story-card-link">
+<a href="/rahim-miah-rickshaw" class="story-card-link">
   <div class="story-card reveal">
     <div class="story-image">
-      <img src="images/pic-1.png" alt="Rahim Miah and the Rickshaw Worth a Fortune" loading="lazy">
+      <img src="/images/pic-1.png" alt="Rahim Miah and the Rickshaw Worth a Fortune" loading="lazy">
     </div>
     <div class="story-card-content">
       <h3>Rahim Miah and the Rickshaw Worth a Fortune</h3>
@@ -1748,19 +1758,19 @@ a.gi:focus-visible{outline:3px solid var(--plum);outline-offset:4px}
 
 </div><!-- /stories-grid -->
 <div class="sg-grid">
-<a class="sg-card sg-read" href="small-story-index">
+<a class="sg-card sg-read" href="/small-story-index">
 <span class="sg-ico">📚</span>
 <h3>More Short Stories</h3>
 <p>A collection of short stories full of mystery, love, courage, humanity and life lessons &mdash; easy to read in a few minutes.</p>
 <span class="sg-btn">Short Story Collection →</span>
 </a>
-<a class="sg-card sg-novel" href="stories-novels-index">
+<a class="sg-card sg-novel" href="/stories-novels-index">
 <span class="sg-ico">📖</span>
 <h3>Stories &amp; Novels</h3>
 <p>Explore more engaging stories and novels. Read at your own pace, then check how well you understood them.</p>
 <span class="sg-btn">Stories &amp; Novels →</span>
 </a>
-<a class="sg-card sg-exam" href="story-novel-exam">
+<a class="sg-card sg-exam" href="/story-novel-exam">
 <span class="sg-ico">🎓</span>
 <h3>Try the Story Exam</h3>
 <p>Test your understanding of the stories you have read and earn a free certificate.</p>
@@ -1770,7 +1780,7 @@ a.gi:focus-visible{outline:3px solid var(--plum);outline-offset:4px}
 
 <div class="story-card">
   <div class="story-image">
-    <img src="images/bengali-story.png" alt="বাংলা গল্পের সংগ্রহ">
+    <img src="/images/bengali-story.png" alt="বাংলা গল্পের সংগ্রহ">
   </div>
   <div class="story-card-content">
     <h3>বাংলা গল্পের জগৎ</h3>
@@ -1780,7 +1790,7 @@ a.gi:focus-visible{outline:3px solid var(--plum);outline-offset:4px}
     <div class="story-meta">
       <span>📖 বাংলা গল্প</span><span>❤️ মানবিকতা</span><span>🔍 রহস্য</span><span>🌱 জীবনবোধ</span>
     </div>
-    <a class="story-read-btn" href="bengali-index">বাংলা গল্প দেখুন →</a>
+    <a class="story-read-btn" href="/bengali-index">বাংলা গল্প দেখুন →</a>
   </div>
 </div><!-- /bengali story-card -->
 
@@ -1795,8 +1805,8 @@ a.gi:focus-visible{outline:3px solid var(--plum);outline-offset:4px}
 
 <section class="qs" style="padding:50px 0 60px">
 <div class="qs-in">
-<a class="gi" href="feedback-opinion-index#catGrid" aria-label="Browse Our Guides &amp; Topics">
-<div class="qs-pic"><img src="images/opinion.png" alt="Browse MySkillGlobal guides and share your opinion" loading="lazy" onerror="this.parentNode.style.display='none'"></div>
+<a class="gi" href="/feedback-opinion-index#catGrid" aria-label="Browse Our Guides &amp; Topics">
+<div class="qs-pic"><img src="/images/opinion.png" alt="Browse MySkillGlobal guides and share your opinion" loading="lazy" onerror="this.parentNode.style.display='none'"></div>
 <h3>📘 Browse Our Guides &amp; Topics</h3>
 <p>MySkillGlobal has guides on family values, education, health, agriculture, technology, vocational skills and much more. Take a look at the topics below and open any guide that is useful to you.</p>
 <div class="gi-chips">
@@ -1946,7 +1956,7 @@ Learn • Participate • Achieve • Inspire!
     <div class="apps-grid">
   <div class="app-card reveal">
    <div class="card-thumb">
-    <img src="images/logo1.png" alt="MySkillGame educational games" loading="lazy" />
+    <img src="/images/logo1.png" alt="MySkillGame educational games" loading="lazy" />
    </div>
    <div>
     <div class="app-name">🎮 MySkillGame</div>
@@ -1956,18 +1966,18 @@ Learn • Participate • Achieve • Inspire!
     <div class="app-footer">
      <a class="app-btn solid" href="https://play.google.com/store/apps/details?id=com.surajit.childgame" rel="noopener noreferrer" target="_blank">Google Play →</a>
 <a class="app-btn"
-   href="https://myskillglobal.com/myskillgame"
+   href="/myskillgame"
    target="_blank"
    rel="noopener noreferrer">
    Open Web →
 </a>
-     <a class="app-btn" href="privacy/myskillgame">Privacy Policy</a>
+     <a class="app-btn" href="/privacy/myskillgame">Privacy Policy</a>
     </div>
    </div>
   </div>
   <div class="app-card reveal">
    <div class="card-thumb">
-    <img src="images/car-logo.png" alt="MySkill Drive &amp; Expense app" loading="lazy" />
+    <img src="/images/car-logo.png" alt="MySkill Drive &amp; Expense app" loading="lazy" />
    </div>
    <div>
     <div class="app-name">🚗 MySkill Drive &amp; Expense</div>
@@ -1976,14 +1986,14 @@ Learn • Participate • Achieve • Inspire!
     </div>
     <div class="app-footer">
      <a class="app-btn solid" href="https://play.google.com/store/apps/details?id=com.surajit.carexpenses" rel="noopener noreferrer" target="_blank">Google Play →</a>
-     <a class="app-btn" href="index-car">Open Web →</a>
-     <a class="app-btn" href="privacy/car-expenses">Privacy Policy</a>
+     <a class="app-btn" href="/index-car">Open Web →</a>
+     <a class="app-btn" href="/privacy/car-expenses">Privacy Policy</a>
     </div>
    </div>
   </div>
   <div class="app-card reveal">
    <div class="card-thumb">
-    <img src="images/budget.png" alt="MySkillGlobal BirthMate" loading="lazy" />
+    <img src="/images/budget.png" alt="MySkillGlobal BirthMate" loading="lazy" />
    </div>
    <div>
     <div class="app-name">🎂 MySkillGlobal BirthMate</div>
@@ -1991,13 +2001,13 @@ Learn • Participate • Achieve • Inspire!
      Accurate age calculation, next birthday, creating and sharing Birthday Greeting Cards, and information about birth charts (janmachhak), zodiac sign (rashi), nakshatra and Zodiac.
     </div>
     <div class="app-footer">
-     <a class="app-btn" href="privacy/age-calculator">Privacy Policy</a>
+     <a class="app-btn" href="/privacy/age-calculator">Privacy Policy</a>
     </div>
    </div>
   </div>
   <div class="app-card reveal">
    <div class="card-thumb">
-    <img src="images/myskillglobal.png" alt="OM Code Tool – MySkillGlobal" loading="lazy" />
+    <img src="/images/myskillglobal.png" alt="OM Code Tool – MySkillGlobal" loading="lazy" />
    </div>
    <div>
     <div class="app-name">🔐 OM Code Tool</div>
@@ -2005,13 +2015,13 @@ Learn • Participate • Achieve • Inspire!
      Create password-protected OM Codes and scan them to recover information. QR Codes and Barcodes can also be created and scanned. The core tools work offline.
     </div>
     <div class="app-footer">
-     <a class="app-btn" href="privacy/om-code-digital-tools">Privacy Policy</a>
+     <a class="app-btn" href="/privacy/om-code-digital-tools">Privacy Policy</a>
     </div>
    </div>
   </div>
   <div class="app-card reveal">
    <div class="card-thumb">
-    <img src="images/smartlady-logo.png" alt="Smart Lady – MySkillGlobal" loading="lazy" />
+    <img src="/images/smartlady-logo.png" alt="Smart Lady – MySkillGlobal" loading="lazy" />
    </div>
    <div>
     <div class="app-name">👩 Smart Lady – MySkillGlobal</div>
@@ -2020,8 +2030,8 @@ Learn • Participate • Achieve • Inspire!
     </div>
     <div class="app-footer">
      <a class="app-btn solid" href="https://play.google.com/store/apps/details?id=com.myskillgame.smartlady" rel="noopener noreferrer" target="_blank">Google Play →</a>
-     <a class="app-btn" href="https://myskillglobal.com/smartlady" target="_blank" rel="noopener">🌐 Visit Smart Lady Website</a>
-     <a class="app-btn" href="privacy/smartlady">Privacy Policy</a>
+     <a class="app-btn" href="/smartlady-index" target="_blank" rel="noopener">🌐 Visit Smart Lady Website</a>
+     <a class="app-btn" href="/privacy/smartlady">Privacy Policy</a>
     </div>
    </div>
   </div>
@@ -2071,7 +2081,7 @@ Learn • Participate • Achieve • Inspire!
         <div class="founder-photo">
 
           <img
-            src="images/founder.jpg"
+            src="/images/founder.jpg"
             alt="Surajit Roy, Developer and Creator of MySkillGlobal"
             onerror="this.style.display='none';document.getElementById('devFallback').style.display='flex';"
           />
@@ -2200,7 +2210,7 @@ Learn • Participate • Achieve • Inspire!
 
       <div class="qs-pic" style="background:#1c252c; padding:16px; border-radius:12px; display:flex; justify-content:center; align-items:center;">
         <img
-          src="images/ujjala.png"
+          src="/images/ujjala.png"
           alt="In Loving Memory of Ujjwala Roy — Immortal in Every Meaning"
           loading="lazy"
           style="max-width:440px; width:100%; height:auto; border-radius:8px; box-shadow:0 8px 24px rgba(0,0,0,0.45);"
@@ -2430,8 +2440,8 @@ Learn • Participate • Achieve • Inspire!
 <div class="footer-name">MySkillGlobal</div>
 <div class="footer-tagline">Learn · Play · Explore · Grow</div>
 <div class="footer-grid">
-<a href="apps">Apps</a><a href="typing-tutor-fixed">Typing</a><a href="language-index">Languages</a>
-<a href="apps">Games</a><a href="index-car">Drive &amp; Expense</a> 
+<a href="/apps">Apps</a><a href="/typing-tutor-fixed">Typing</a><a href="/language-index">Languages</a>
+<a href="/apps">Games</a><a href="/index-car">Drive &amp; Expense</a> 
 </div>
 <div class="install-tip" id="installTip">
 <div class="install-tip-title">📲 Install MySkillGlobal on your computer or phone</div>
@@ -2446,10 +2456,10 @@ Learn • Participate • Achieve • Inspire!
 </div>
 <div class="footer-links">
 <a href="#developer">Developer Information</a> |
-<a href="privacy-policy">Privacy Policy</a> |
-<a href="terms">Terms of Use</a> |
-<a href="contact">Contact</a>|
-<a href="disclaimer">Disclaimer</a> | <a href="advertise-en">Advertise</a>
+<a href="/privacy-policy">Privacy Policy</a> |
+<a href="/terms">Terms of Use</a> |
+<a href="/contact">Contact</a>|
+<a href="/disclaimer">Disclaimer</a> | <a href="/advertise-en">Advertise</a>
 </div>
 <div class="footer-copy">© 2026 MySkillGlobal · Created &amp; Developed by Surajit Roy - All rights reserved.</div>
 </footer>
@@ -2944,9 +2954,10 @@ const COUNTRY_ISO = {
 
   // Event delegation: works even if another script interferes with direct listeners
   document.addEventListener('click', function (e) {
+    if (!(e.target instanceof Element)) return;
     var target = e.target;
     if (target.closest('#navToggle')) {
-      var d = $('mmDrawer');
+      var d = document.getElementById('mmDrawer');
       setMenu(!(d && d.classList.contains('open')));
     } else if (target.closest('#mmClose') || target.closest('#mmOverlay') || target.closest('#mmDrawer a')) {
       setMenu(false);
@@ -3016,6 +3027,6 @@ const COUNTRY_ISO = {
 })();
 </script>
 
-<script src="script.js"></script>
+<script src="/script.js"></script>
 </body>
 </html>

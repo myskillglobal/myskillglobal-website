@@ -52,6 +52,8 @@ h1{font-size:1.3rem;margin:4px 0;text-align:center;color:var(--gold2)}
 .sub{text-align:center;color:var(--mute);font-size:.85rem}
 .card{background:linear-gradient(160deg,var(--bg2),#0c1a3a);border:1px solid #2b3f75;border-radius:16px;padding:12px;margin-top:10px}
 svg{width:100%;height:auto;display:block;user-select:none;-webkit-user-select:none}
+#sv{touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .stat{display:flex;justify-content:space-between;font-size:.88rem;color:var(--mute);margin-top:6px}.stat b{color:var(--gold2)}
 .note{color:var(--mute);font-size:.84rem;margin:6px 0;line-height:1.5}
 .row{display:flex;gap:8px;margin-top:8px}
@@ -138,7 +140,8 @@ function sp(e){const r=svg.getBoundingClientRect(),k=W/r.width;return[(e.clientX
 function snap(p){const t=tgt(p),dx=p.pos[1]/S,dy=-p.pos[0]/S;
 if(Math.hypot(dx-t[0],dy-t[1])<.8){p.pos=g2s(t);p.placed=true}else if(cent(p)[1]>TB-6){p.pos=p.pos}}
 function stat(){const pl=pcs.filter(p=>p.placed);$('cnt').textContent=bn(pl.reduce((s,p)=>s+p.ar,0));$('pc').textContent=bn(pl.length)}
-svg.onpointerdown=e=>{const g=e.target.closest('[data-i]');if(!g||done)return;const i=+g.dataset.i,p=pcs[i];drag={p,i,s:sp(e),p0:[...p.pos],mv:false,was:p.placed};p.placed=false;stat();svg.insertBefore(g,$('ov'));svg.setPointerCapture(e.pointerId)};
+svg.onpointerdown=e=>{const g=e.target.closest('[data-i]');if(!g||done)return;const i=+g.dataset.i,p=pcs[i];drag={p,i,s:sp(e),p0:[...p.pos],mv:false,was:p.placed};p.placed=false;stat();try{svg.setPointerCapture(e.pointerId)}catch(_){}svg.insertBefore(g,$('ov'));e.preventDefault()};
+svg.oncontextmenu=e=>e.preventDefault();
 svg.onpointermove=e=>{if(!drag)return;const s=sp(e),dx=s[0]-drag.s[0],dy=s[1]-drag.s[1];if(Math.hypot(dx,dy)>4)drag.mv=true;if(drag.mv){drag.p.pos=[drag.p0[0]+dx,drag.p0[1]+dy];draw(drag.p,drag.i)}};
 svg.onpointerup=svg.onpointercancel=()=>{if(!drag)return;const p=drag.p,i=drag.i;if(drag.mv)snap(p);else p.placed=drag.was;drag=null;draw(p,i);stat();check()};
 function put(p,i){p.pos=g2s(tgt(p));p.placed=true;svg.insertBefore(svg.querySelector(`[data-i="${i}"]`),$('ov'));draw(p,i)}

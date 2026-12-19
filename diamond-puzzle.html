@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diamond+ – 10-Piece Rhombus Puzzle</title>
+<meta name="claude:search" content="A 10-piece Diamond+ wooden-style dissection puzzle. Drag and rotate triangles, trapezoids and a small diamond to fill a rhombus tray. Piece areas are shown in small triangles and add up to 288. Dark navy and gold, with Ancient India and Ancient China colour skins.">
+<meta name="description" content="Free online Diamond+ rhombus puzzle: drag and rotate 9 or 10 pieces to fill the diamond tray exactly. Play in your browser on phone or computer. By MySkillGlobal.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://myskillglobal.com/diamond-puzzle">
+<meta property="og:url" content="https://myskillglobal.com/diamond-puzzle">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MySkillGlobal">
+<meta property="og:title" content="Diamond+ Rhombus Puzzle | MySkillGlobal">
+<meta property="og:description" content="Fit 9 or 10 pieces into one diamond tray. Free, in your browser.">
+<meta property="og:image" content="https://myskillglobal.com/images/favicon.png">
+<meta name="twitter:card" content="summary">
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1034022057999423" crossorigin="anonymous"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EC8BPWZDWC"></script>
+<script>
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js',new Date()); gtag('config','G-EC8BPWZDWC');
+  window.msgTrack=function(n,p){
+    try{ gtag('event',n,p||{}); }catch(e){}
+    try{ if(window.__fbLog){ window.__fbLog(n,p||{}); } else { (window.__fbq=window.__fbq||[]).push([n,p||{}]); } }catch(e){}
+  };
+</script>
+<style>
+:root{--bg:#0a1530;--bg2:#101f45;--gold:#d4af37;--gold2:#f3d77a;--text:#eef1fa;--mute:#9aa8c9;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(circle at 50% 0,#17306a 0,var(--bg) 60%) fixed;color:var(--text);font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+main{max-width:520px;margin:0 auto;padding:14px}
+h1{font-size:1.25rem;margin:4px 0;text-align:center;color:var(--gold2)}
+.sub{text-align:center;color:var(--mute);font-size:.8rem}
+.card{background:linear-gradient(160deg,var(--bg2),#0c1a3a);border:1px solid #2b3f75;border-radius:16px;padding:12px;margin-top:10px}
+svg{width:100%;height:auto;display:block;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.stat{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mute);margin-top:6px}.stat b{color:var(--gold2)}
+.note{color:var(--mute);font-size:.8rem;margin:6px 0;line-height:1.4}
+.row{display:flex;gap:8px;margin-top:8px}
+.btn{flex:1;background:#12255a;border:1px solid var(--gold);color:var(--text);border-radius:12px;padding:11px;font:inherit;cursor:pointer}
+.btn.on{background:var(--gold);color:#0a1530;font-weight:bold}
+.fact{border-left:3px solid var(--gold);padding-left:10px;font-size:.88rem;line-height:1.5;color:#dbe3f7;margin-top:10px}
+.logo{width:72px;height:72px;object-fit:contain;border-radius:18px;background:#fff;padding:5px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.top{text-align:center;margin-bottom:4px}
+.brand{font-weight:700;letter-spacing:.5px;color:var(--gold);font-size:.85rem;text-transform:uppercase;margin-top:4px}.brand a{color:inherit;text-decoration:none}
+footer{text-align:center;color:var(--mute);font-size:.8rem;margin:18px 0 6px;line-height:1.8}footer a{color:var(--gold2);margin:0 4px;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+<a href="/" aria-label="MySkillGlobal home" style="display:inline-block"><img class="logo" src="/images/logo.png" alt="MySkillGlobal logo" width="72" height="72" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='/images/favicon.png'}else{this.style.display='none'}"></a>
+<div class="brand"><a href="/">MySkillGlobal</a></div>
+</header>
+<h1>◆ Diamond+ ◆</h1>
+<div class="sub">Two piece sets · one diamond tray · exact fit</div>
+<div class="card">
+<div class="row" style="margin:0 0 8px"><button class="btn" id="m9" onclick="setMode(9)">9 pieces</button><button class="btn on" id="m10" onclick="setMode(10)">10 pieces</button></div><div class="row" style="margin:0 0 8px"><button class="btn on" id="b-in" onclick="skin('in')">Ancient India</button><button class="btn" id="b-cn" onclick="skin('cn')">Ancient China</button></div>
+<svg id="sv"></svg>
+<div class="stat"><span>Area filled: <b id="cnt">0</b> / 288</span><span>Pieces placed: <b id="pc">0</b> / <span id="pt">10</span></span></div>
+<div class="note">Drag each piece into the diamond. <b>Tap a piece to turn it 60°.</b> The number on a piece is its area in small triangles. Pieces snap only where they fit exactly.</div>
+<div class="row"><button class="btn" onclick="hint()">💡 Hint</button><button class="btn" onclick="solve()">✔ Solve</button><button class="btn" onclick="start()">⟳ Shuffle</button></div>
+<div id="end"></div>
+</div>
+<footer>© <a href="/">MySkillGlobal</a> — free learning for everyone<br><a href="/privacy-policy">Privacy Policy</a> | <a href="/terms">Terms of Use</a> | <a href="/contact">Contact</a> | <a href="/disclaimer">Disclaimer</a></footer>
+</main>
+<script type="module">
+  const firebaseConfig = {
+    apiKey: "AIzaSyDfxtOP-YCrCXtQxZrrFNC1uXucvbW0K78",
+    authDomain: "my-skill-global.firebaseapp.com",
+    projectId: "my-skill-global",
+    storageBucket: "my-skill-global.firebasestorage.app",
+    messagingSenderId: "978471914749",
+    appId: "1:978471914749:web:595750b5d90738933f4294",
+    measurementId: "G-8D9BPY8HJ0"
+  };
+  try {
+    const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+    const { getAnalytics, logEvent } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js");
+    const analytics = getAnalytics(initializeApp(firebaseConfig));
+    window.__fbLog = (n, p) => logEvent(analytics, n, p);
+    (window.__fbq || []).forEach(function(e){ try{ window.__fbLog(e[0], e[1]); }catch(x){} }); window.__fbq = [];
+  } catch (e) { console.warn("Firebase not loaded", e); }
+</script>
+<script>
+const V={L:[0,0],T:[12,0],B:[0,12],R:[12,12],P1:[7,0],P2:[12,5],C:[7,5],Q:[5,4],N:[4,6],M:[0,3],U:[0,10],S:[2,10],W:[2,12],X1:[8,7],X2:[6,8],Y1:[9,12],E:[6,0],J:[4,2],F:[0,6],J2:[4,4],J3:[6,6],H:[12,3],J4:[3,12],J5:[9,9]};
+const DEF=[['T','P1','C','P2'],['L','P1','Q','M'],['Q','N','M'],['M','N','S','U'],['U','S','W','B'],['P1','C','S'],['C','P2','S'],['P2','R','Y1','X1'],['X1','Y1','X2'],['X2','Y1','W','S']];
+const DEF9=[['L','E','J'],['L','J','F'],['E','T','J2','J'],['J2','T','H','J3'],['F','J','J2','B'],['J2','J3','J4','B'],['J3','H','J5','J4'],['H','R','J5'],['J4','R','J5']];
+const PAL={in:['#f2c76b','#e8a33d','#d9772e','#f0b34a','#c98a2a'],cn:['#e8645b','#d9534a','#3bb59b','#c9453e','#2fa38a']};
+const U3=Math.sqrt(3)/2,cs=Math.cos(-Math.PI/6),sn=Math.sin(-Math.PI/6),W=400,u=380/(1.732*12);
+const P=(a,b)=>{const x=a+b/2,y=b*U3;return[(x*cs-y*sn)*u,(x*sn+y*cs)*u]};
+const invP=(x,y)=>{const X=x/u,Y=y/u,x0=X*cs+Y*sn,y0=-X*sn+Y*cs,b=y0/U3;return[x0-b/2,b]};
+const rotP=(poly,r)=>{for(let i=0;i<r;i++)poly=poly.map(([a,b])=>[-b,a+b]);return poly};
+const key=poly=>poly.map(v=>v.join(',')).sort().join('|');
+const area=poly=>Math.abs(poly.reduce((s,[x,y],i)=>{const[x2,y2]=poly[(i+1)%poly.length];return s+x*y2-x2*y},0));
+const O=[10,10+6*u];let mode=10,sk='in',pcs,homes,svg=document.getElementById('sv'),drag=null,done=false,hints=0,H=0,seed=1;
+const $=id=>document.getElementById(id);
+function rnd(){seed=(seed*16807)%2147483647;return(seed-1)/2147483646}
+function world(p,r=p.rot,pos=p.pos){return rotP(p.poly,r).map(([a,b])=>{const q=P(a,b);return[O[0]+q[0]+pos[0],O[1]+q[1]+pos[1]]})}
+function cent(p){const w=world(p);return[w.reduce((s,v)=>s+v[0],0)/w.length,w.reduce((s,v)=>s+v[1],0)/w.length]}
+function draw(p){const g=svg.querySelector(`[data-i="${p.id}"]`),w=world(p),c=cent(p),col=p.dom?'#fff0b0':PAL[sk][p.id%5];
+g.innerHTML=`<polygon points="${w.map(v=>v.map(z=>z.toFixed(1)).join(',')).join(' ')}" fill="${col}" stroke="${p.dom?'#fff':'#0a1530'}" stroke-width="2.4" stroke-linejoin="round" opacity="${p.fixed?.5:.96}"/><text x="${c[0].toFixed(1)}" y="${c[1].toFixed(1)}" text-anchor="middle" dy=".35em" font-size="12" fill="#0a1530" font-family="Georgia" pointer-events="none">${p.ar}</text>`}
+function start(){seed=Math.floor(Math.random()*1e6)+1;done=false;hints=0;$('end').innerHTML='';
+homes=new Map();pcs=(mode==9?DEF9:DEF).map((d,i)=>{const poly=d.map(k=>V[k]);homes.set(key(poly),null);return{id:i,poly,ar:area(poly),dom:mode==10&&i==4,rot:Math.floor(rnd()*6),pos:[0,0],t:[0,0],placed:false,slot:[0,0]}});if(mode==9){const dp=['U','S','W','B'].map(k=>V[k]);pcs.push({id:9,poly:dp,ar:8,dom:true,fixed:true,rot:0,pos:[0,0],t:[0,0],placed:false,slot:[0,0]})}$('pt').textContent=pcs.filter(p=>!p.fixed).length;
+const trayB=O[1]+6*u+10;let x=8,y=trayB+22,rh=0;
+pcs.map(p=>p).sort(()=>rnd()-.5).forEach(p=>{const w=world(p),xs=w.map(v=>v[0]),ys=w.map(v=>v[1]),mnx=Math.min(...xs),mny=Math.min(...ys),ww=Math.max(...xs)-mnx,hh=Math.max(...ys)-mny;
+if(x+ww>392){x=8;y+=rh+10;rh=0}p.pos=[x-mnx,y-mny];p.slot=[...p.pos];x+=ww+12;rh=Math.max(rh,hh)});
+H=y+rh+24;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+const tray=[[0,0],[12,0],[12,12],[0,12]].map(([a,b])=>{const q=P(a,b);return(O[0]+q[0]).toFixed(1)+','+(O[1]+q[1]).toFixed(1)}).join(' ');
+svg.innerHTML=`<polygon points="${tray}" fill="#0b1a3e" stroke="#d4af37" stroke-width="2.5" stroke-dasharray="6 4" stroke-linejoin="round"/>`+pcs.map(p=>`<g data-i="${p.id}" style="touch-action:none;cursor:grab"></g>`).join('');
+pcs.forEach(draw);stat()}
+function skin(s){window.msgTrack('puzzle_skin',{skin:s});sk=s;$('b-in').classList.toggle('on',s=='in');$('b-cn').classList.toggle('on',s=='cn');pcs.forEach(draw)}
+function sp(e){const r=svg.getBoundingClientRect(),k=W/r.width;return[(e.clientX-r.left)*k,(e.clientY-r.top)*k]}
+function occ(ex){const s=new Set();pcs.forEach(q=>{if(q!==ex&&q.placed)s.add(q.hk)});return s}
+function snap(p){const f=invP(p.pos[0],p.pos[1]),oc=occ(p),rp=rotP(p.poly,p.rot);let best=null,bd=.85;
+[Math.floor(f[0]),Math.ceil(f[0])].forEach(a=>[Math.floor(f[1]),Math.ceil(f[1])].forEach(b=>{const d=Math.hypot(f[0]-a,f[1]-b),k=key(rp.map(([x,y])=>[x+a,y+b]));if(d<bd&&homes.has(k)&&!oc.has(k)){bd=d;best=[a,b,k]}}));
+if(best){p.t=[best[0],best[1]];p.hk=best[2];p.pos=P(best[0],best[1]);p.placed=true}
+else if(cent(p)[1]<O[1]+6*u+8){p.rot=0;p.pos=[...p.slot]}}
+function rot(p){const c0=cent(p);p.rot=(p.rot+1)%6;const c1=cent(p);p.pos=[p.pos[0]+c0[0]-c1[0],p.pos[1]+c0[1]-c1[1]];snap(p)}
+function stat(){const pl=pcs.filter(p=>p.placed);$('cnt').textContent=pl.reduce((s,p)=>s+p.ar,0);$('pc').textContent=pl.length}
+svg.oncontextmenu=e=>e.preventDefault();
+svg.onpointerdown=e=>{const g=e.target.closest('[data-i]');if(!g||done)return;const p=pcs[+g.dataset.i];if(p.fixed)return;drag={p,s:sp(e),p0:[...p.pos],mv:false};p.placed=false;stat();svg.appendChild(g);svg.setPointerCapture(e.pointerId)};
+svg.onpointermove=e=>{if(!drag)return;const s=sp(e),dx=s[0]-drag.s[0],dy=s[1]-drag.s[1];if(Math.hypot(dx,dy)>4)drag.mv=true;if(drag.mv){drag.p.pos=[drag.p0[0]+dx,drag.p0[1]+dy];draw(drag.p)}};
+svg.onpointerup=svg.onpointercancel=e=>{if(!drag)return;const p=drag.p;if(!drag.mv){if(e.type==='pointercancel')snap(p);else rot(p)}else snap(p);drag=null;draw(p);stat();check()};
+function hint(){if(done)return;const un=pcs.filter(p=>!p.placed&&!p.fixed);if(!un.length)return;const p=un[0];put(p);hints++;stat();check()}
+function put(p){const hk=key(p.poly);
+pcs.forEach(q=>{if(q!==p&&q.placed&&q.hk==hk){q.placed=false;q.rot=0;q.pos=[...q.slot];draw(q)}});
+p.rot=0;p.t=[0,0];p.hk=hk;p.pos=[0,0];p.placed=true;svg.appendChild(svg.querySelector(`[data-i="${p.id}"]`));draw(p);stat();check()}
+function solve(){if(done)return;let g=0;while(pcs.some(p=>!p.fixed&&!p.placed)&&g++<30)pcs.forEach(p=>{if(!p.fixed&&!p.placed)put(p)});hints=9;stat();check()}
+function setMode(m){window.msgTrack('puzzle_mode',{pieces:m});mode=m;$('m9').classList.toggle('on',m==9);$('m10').classList.toggle('on',m==10);start()}
+function check(){if(done||!pcs.every(p=>p.placed||p.fixed))return;done=true;window.msgTrack('puzzle_solved',{pieces:mode,hints:hints});const s=hints==0?'★★★':hints<=2?'★★☆':'★☆☆';
+$('end').innerHTML=`<div class="fact"><b>Solved! ${s}</b><br>${mode==9?'The 9 areas are 54 + 42 + 42 + 32 + 28 + 27 + 27 + 24 + 12 = 288 = 2 × 12², the whole tray. Nine pieces fill it completely, so the small diamond (8) stays outside. Switch to 10 pieces: a different set fills the very same tray with the diamond inside.':'The 10 areas are 50 + 43 + 43 + 36 + 36 + 25 + 25 + 11 + 11 + 8 = 288 = 2 × 12², the whole tray. Four pairs of pieces have equal areas (43, 36, 25, 11) while 50 and 8 stand alone. The small diamond is 8 ÷ 288 = 1/36 of the tray. Switch to 9 pieces for a different way to fill the same tray.'}</div>`}
+start();
+</script>
+</body>
+</html>
